@@ -59,7 +59,7 @@ export interface NhlAdapterOptions extends NhlClientOptions {
   onWarning?: (warning: AdapterWarning) => void;
 }
 
-/** Orchestrates endpoints; validation lives in raw-types.ts, shape conversion in mappers.ts. */
+/** Orchestrates endpoints; validation lives in raw-types.ts, shape conversion in mappers/. */
 export class NhlAdapter implements LeagueAdapter {
   readonly league = LEAGUE;
   readonly name = "National Hockey League";
