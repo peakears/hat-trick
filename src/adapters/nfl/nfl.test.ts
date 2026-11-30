@@ -20,6 +20,8 @@ const FIXTURES: [RegExp, string][] = [
   [/\/summary\?event=401873081$/, "summary-401873081-live.json"], // CHI at DET, live
   [/\/summary\?event=401873082$/, "summary-401873082-pre.json"], // KC at BUF, scheduled
   [/\/standings\?level=3$/, "standings-now.json"],
+  // One game's scoreboard entry (the game page's down and distance while live), recorded once LV at CLE was over.
+  [/\/scoreboard\/401873086$/, "scoreboard-event-401873086-final.json"],
   // The Rams after 11 games (7-4), recorded 2026-11-27 just after midnight ET.
   [/\/teams\/LAR\/athletes\/statistics$/, "team-LAR-athletes-statistics.json"],
   [/\/teams\/LAR\/schedule$/, "team-LAR-schedule.json"],
@@ -42,6 +44,10 @@ function loadFixture(file: string): any {
 }
 
 function fixtureFor(url: string): any {
+  // CHI at DET's own entry was not recorded live: its entry in Thanksgiving's scoreboard (same shape) stands in.
+  if (/\/scoreboard\/401873081$/.test(url)) {
+    return loadFixture("scoreboard-2026-11-26.json").events.find((e: any) => e.id === "401873081");
+  }
   const hit = FIXTURES.find(([pattern]) => pattern.test(url));
   if (!hit) throw new Error(`No fixture for ${url}`);
   const body = loadFixture(hit[1]);
@@ -631,6 +637,41 @@ describe("NFL adapter", () => {
       expect(detail.performers?.map((p) => p.player.name)).toEqual(["Caleb Williams", "Jared Goff"]);
       expect(detail.boxscore.home.length).toBeGreaterThan(0);
       expect(detail.attendance).toBeUndefined();
+    });
+
+    it("adds the down and distance to a live game from its scoreboard entry, as a best-effort extra", async () => {
+      const { adapter, urls, warnings } = fixtureAdapter();
+      const detail = await adapter.getGameDetail("401873081");
+      expect(detail.game.situation).toEqual({ text: "2nd & 8 at DET 22", possessionTeamId: "CHI", redZone: false });
+      expect(urls).toContain("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard/401873081");
+      expect(warnings).toEqual([]);
+      // A final or scheduled game asks for nothing more.
+      const quiet = fixtureAdapter();
+      await quiet.adapter.getGameDetail("401873079");
+      await quiet.adapter.getGameDetail("401873082");
+      expect(quiet.urls.some((u) => u.includes("/scoreboard/"))).toBe(false);
+      // The entry failing leaves the page as it was, with a warning.
+      const failing = fixtureAdapter((url) => {
+        if (url.includes("/scoreboard/")) throw new Error("offline");
+      });
+      const without = await failing.adapter.getGameDetail("401873081");
+      expect(without.game.situation).toBeUndefined();
+      expect(without.game.clock?.label).toBe("Q2");
+      expect(failing.warnings.map((w) => w.message)).toEqual([
+        "down and distance left out: NFL API request failed: offline",
+      ]);
+    });
+
+    it("reads a single game's scoreboard entry: its own shape, recorded", async () => {
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        // LV at CLE's summary is not recorded: the live CHI at DET one stands in, under this game's id.
+        if (url.endsWith("/scoreboard/401873081"))
+          Object.assign(body, loadFixture("scoreboard-event-401873086-final.json"));
+      });
+      const detail = await adapter.getGameDetail("401873081");
+      // The entry says final, so it has no situation to add; it parsed with no warnings.
+      expect(detail.game.situation).toBeUndefined();
+      expect(warnings).toEqual([]);
     });
 
     it("gives a scheduled game the records, and none of the season's stats or leaders", async () => {

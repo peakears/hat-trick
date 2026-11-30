@@ -16,6 +16,7 @@ import { showLiveDetail, situationText, standoutText } from "../scores/game-card
 import { ChannelLine } from "./ChannelLine";
 import { FlashScore } from "./FlashScore";
 import { RevealButton } from "./ShieldUi";
+import { SituationLine } from "./SituationLine";
 import { SpecialEventTag } from "./SpecialEventTag";
 import { TeamLogo } from "./TeamLogo";
 
@@ -151,14 +152,7 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
               ))}
             </View>
           )}
-          {situation && (
-            // Where play stands: "CHI ball · 2nd & 8 at DET 22", and the red zone in the live colour.
-            <Text numberOfLines={1} style={[styles.situation, { color: colors.text }]}>
-              {situation.possession && <Text style={styles.bold}>{situation.possession} ball · </Text>}
-              {situation.text}
-              {situation.redZone && <Text style={[styles.bold, { color: colors.live }]}> · Red zone</Text>}
-            </Text>
-          )}
+          {situation && <SituationLine situation={situation} />}
           {standout && (
             <Text numberOfLines={1} style={[styles.standout, { color: colors.text }]}>
               <Text style={{ color: colors.muted }}>Top performer · </Text>
@@ -209,6 +203,5 @@ const styles = StyleSheet.create({
   periodTeam: { fontSize: 12, lineHeight: 18, fontWeight: "700" },
   periodValue: { fontSize: 14, lineHeight: 18 },
   standout: { fontSize: 13 },
-  situation: { fontSize: 13 },
   statusText: { fontSize: 13, fontWeight: "600", textAlign: "center" },
 });

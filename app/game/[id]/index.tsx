@@ -23,7 +23,9 @@ import { useSpoilers } from "../../../src/ui/spoilers/spoiler-context";
 import { useSportsData } from "../../../src/ui/data/sports-data-context";
 import { usePageLeague } from "../../../src/ui/data/use-page-league";
 import { boxScoreRoute, teamRoute } from "../../../src/ui/common/routes";
-import { tabular, useColors } from "../../../src/ui/theme/theme";
+import { DIVIDER, tabular, useColors } from "../../../src/ui/theme/theme";
+import { situationText } from "../../../src/ui/scores/game-card";
+import { SituationLine } from "../../../src/ui/components/SituationLine";
 import { scoreFont } from "../../../src/ui/theme/fonts";
 import { usePolled } from "../../../src/ui/data/use-polled";
 
@@ -142,6 +144,16 @@ export default function GameScreen() {
             </View>
             {team(game.home)}
           </View>
+          {/* Football's down and distance while live (shielded: who has the ball, near whose goal). */}
+          {!hidden && live && game.situation && (
+            <View
+              style={[styles.situation, { borderTopColor: colors.border }]}
+              accessible
+              accessibilityLabel={situationText(game.situation, game).spoken}
+            >
+              <SituationLine situation={situationText(game.situation, game)} style={styles.situationText} />
+            </View>
+          )}
           {/* Arena and TV channels, one compact line each, instead of a line and a card of their own. */}
           <GameInfoLines game={game} attendance={attendance} />
         </View>
@@ -206,6 +218,8 @@ function GameEvent({ game }: { game: Game }) {
 }
 
 const styles = StyleSheet.create({
+  situation: { alignItems: "center", borderTopWidth: DIVIDER, marginTop: 12, paddingTop: 10 },
+  situationText: { fontSize: 14 },
   event: { textAlign: "center", marginTop: 12, marginHorizontal: 12 },
   boxScoreRow: {
     flexDirection: "row",

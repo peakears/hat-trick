@@ -69,7 +69,7 @@ const RawCompetitionSchema = z.object({
   situation: minor(RawSituationSchema, "competition.situation"),
 });
 
-const RawEventSchema = z.object({
+export const RawEventSchema = z.object({
   id: z.string().min(1),
   /** "2026-11-26T01:00Z": ISO 8601 without seconds. */
   date: z.string().min(1),

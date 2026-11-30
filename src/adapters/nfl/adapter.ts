@@ -25,6 +25,7 @@ import {
 } from "./constants";
 import {
   hasPlayoffStats,
+  mapGame,
   mapLeaderBoard,
   mapPlayer,
   mapScoreboard,
@@ -36,6 +37,7 @@ import {
 import {
   RawAthleteSchema,
   RawAthleteStatsSchema,
+  RawEventSchema,
   RawGamelogSchema,
   RawLeadersSchema,
   RawScoreboardSchema,
@@ -111,10 +113,17 @@ export class NflAdapter implements LeagueAdapter {
     );
   }
 
-  /** The score card, box score, team stats, top performers and scoring plays, from the game's summary (one request). */
+  /**
+   * The score card, box score, team stats, top performers and scoring plays, from the game's summary. While live, the
+   * down and distance too, which only the scoreboard has: from the game's own entry (about 9 KB), an extra.
+   */
   async getGameDetail(gameId: string, options?: RequestOptions): Promise<GameDetail> {
-    const raw = await this.fetch(`${SITE_URL}/summary?event=${encodeURIComponent(gameId)}`, RawSummarySchema, options);
-    return mapSummary(raw);
+    const id = encodeURIComponent(gameId);
+    const detail = mapSummary(await this.fetch(`${SITE_URL}/summary?event=${id}`, RawSummarySchema, options));
+    if (detail.game.status !== "live") return detail;
+    const event = await this.extra(`${SITE_URL}/scoreboard/${id}`, RawEventSchema, "down and distance", options);
+    const situation = event && mapGame(event).situation;
+    return situation ? { ...detail, game: { ...detail.game, situation } } : detail;
   }
 
   /** The roster's season stats, plus the team's games from its schedule (an extra: left out if it fails). */
