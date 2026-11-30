@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from "expo-router";
 import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import type { Game, StandingRow, TeamDetail } from "../../src/domain";
+import type { Game, StandingRow, Standings, TeamDetail } from "../../src/domain";
 import { FavoriteStar } from "../../src/ui/components/FavoriteStar";
 import { NextGameCard } from "../../src/ui/components/NextGameCard";
 import { StatTableView } from "../../src/ui/components/StatTableView";
@@ -48,7 +48,7 @@ function recordParts(row: StandingRow): { label: string; value: number }[] {
 }
 
 /** The smaller numbers under the record, skipping any the league does not have. */
-function statTiles(row: StandingRow): { label: string; value: string }[] {
+function statTiles(row: StandingRow, terms: Standings["scoreTerms"]): { label: string; value: string }[] {
   const tiles = [
     { label: "Games", value: row.gamesPlayed.toString() },
     { label: "Points", value: row.points?.toString() },
@@ -56,7 +56,7 @@ function statTiles(row: StandingRow): { label: string; value: string }[] {
     { label: "Games back", value: row.gamesBehind === undefined ? undefined : gamesBehindLabel(row.gamesBehind) },
     { label: "Streak", value: row.streak },
     {
-      label: "Goal diff",
+      label: terms?.difference ?? "Goal diff",
       value: row.goalDifferential === undefined ? undefined : goalDifferentialLabel(row.goalDifferential),
     },
   ];
@@ -282,7 +282,7 @@ export default function TeamScreen() {
             ))}
           </View>
           <View style={[styles.tiles, { borderTopColor: colors.border }]}>
-            {statTiles(row).map((t) => (
+            {statTiles(row, standings.data.scoreTerms).map((t) => (
               <View key={t.label} style={styles.tile}>
                 <Text style={[styles.tileValue, tabular, { color: colors.text }]}>{t.value}</Text>
                 <Text style={[styles.tileLabel, { color: colors.muted }]}>{t.label}</Text>

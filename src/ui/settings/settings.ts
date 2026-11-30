@@ -5,6 +5,7 @@ import type { KeyValueStore } from "../../data";
 import { TV_REGIONS, type TvRegionPreference } from "../game/broadcasts";
 import { ACCENTS, type AccentId } from "../theme/palette";
 import { STANDINGS_VIEWS, type StandingsView } from "../standings/standings";
+import { STANDINGS_COLUMN_SETS, type StandingsColumnSet } from "../standings/columns";
 
 /**
  * User preferences, stored on the device under their own key (never under `cache:`,
@@ -44,6 +45,8 @@ export interface Settings {
   spoilerShield: boolean;
   /** How the Standings tab groups teams; the last view picked. */
   standingsView: StandingsView;
+  /** Which of the Standings tab's column sets is shown, for a league that has more than one; the last one picked. */
+  standingsColumns: StandingsColumnSet;
   /** The first-run setup was finished or skipped, so it is not shown again. */
   onboardingComplete: boolean;
   /** The league the Scores, Standings and Leaders tabs show (a LeagueId). One the app lacks shows the NHL. */
@@ -69,6 +72,7 @@ export const DEFAULT_SETTINGS: Settings = {
   tvRegion: "auto",
   spoilerShield: false,
   standingsView: "division",
+  standingsColumns: "record",
   onboardingComplete: false,
   league: "nhl",
   scoresAllLeagues: true,
@@ -95,6 +99,7 @@ const schema = z.object({
   tvRegion: z.enum(TV_REGIONS).catch(DEFAULT_SETTINGS.tvRegion),
   spoilerShield: z.boolean().catch(DEFAULT_SETTINGS.spoilerShield),
   standingsView: z.enum(STANDINGS_VIEWS).catch(DEFAULT_SETTINGS.standingsView),
+  standingsColumns: z.enum(STANDINGS_COLUMN_SETS).catch(DEFAULT_SETTINGS.standingsColumns),
   // Stored settings without this field were saved by a version before first-run setup existed: that user has
   // used the app, so they skip it. Only a fresh install (nothing stored) starts with it false.
   onboardingComplete: z.boolean().catch(true),

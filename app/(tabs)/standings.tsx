@@ -1,12 +1,10 @@
 import { useRouter } from "expo-router";
 import { Pressable, RefreshControl, SectionList, StyleSheet, Text, View } from "react-native";
-import type { StandingRow } from "../../src/domain";
 import { Segmented } from "../../src/ui/components/Segmented";
 import { ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { TeamLogo } from "../../src/ui/components/TeamLogo";
 import { favoritesFor, isFavorite } from "../../src/ui/team/favorites";
-import { statValue } from "../../src/ui/common/format";
 import { teamRoute } from "../../src/ui/common/routes";
 import { useSettings } from "../../src/ui/settings/settings-context";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
@@ -17,29 +15,9 @@ import {
   STANDINGS_VIEW_LABELS,
   standingsSections,
 } from "../../src/ui/standings/standings";
+import { availableColumnSets, effectiveColumnSet, standingsColumns } from "../../src/ui/standings/columns";
 import { tabular, useColors, DIVIDER } from "../../src/ui/theme/theme";
 import { usePolled } from "../../src/ui/data/use-polled";
-
-const NUM_WIDTH = 28;
-
-// Streaks can be three characters ("OT2", "W10"), so that column is wider than the counts.
-const COLUMNS: { label: string; width: number; value: (r: StandingRow) => string | number | undefined }[] = [
-  { label: "GP", width: NUM_WIDTH, value: (r) => r.gamesPlayed },
-  { label: "W", width: NUM_WIDTH, value: (r) => r.wins },
-  { label: "L", width: NUM_WIDTH, value: (r) => r.losses },
-  { label: "OTL", width: NUM_WIDTH, value: (r) => r.otLosses },
-  // Football: ties.
-  { label: "T", width: NUM_WIDTH, value: (r) => r.ties },
-  { label: "PTS", width: NUM_WIDTH, value: (r) => r.points },
-  // Basketball: win percentage (".647") and games behind the conference leader ("-" for the leader).
-  { label: "PCT", width: 40, value: (r) => (r.winPercent === undefined ? undefined : statValue(r.winPercent)) },
-  {
-    label: "GB",
-    width: 32,
-    value: (r) => (r.gamesBehind === undefined ? undefined : r.gamesBehind === 0 ? "-" : String(r.gamesBehind)),
-  },
-  { label: "STRK", width: 36, value: (r) => r.streak },
-];
 
 export default function StandingsScreen() {
   const sports = useSportsData();
@@ -57,9 +35,8 @@ export default function StandingsScreen() {
     return <ErrorView title="Couldn't load standings" error={standings.error} onRetry={standings.refresh} />;
   }
 
-  // Leagues without hockey-style OT losses or points: hide those columns rather than show dashes.
-  const rows = standings.data?.groups.flatMap((g) => g.rows) ?? [];
-  const columns = COLUMNS.filter((c) => rows.some((r) => c.value(r) !== undefined));
+  const columnSets = availableColumnSets(standings.data);
+  const columns = standingsColumns(standings.data, settings.standingsColumns);
   const views = availableStandingsViews(standings.data);
   const view = effectiveStandingsView(standings.data, settings.standingsView);
   const sections = standingsSections(standings.data, view);
@@ -71,6 +48,13 @@ export default function StandingsScreen() {
           options={views.map((v) => ({ value: v, label: STANDINGS_VIEW_LABELS[v] }))}
           value={view}
           onChange={(standingsView) => update({ standingsView })}
+        />
+      )}
+      {columnSets.length > 1 && (
+        <Segmented
+          options={columnSets}
+          value={effectiveColumnSet(standings.data, settings.standingsColumns)}
+          onChange={(standingsColumns) => update({ standingsColumns })}
         />
       )}
       <OfflineBanner meta={standings.meta} />
@@ -152,12 +136,7 @@ export default function StandingsScreen() {
                 {columns.map((c) => (
                   <Text
                     key={c.label}
-                    style={[
-                      styles.num,
-                      tabular,
-                      { width: c.width, color: colors.text },
-                      c.label === "PTS" && styles.bold,
-                    ]}
+                    style={[styles.num, tabular, { width: c.width, color: colors.text }, c.bold && styles.bold]}
                   >
                     {c.value(item) ?? "-"}
                   </Text>

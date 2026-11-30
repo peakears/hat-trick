@@ -364,6 +364,16 @@ describe("NFL adapter", () => {
       expect(standings.wildCardSpots).toBeUndefined();
     });
 
+    it("has points for and against, with the words for them", async () => {
+      const standings = await fixtureAdapter().adapter.getStandings();
+      expect(standings.scoreTerms).toEqual({ view: "Points", for: "PF", against: "PA", difference: "Point diff" });
+      const buf = standings.groups[0].rows[0];
+      expect(buf).toMatchObject({ team: { id: "BUF" }, goalsFor: 313, goalsAgainst: 208, goalDifferential: 105 });
+      for (const row of standings.groups.flatMap((g) => g.rows)) {
+        expect(row.goalDifferential).toBe(row.goalsFor! - row.goalsAgainst!);
+      }
+    });
+
     it("counts ties, in the record and the home and road splits", async () => {
       const rows = (await fixtureAdapter().adapter.getStandings()).groups.flatMap((g) => g.rows);
       const nyg = rows.find((r) => r.team.id === "NYG")!;
@@ -381,7 +391,7 @@ describe("NFL adapter", () => {
         conferenceName: "National Football Conference",
       });
       expect(rows.find((r) => r.team.id === "BUF")).toMatchObject({ wins: 9, losses: 1, ties: 0, gamesPlayed: 10 });
-      for (const key of ["otLosses", "points", "gamesBehind", "goalsFor", "last10", "wildCardRank"]) {
+      for (const key of ["otLosses", "points", "gamesBehind", "last10", "wildCardRank"]) {
         expect(nyg, key).not.toHaveProperty(key);
       }
     });

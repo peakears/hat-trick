@@ -38,6 +38,7 @@ import {
   PLAYER_COLUMNS,
   PLAYER_LAST_GAMES,
   QUARTERS,
+  SCORE_TERMS,
   TEAM_GAME_STATS,
   TEAM_GAMES_SHOWN,
   TEAM_STAT_TABLES,
@@ -203,6 +204,9 @@ function standingRow(entry: RawStandingsEntry, rank: number, divisionName: strin
     ties,
     winPercent: stat(entry, "winPercent")?.value,
     streak: stat(entry, "streak")?.displayValue,
+    goalsFor: stat(entry, "pointsFor")?.value,
+    goalsAgainst: stat(entry, "pointsAgainst")?.value,
+    goalDifferential: stat(entry, "differential")?.value,
     home: split(stat(entry, "Home")?.displayValue),
     road: split(stat(entry, "Road")?.displayValue),
     divisionName,
@@ -240,7 +244,13 @@ export function mapStandings(raw: RawStandings, now: Date): Standings {
       (a, b) => (b.winPercent ?? 0) - (a.winPercent ?? 0) || (seeds.get(a.team.id) ?? 0) - (seeds.get(b.team.id) ?? 0),
     )
     .forEach((row, i) => (row.leagueRank = i + 1));
-  return compact({ league: LEAGUE, groups, conferenceBands: CONFERENCE_BANDS, updatedAt: now.toISOString() });
+  return compact({
+    league: LEAGUE,
+    groups,
+    conferenceBands: CONFERENCE_BANDS,
+    scoreTerms: SCORE_TERMS,
+    updatedAt: now.toISOString(),
+  });
 }
 
 // ---------- Leaders ----------
