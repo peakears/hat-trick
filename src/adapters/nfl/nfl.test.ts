@@ -211,12 +211,6 @@ describe("NFL adapter", () => {
           }),
         ),
       ).toEqual({ text: "1st & Goal at CHI 4", possessionTeamId: "DET", redZone: true });
-      expect(await at((e) => (e.status.type.name = "STATUS_HALFTIME"))).toBeUndefined();
-      expect(
-        await at((e) =>
-          Object.assign(e.competitions[0].situation, { down: -1, downDistanceText: " & Goal at CHI 35" }),
-        ),
-      ).toBeUndefined();
       expect(await at((e) => delete e.competitions[0].situation)).toBeUndefined();
       // A possession the game's teams do not match leaves the team out, not the situation.
       expect(await at((e) => (e.competitions[0].situation.possession = "99"))).toEqual({
@@ -225,6 +219,34 @@ describe("NFL adapter", () => {
       });
       const scheduled = await fixtureAdapter().adapter.getScores("2026-11-26");
       expect(byMatchup(scheduled, "KC", "BUF").situation).toBeUndefined();
+    });
+
+    it("follows the situation through the states recorded during LV at CLE", async () => {
+      // The game's event from Sunday's scoreboard at three moments of the 2nd quarter (2026-11-29, 9:21 to 9:50 pm ET).
+      const at = async (state: "redzone" | "nodown" | "halftime") => {
+        const { adapter, warnings } = fixtureAdapter((url, body) => {
+          if (!url.includes("dates=20261129")) return;
+          const i = body.events.findIndex((e: any) => e.id === "401873086");
+          body.events[i] = loadFixture(`event-401873086-${state}.json`);
+        });
+        const game = byMatchup(await adapter.getScores("2026-11-29"), "LV", "CLE");
+        expect(warnings).toEqual([]);
+        return game;
+      };
+      expect(await at("redzone")).toMatchObject({
+        status: "live",
+        clock: { period: 2, label: "Q2", timeRemaining: "5:38" },
+        situation: { text: "3rd & 4 at LV 18", possessionTeamId: "CLE", redZone: true },
+      });
+      // Between a field goal and the kickoff: down -1, no text or possession, and a red zone left over from the drive.
+      const kickoff = await at("nodown");
+      expect(kickoff.clock).toMatchObject({ label: "Q2", timeRemaining: "4:50" });
+      expect(kickoff.situation).toBeUndefined();
+      // At halftime ESPN still sends a situation (1st down, no text); the card shows Halftime instead.
+      const halftime = await at("halftime");
+      expect(halftime.status).toBe("live");
+      expect(halftime.clock).toMatchObject({ period: 2, label: "Halftime" });
+      expect(halftime.situation).toBeUndefined();
     });
 
     it("gives scheduled games no score, clock or quarters", async () => {

@@ -59,4 +59,6 @@ Verified on 2026-11-26: a live game is `STATUS_IN_PROGRESS` (state `in`, `period
 
 Verified on 2026-11-29 (BAL at HOU, won by a field goal in overtime): a final in overtime has `period` 5 and `type.detail` "Final/OT" on the scoreboard, five linescores (the last one overtime's, 0 for the side that did not score), and in the summary a header with only `type` and five linescores; the overtime score is a scoring play with `period.number` 5.
 
-Not yet seen: halftime and the end of a quarter (by name, as the NBA's), a tied final, a postponed game, the playoffs (more than one overtime).
+Verified on 2026-11-29 (LV at CLE, the game's scoreboard event watched every 30 s through the 2nd quarter; saved as `event-401873086-<state>.json`, which a test puts in place of the game in `scoreboard-2026-11-29.json`, trimmed as scoreboards are): in the red zone `isRedZone` is true and `downDistanceText` reads "3rd & 4 at LV 18". Between a score and the kickoff the situation has `down` -1, no `downDistanceText`, no `possession`, and `isRedZone` still true from the drive, so the `down` 1-4 rule is what hides it. Halftime is `STATUS_HALFTIME` (id 23, state `in`, `period` 2, `displayClock` "0:00", `detail` "Halftime"), and its situation still has `down` 1 with no text or possession; `lastPlay.text` is "END QUARTER 2".
+
+Not yet seen: the end of the 1st or 3rd quarter (`STATUS_END_PERIOD` by name, as the NBA's; the watcher saw none: the break between quarters is shorter than the 30 s it waited), a tied final, a postponed game, the playoffs (more than one overtime).
