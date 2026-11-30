@@ -27,6 +27,9 @@ B=https://site.api.espn.com/apis/site/v2/sports/football/nfl
 curl -s "$B/scoreboard?dates=20261125" -o scoreboard-2026-11-25.json   # GB 13 at LAR 26, final
 curl -s "$B/scoreboard?dates=20261126" -o scoreboard-2026-11-26.json   # at 1:18 pm ET: CHI at DET live, 2 scheduled
 curl -s "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3" -o standings-now.json
+# Sunday 2026-11-29 at 9:13 pm ET: nine finals, one in overtime, and LV at CLE live in Q2:
+curl -s "$B/scoreboard?dates=20261129" -o scoreboard-2026-11-29.json
+curl -s "$B/summary?event=401873085" -o summary-401873085-final.json   # BAL 23 at HOU 26, final in overtime
 # Game summaries, at 1:53 pm ET:
 curl -s "$B/summary?event=401873079" -o summary-401873079-final.json   # GB 13 at LAR 26
 curl -s "$B/summary?event=401873081" -o summary-401873081-live.json    # CHI 3 at DET 10, 10:52 left in Q2
@@ -54,4 +57,6 @@ Trimmed after recording, keeping everything the adapter reads: scoreboards lose 
 
 Verified on 2026-11-26: a live game is `STATUS_IN_PROGRESS` (state `in`, `period` 1, `displayClock` "8:31", one linescore per quarter started). Its competition has a `situation`: `down` 2, `distance` 8, `yardLine` 22, `downDistanceText` "2nd & 8 at DET 22", `shortDownDistanceText` "2nd & 8", `possessionText` "DET 22", `possession` (ESPN's numeric team id, "3"), `isRedZone`, `homeTimeouts`, `awayTimeouts`, and `lastPlay` (`text`, `type`, the drive so far, win probability).
 
-Not yet seen: halftime and the end of a quarter (by name, as the NBA's), overtime, a tied final, a postponed game, the playoffs (more than one overtime).
+Verified on 2026-11-29 (BAL at HOU, won by a field goal in overtime): a final in overtime has `period` 5 and `type.detail` "Final/OT" on the scoreboard, five linescores (the last one overtime's, 0 for the side that did not score), and in the summary a header with only `type` and five linescores; the overtime score is a scoring play with `period.number` 5.
+
+Not yet seen: halftime and the end of a quarter (by name, as the NBA's), a tied final, a postponed game, the playoffs (more than one overtime).

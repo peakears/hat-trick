@@ -12,6 +12,9 @@ const FIXTURES: [RegExp, string][] = [
   [/\/scoreboard\?dates=20261125$/, "scoreboard-2026-11-25.json"], // GB at LAR, final (LAR won 26-13)
   // Thanksgiving: CHI at DET live (DET 3-0, 8:31 left in Q1), PHI at DAL and KC at BUF scheduled.
   [/\/scoreboard\?dates=20261126$/, "scoreboard-2026-11-26.json"],
+  // Sunday 2026-11-29 at 9:13 pm ET: nine finals (BAL at HOU in overtime) and LV at CLE live.
+  [/\/scoreboard\?dates=20261129$/, "scoreboard-2026-11-29.json"],
+  [/\/summary\?event=401873085$/, "summary-401873085-final.json"], // BAL 23 at HOU 26, final in overtime
   // Game summaries, recorded at 1:53 pm ET: CHI at DET in the 2nd quarter (DET 10-3, 10:52 left).
   [/\/summary\?event=401873079$/, "summary-401873079-final.json"], // GB 13 at LAR 26
   [/\/summary\?event=401873081$/, "summary-401873081-live.json"], // CHI at DET, live
@@ -76,10 +79,10 @@ runLeagueAdapterContract({
       },
     }),
   inputs: {
-    scoreDates: ["2026-11-25", "2026-11-26"],
+    scoreDates: ["2026-11-25", "2026-11-26", "2026-11-29"],
     leaderQueries: [{}, { category: "passing.passingYards", limit: 3 }, { category: "defensive.sacks" }],
     // Not built yet: play-by-play, special events and spotlight.
-    gameIds: ["401873079", "401873081", "401873082"],
+    gameIds: ["401873079", "401873081", "401873082", "401873085"],
     teamIds: ["LAR"],
     playerIds: ["12483", "4249128", "16339"],
     playGameIds: [],
@@ -269,6 +272,25 @@ describe("NFL adapter", () => {
     it("leaves out quarters that do not add up to the score", async () => {
       const { adapter } = fixtureAdapter((url, body) => body.events[0].competitions[0].competitors[0].linescores.pop());
       expect((await adapter.getScores("2026-11-25"))[0].periods).toBeUndefined();
+    });
+
+    it("maps a final in overtime, from the league", async () => {
+      const games = await fixtureAdapter().adapter.getScores("2026-11-29");
+      expect(games).toHaveLength(10);
+      expect(byMatchup(games, "BAL", "HOU")).toMatchObject({
+        status: "final",
+        endedIn: "overtime",
+        away: { score: 23 },
+        home: { score: 26 },
+        periods: [
+          { label: "Q1", away: 7, home: 3 },
+          { label: "Q2", away: 6, home: 3 },
+          { label: "Q3", away: 7, home: 7 },
+          { label: "Q4", away: 3, home: 10 },
+          { label: "OT", away: 0, home: 3 },
+        ],
+      });
+      expect(byMatchup(games, "SEA", "SF")).toMatchObject({ status: "final", endedIn: "regulation" });
     });
 
     it("names quarters and overtimes", () => {
@@ -526,6 +548,27 @@ describe("NFL adapter", () => {
       expect(scoringPlays![8]).toMatchObject({
         text: "Brandon McManus 30 Yd Field Goal",
         awayScore: 13,
+        homeScore: 26,
+      });
+    });
+
+    it("counts overtime on a final's game page, and labels its scores OT", async () => {
+      const detail = await fixtureAdapter().adapter.getGameDetail("401873085");
+      expect(detail.game).toMatchObject({
+        status: "final",
+        endedIn: "overtime",
+        away: { score: 23 },
+        home: { score: 26 },
+      });
+      expect(detail.game.periods?.map((p) => p.label)).toEqual(["Q1", "Q2", "Q3", "Q4", "OT"]);
+      expect(detail.scoringPlays?.at(-1)).toMatchObject({
+        period: 5,
+        periodLabel: "OT",
+        time: "4:30",
+        teamId: "HOU",
+        tag: "Field goal",
+        text: "Ka'imi Fairbairn 57 Yd Field Goal",
+        awayScore: 23,
         homeScore: 26,
       });
     });
