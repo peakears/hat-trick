@@ -1,6 +1,6 @@
 // ESPN's unofficial, keyless site API, the same hosts as the NBA's: the scoreboard on site/v2, standings on apis/v2
 // (site/v2 standings is an empty stub), leaders on the "common" v3 API. Shapes: raw-types.ts; notes: CLAUDE.md.
-import type { LeaderGroup, StandingsBand } from "../../domain";
+import type { LeaderGroup, LiveAlertRule, StandingsBand } from "../../domain";
 
 export const LEAGUE = "nfl" as const;
 
@@ -268,3 +268,11 @@ export const PLAYER_COLUMNS: Readonly<
     career: ["gamesPlayed", "punts", "grossAvgPuntYards", "longPunt"],
   },
 };
+
+/** Live score alerts: each score by its points, a touchdown waiting for its extra point or two-point conversion. */
+export const LIVE_ALERTS = {
+  kind: "pointScores",
+  regulationPeriods: QUARTERS,
+  names: { 6: "Touchdown", 3: "Field goal", 2: "Safety" },
+  bonus: { after: 6, names: { 1: "Extra point", 2: "Two-point conversion" } },
+} as const satisfies LiveAlertRule;

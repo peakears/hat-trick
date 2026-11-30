@@ -509,8 +509,24 @@ export function adapterSupports(adapter: LeagueAdapter, feature: LeagueFeature):
  * - eachScore: every score, with the scorer from the game page's goal list (hockey's goals).
  * - lateLeadChanges: a change of lead from the last regulation period on, and the start of each overtime (for a
  *   sport that scores too often to announce each score). Read from the scores alone, so no game page is loaded.
+ * - pointScores: every score, named by how many points it was worth, and the start of each overtime (football's
+ *   touchdowns and field goals). Read from the scores alone too.
  */
-export type LiveAlertRule = { kind: "eachScore" } | { kind: "lateLeadChanges"; regulationPeriods: number };
+export type LiveAlertRule =
+  | { kind: "eachScore" }
+  | { kind: "lateLeadChanges"; regulationPeriods: number }
+  | {
+      kind: "pointScores";
+      regulationPeriods: number;
+      /** What a score worth so many points is called, capitalized: { 6: "Touchdown", 3: "Field goal", 2: "Safety" }. */
+      names: Readonly<Record<number, string>>;
+      /**
+       * A score that a bonus can follow straight after, and the bonus's names by points (a touchdown's extra point or
+       * two-point conversion): the score's alert waits a few checks for the bonus, so the two make one alert, named
+       * after the score; a bonus later than that gets an alert of its own.
+       */
+      bonus?: { after: number; names: Readonly<Record<number, string>> };
+    };
 
 export interface LeagueAdapter {
   readonly league: LeagueId;

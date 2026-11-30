@@ -128,7 +128,11 @@ describe("NFL adapter", () => {
       league: "nfl",
       name: "National Football League",
       gameStartTerm: "Kickoff",
-      liveAlerts: { kind: "lateLeadChanges", regulationPeriods: 4 },
+      liveAlerts: {
+        kind: "pointScores",
+        regulationPeriods: 4,
+        names: { 6: "Touchdown", 3: "Field goal", 2: "Safety" },
+      },
     });
     const methods = adapter as unknown as Record<string, unknown>;
     expect(methods.getGameDetail).toBeTypeOf("function");

@@ -50,7 +50,25 @@ export interface FollowState {
   period?: number;
   /** The team last seen ahead, -1 away or 1 home, kept through a tie (lateLeadChanges: a change of lead). */
   leader?: -1 | 1;
+  /** pointScores: a score that may still get its bonus (a touchdown waiting for its extra point). */
+  pending?: PendingScore;
 }
+
+/** A score waiting for its bonus. */
+export interface PendingScore {
+  side: "away" | "home";
+  /** The side's score before it. */
+  from: number;
+  /** Checks waited so far. */
+  checks: number;
+  /** Announced without its bonus after BONUS_WAIT_CHECKS; the bonus, if it comes, gets an alert of its own. */
+  announced: boolean;
+}
+
+/** How many checks a score waits for its bonus before it is announced alone: about 90 s at TRACK_POLL_MS. */
+export const BONUS_WAIT_CHECKS = 3;
+/** How many checks a score announced alone still takes a late bonus as its own (about 5 min): later, a rise is a score. */
+export const BONUS_LATE_CHECKS = 10;
 
 export interface Alert {
   /** Stable per goal, so a repeated check never posts the same goal twice. */
@@ -145,6 +163,10 @@ export function followUpdate(
     const scoreAfter = scoreLine(game);
     if (rule.kind === "lateLeadChanges") {
       alerts.push(...lateMoments(game, previous, state, rule.regulationPeriods));
+    } else if (rule.kind === "pointScores") {
+      const scored = pointScores(game, previous, rule);
+      alerts.push(...scored.alerts);
+      state.pending = scored.pending;
     } else if (goals && previous.goalCount !== undefined && goals.length > previous.goalCount) {
       const numbers = scorerGameGoalNumbers(goals);
       for (let i = previous.goalCount; i < goals.length; i++) {
@@ -181,6 +203,75 @@ export function followUpdate(
   return { state, ongoing: done ? null : ongoingText(game, options.hidden), alerts, done };
 }
 
+/** The start of an overtime the last check had not seen. */
+function overtimeAlert(game: Game, previous: FollowState, regulationPeriods: number): Alert | undefined {
+  const period = game.clock?.period ?? 0;
+  if (game.status !== "live" || period <= regulationPeriods || (previous.period ?? 0) >= period) return undefined;
+  return {
+    id: `overtime:${game.league}:${game.id}:${period}`,
+    title: `${game.clock?.label ?? "Overtime"}: ${scoreLine(game)}`,
+    body: period === regulationPeriods + 1 ? "Tied at the end of regulation" : "Still tied",
+  };
+}
+
+/**
+ * pointScores: each side's score since the last check, named by its points ("Touchdown: TB"), and the start of each
+ * overtime. A score a bonus can follow waits up to BONUS_WAIT_CHECKS for it while the game is live, then is
+ * announced with or without it. A score taken back is not announced.
+ */
+function pointScores(
+  game: Game,
+  previous: FollowState,
+  rule: Extract<LiveAlertRule, { kind: "pointScores" }>,
+): { alerts: Alert[]; pending?: PendingScore } {
+  const alerts: Alert[] = [];
+  const overtime = overtimeAlert(game, previous, rule.regulationPeriods);
+  if (overtime) alerts.push(overtime);
+  const status = gameStatusLabel(game);
+  const live = game.status === "live";
+  const { bonus } = rule;
+  let pending: PendingScore | undefined;
+  const announce = (side: "away" | "home", name: string) => {
+    const score = game[side].score ?? 0;
+    alerts.push({
+      id: `score:${game.league}:${game.id}:${side}:${score}`,
+      title: `${name}: ${game[side].team.abbrev}`,
+      body: `${scoreLine(game)} · ${status}`,
+    });
+  };
+
+  for (const side of ["away", "home"] as const) {
+    const now = game[side].score ?? 0;
+    const before = side === "away" ? previous.awayScore : previous.homeScore;
+    const held = previous.pending?.side === side ? previous.pending : undefined;
+    if (held?.announced) {
+      // Already announced alone: the next rise is its bonus if it is one, else a score of its own.
+      const bonusName = bonus?.names[now - before];
+      if (now === before)
+        pending = live && held.checks < BONUS_LATE_CHECKS ? { ...held, checks: held.checks + 1 } : undefined;
+      else if (bonusName) announce(side, bonusName);
+      else if (now > before) announce(side, rule.names[now - before] ?? "Score");
+      continue;
+    }
+    const from = held?.from ?? before;
+    const points = now - from;
+    if (points <= 0) continue;
+    if (bonus && points === bonus.after && live) {
+      const checks = held ? held.checks + 1 : 0;
+      if (checks < BONUS_WAIT_CHECKS) {
+        pending = { side, from, checks, announced: false };
+        continue;
+      }
+      announce(side, rule.names[points] ?? "Score");
+      pending = { side, from, checks, announced: true };
+      continue;
+    }
+    const withBonus = bonus && bonus.names[points - bonus.after] !== undefined ? rule.names[bonus.after] : undefined;
+    announce(side, rule.names[points] ?? withBonus ?? "Score");
+  }
+  return { alerts, pending };
+}
+
 /**
  * lateLeadChanges: from the last regulation period on, a change of lead (from one team to the other, through a tie
  * or not) and the start of each overtime. Earlier lead changes and every basket are left to the ongoing notification.
@@ -190,13 +281,8 @@ function lateMoments(game: Game, previous: FollowState, state: FollowState, regu
   const period = game.clock?.period ?? 0;
   const status = gameStatusLabel(game);
   const alerts: Alert[] = [];
-  if (period > regulationPeriods && (previous.period ?? 0) < period) {
-    alerts.push({
-      id: `overtime:${game.league}:${game.id}:${period}`,
-      title: `${game.clock?.label ?? "Overtime"}: ${scoreLine(game)}`,
-      body: period === regulationPeriods + 1 ? "Tied at the end of regulation" : "Still tied",
-    });
-  }
+  const overtime = overtimeAlert(game, previous, regulationPeriods);
+  if (overtime) alerts.push(overtime);
   const changed = previous.leader !== undefined && state.leader !== undefined && state.leader !== previous.leader;
   if (period >= regulationPeriods && changed) {
     const leading = state.leader === -1 ? game.away.team.abbrev : game.home.team.abbrev;

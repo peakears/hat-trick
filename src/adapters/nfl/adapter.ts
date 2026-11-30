@@ -19,7 +19,7 @@ import {
   LEADER_GROUPS,
   LEADERS_URL,
   LEAGUE,
-  QUARTERS,
+  LIVE_ALERTS,
   SITE_URL,
   STANDINGS_URL,
 } from "./constants";
@@ -61,8 +61,8 @@ export class NflAdapter implements LeagueAdapter {
   readonly league = LEAGUE;
   readonly name = "National Football League";
   readonly gameStartTerm = "Kickoff";
-  // Each score needs the game page's scoring plays, not built yet: late lead changes, overtime and the final instead.
-  readonly liveAlerts = { kind: "lateLeadChanges", regulationPeriods: QUARTERS } as const;
+  // Each score, named from its points on the scoreboard (the game page's summary is too big to read every 30 s).
+  readonly liveAlerts = LIVE_ALERTS;
   readonly leaderGroups = LEADER_GROUPS;
 
   private readonly client: NflClient;
