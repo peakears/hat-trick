@@ -150,7 +150,7 @@ Tests never call the live API. They run on recorded responses (fixtures) in the 
 
 #### 3. Write the adapter
 
-One folder, `src/adapters/<league>/`, with the same files as the NBA's:
+One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's and NFL's do.
 
 | File               | What it does                                                                                              |
 | ------------------ | --------------------------------------------------------------------------------------------------------- |

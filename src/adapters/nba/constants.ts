@@ -9,8 +9,6 @@ export const STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketbal
 export const LEADERS_URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete";
 export const ATHLETES_URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes";
 
-export const DEFAULT_TIMEOUT_MS = 10_000;
-
 /** One board each, in this order: ESPN sort keys ("<category group>.<stat>") for the leaders request. */
 export const LEADER_CATEGORIES = [
   { category: "offensive.avgPoints", label: "Points per game" },

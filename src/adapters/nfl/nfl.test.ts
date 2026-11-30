@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { runLeagueAdapterContract } from "../../contract/league-adapter.contract";
 import type { AdapterWarning, Game } from "../../domain";
-import { NflAdapter, NflApiError, NflResponseError } from ".";
+import { NflAdapter, EspnApiError, EspnResponseError } from ".";
 import { LEADER_CATEGORIES, LEADER_GROUPS } from "./constants";
 import { periodLabel, positionName, split } from "./mappers";
 
@@ -331,7 +331,7 @@ describe("NFL adapter", () => {
 
     it("fails on a missing core field, and drops a bad minor one with a warning", async () => {
       const broken = fixtureAdapter((url, body) => delete body.events[0].competitions[0].competitors[0].score);
-      await expect(broken.adapter.getScores("2026-11-25")).rejects.toBeInstanceOf(NflResponseError);
+      await expect(broken.adapter.getScores("2026-11-25")).rejects.toBeInstanceOf(EspnResponseError);
       const minor = fixtureAdapter((url, body) => (body.events[0].competitions[0].competitors[0].team.logo = 7));
       const [game] = await minor.adapter.getScores("2026-11-25");
       expect(game.home.team.logoUrl).toBeUndefined();
@@ -706,7 +706,7 @@ describe("NFL adapter", () => {
 
     it("fails without the header's teams", async () => {
       const { adapter } = fixtureAdapter((url, body) => body.header.competitions[0].competitors.pop());
-      await expect(adapter.getGameDetail("401873079")).rejects.toBeInstanceOf(NflResponseError);
+      await expect(adapter.getGameDetail("401873079")).rejects.toBeInstanceOf(EspnResponseError);
     });
   });
 
@@ -962,8 +962,8 @@ describe("NFL adapter", () => {
     });
   });
 
-  it("reports a failed request as an NflApiError", async () => {
+  it("reports a failed request as an EspnApiError", async () => {
     const adapter = new NflAdapter({ fetch: async () => new Response("nope", { status: 503 }) });
-    await expect(adapter.getStandings()).rejects.toBeInstanceOf(NflApiError);
+    await expect(adapter.getStandings()).rejects.toBeInstanceOf(EspnApiError);
   });
 });

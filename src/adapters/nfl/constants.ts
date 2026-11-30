@@ -8,8 +8,6 @@ export const SITE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/
 export const STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings";
 export const LEADERS_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/statistics/byathlete";
 
-export const DEFAULT_TIMEOUT_MS = 10_000;
-
 /**
  * Every board, by ESPN's sort key ("<category group>.<stat>"). Season totals, so whole numbers, except sacks (half
  * sacks, "11.5") and passer rating, with one decimal. The response names a group in lower case

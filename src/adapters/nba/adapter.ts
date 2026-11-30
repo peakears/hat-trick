@@ -1,6 +1,4 @@
-import type { z } from "zod";
 import type {
-  AdapterWarning,
   Game,
   GameDetail,
   LeaderBoard,
@@ -11,7 +9,7 @@ import type {
   Standings,
   TeamDetail,
 } from "../../domain";
-import { NbaClient, type NbaClientOptions } from "./client";
+import { EspnSource, type EspnSourceOptions } from "../espn/source";
 import {
   ATHLETES_URL,
   DEFAULT_LEADER_LIMIT,
@@ -43,11 +41,8 @@ import {
   RawTeamScheduleSchema,
   RawTeamStatsSchema,
 } from "./raw-types";
-import { parseResponse } from "./validate";
 
-export interface NbaAdapterOptions extends NbaClientOptions {
-  /** Called for each minor field the API returned in an unexpected shape. Defaults to console.warn. */
-  onWarning?: (warning: AdapterWarning) => void;
+export interface NbaAdapterOptions extends EspnSourceOptions {
   /** Injectable clock for tests (the standings' updatedAt). */
   now?: () => Date;
 }
@@ -63,24 +58,17 @@ export class NbaAdapter implements LeagueAdapter {
   // A basket every half minute is too many notifications: late lead changes, overtime and the final instead.
   readonly liveAlerts = { kind: "lateLeadChanges", regulationPeriods: QUARTERS } as const;
 
-  private readonly client: NbaClient;
-  private readonly onWarning: (warning: AdapterWarning) => void;
+  private readonly source: EspnSource;
   private readonly now: () => Date;
 
   constructor(options: NbaAdapterOptions = {}) {
-    this.client = new NbaClient(options);
-    this.onWarning = options.onWarning ?? ((w) => console.warn(`[nba] ${w.message} (${w.url})`));
+    this.source = new EspnSource("NBA", options);
     this.now = options.now ?? (() => new Date());
-  }
-
-  private async fetch<T extends z.ZodType>(url: string, schema: T, options: RequestOptions = {}): Promise<z.output<T>> {
-    const data = await this.client.get(url);
-    return parseResponse(schema, data, url, options.onWarning ?? this.onWarning);
   }
 
   /** `date` is the league's calendar date (US Eastern), like the NHL's. */
   async getScores(date: string, options?: RequestOptions): Promise<Game[]> {
-    const raw = await this.fetch(
+    const raw = await this.source.get(
       `${SITE_URL}/scoreboard?dates=${date.replaceAll("-", "")}`,
       RawScoreboardSchema,
       options,
@@ -90,7 +78,7 @@ export class NbaAdapter implements LeagueAdapter {
 
   async getStandings(options?: RequestOptions): Promise<Standings> {
     // level=3: conferences, then divisions (without it, conferences only).
-    const raw = await this.fetch(`${STANDINGS_URL}?level=3`, RawStandingsSchema, options);
+    const raw = await this.source.get(`${STANDINGS_URL}?level=3`, RawStandingsSchema, options);
     return mapStandings(raw, this.now());
   }
 
@@ -104,14 +92,18 @@ export class NbaAdapter implements LeagueAdapter {
     return Promise.all(
       categories.map(async ({ category, label }) => {
         const url = `${LEADERS_URL}?region=us&lang=en&contentorigin=espn&isqualified=true&page=1&limit=${limit}&sort=${category}:desc`;
-        return mapLeaderBoard(await this.fetch(url, RawLeadersSchema, options), category, label, limit);
+        return mapLeaderBoard(await this.source.get(url, RawLeadersSchema, options), category, label, limit);
       }),
     );
   }
 
   /** The score card and box score, from the game's summary (one request). */
   async getGameDetail(gameId: string, options?: RequestOptions): Promise<GameDetail> {
-    const raw = await this.fetch(`${SITE_URL}/summary?event=${encodeURIComponent(gameId)}`, RawSummarySchema, options);
+    const raw = await this.source.get(
+      `${SITE_URL}/summary?event=${encodeURIComponent(gameId)}`,
+      RawSummarySchema,
+      options,
+    );
     return mapSummary(raw);
   }
 
@@ -119,7 +111,7 @@ export class NbaAdapter implements LeagueAdapter {
   async getTeam(teamId: string, options?: RequestOptions): Promise<TeamDetail> {
     const team = encodeURIComponent(teamId);
     const [stats, schedule] = await Promise.all([
-      this.fetch(`${SITE_URL}/teams/${team}/athletes/statistics`, RawTeamStatsSchema, options),
+      this.source.get(`${SITE_URL}/teams/${team}/athletes/statistics`, RawTeamStatsSchema, options),
       this.getTeamSchedule(team, teamId, options),
     ]);
     return { teamId, stats: mapTeamStats(stats), ...schedule };
@@ -134,37 +126,21 @@ export class NbaAdapter implements LeagueAdapter {
     // region=us: dates come month first (see raw-types.ts).
     const query = "region=us&lang=en";
     const [athlete, regular, gamelog] = await Promise.all([
-      this.fetch(`${base}?${query}`, RawAthleteSchema, options),
-      this.extra(`${base}/stats?${query}`, RawAthleteStatsSchema, "season stats", options),
-      this.extra(`${base}/gamelog?${query}`, RawGamelogSchema, "last games", options),
+      this.source.get(`${base}?${query}`, RawAthleteSchema, options),
+      this.source.extra(`${base}/stats?${query}`, RawAthleteStatsSchema, "season stats", options),
+      this.source.extra(`${base}/gamelog?${query}`, RawGamelogSchema, "last games", options),
     ]);
     // Asked for only when the regular season lists playoffs: most players' answer would be the regular season again.
     const playoffs =
       regular && hasPlayoffStats(regular)
-        ? await this.extra(`${base}/stats?${query}&seasontype=3`, RawAthleteStatsSchema, "playoff stats", options)
+        ? await this.source.extra(
+            `${base}/stats?${query}&seasontype=3`,
+            RawAthleteStatsSchema,
+            "playoff stats",
+            options,
+          )
         : undefined;
     return mapPlayer(athlete, { regular, playoffs, gamelog });
-  }
-
-  /** A best-effort request: undefined, with a warning, if it fails. */
-  private async extra<T extends z.ZodType>(
-    url: string,
-    schema: T,
-    what: string,
-    options?: RequestOptions,
-  ): Promise<z.output<T> | undefined> {
-    try {
-      return await this.fetch(url, schema, options);
-    } catch (err) {
-      this.extraFailed(url, what, err, options);
-      return undefined;
-    }
-  }
-
-  /** A best-effort extra failed: the page shows without it, and the failure is passed on as a warning. */
-  private extraFailed(url: string, what: string, err: unknown, options?: RequestOptions): void {
-    const reason = err instanceof Error ? err.message : String(err);
-    (options?.onWarning ?? this.onWarning)({ url, message: `${what} left out: ${reason}` });
   }
 
   private async getTeamSchedule(
@@ -174,9 +150,9 @@ export class NbaAdapter implements LeagueAdapter {
   ): Promise<Pick<TeamDetail, "recent" | "upcoming" | "arena">> {
     const url = `${SITE_URL}/teams/${team}/schedule`;
     try {
-      return mapTeamSchedule(await this.fetch(url, RawTeamScheduleSchema, options), teamId);
+      return mapTeamSchedule(await this.source.get(url, RawTeamScheduleSchema, options), teamId);
     } catch (err) {
-      this.extraFailed(url, "team games", err, options);
+      this.source.extraFailed(url, "team games", err, options);
       return {};
     }
   }

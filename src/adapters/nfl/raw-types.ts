@@ -2,7 +2,7 @@
 // mappers use are listed (zod drops the rest). Core fields are plain zod (a mismatch fails the response), minor
 // ones use minor() and lists of rows lenientArray() (validate.ts). Verified on 2026-11-26 against the fixtures.
 import { z } from "zod";
-import { lenientArray, minor } from "./validate";
+import { lenientArray, minor } from "../validate";
 
 // ---------- Scoreboard: /scoreboard?dates=YYYYMMDD ----------
 

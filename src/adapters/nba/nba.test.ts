@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { runLeagueAdapterContract } from "../../contract/league-adapter.contract";
 import type { AdapterWarning, Game } from "../../domain";
-import { NbaAdapter, NbaApiError, NbaResponseError } from ".";
+import { NbaAdapter, EspnApiError, EspnResponseError } from ".";
 import { LEADER_CATEGORIES } from "./constants";
 import { birthDate, draft, periodLabel, positionName } from "./mappers";
 
@@ -765,7 +765,7 @@ describe("NBA adapter", () => {
       const { adapter } = fixtureAdapter((url, body) => {
         if (url.includes("standings")) body.children[0].children[0].standings.entries[0].stats = [];
       });
-      await expect(adapter.getStandings()).rejects.toBeInstanceOf(NbaResponseError);
+      await expect(adapter.getStandings()).rejects.toBeInstanceOf(EspnResponseError);
     });
 
     it("drops a bad minor field with a warning and keeps the rest", async () => {
@@ -790,7 +790,7 @@ describe("NBA adapter", () => {
     it("reports HTTP errors with the status", async () => {
       const adapter = new NbaAdapter({ fetch: async () => new Response("down", { status: 503 }) });
       const err = await adapter.getStandings().catch((e) => e);
-      expect(err).toBeInstanceOf(NbaApiError);
+      expect(err).toBeInstanceOf(EspnApiError);
       expect(err.status).toBe(503);
     });
   });
