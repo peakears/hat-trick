@@ -12,6 +12,7 @@ import {
   TRACK_LATE_MS,
   TRACK_LEAD_MS,
   TAP_REPEAT_MS,
+  BONUS_LATE_CHECKS,
   BONUS_WAIT_CHECKS,
   type FollowState,
 } from "./live-tracker";
@@ -404,6 +405,22 @@ describe("football: each score by its points", () => {
       ["Field goal: CAR | CAR 3–6 TB · Q2 8:15"],
       ["Touchdown: TB | CAR 3–7 TB · Q2 8:15"],
     ]);
+  });
+
+  it("holds both sides' touchdowns at once", () => {
+    expect(checks(nfl(6, 0), nfl(6, 6), nfl(7, 6), nfl(7, 7))).toEqual([
+      [],
+      [],
+      ["Touchdown: CAR | CAR 7–6 TB · Q2 8:15"],
+      ["Touchdown: TB | CAR 7–7 TB · Q2 8:15"],
+    ]);
+  });
+
+  it("takes a late kick for BONUS_LATE_CHECKS checks after the touchdown is announced alone", () => {
+    const announced = Array.from({ length: BONUS_WAIT_CHECKS + 1 }, () => nfl(0, 6));
+    const late = Array.from({ length: BONUS_LATE_CHECKS - 1 }, () => nfl(0, 6));
+    expect(checks(...announced, ...late, nfl(0, 7)).at(-1)).toEqual(["Extra point: TB | CAR 0–7 TB · Q2 8:15"]);
+    expect(checks(...announced, ...late, nfl(0, 6), nfl(0, 7)).at(-1)).toEqual(["Score: TB | CAR 0–7 TB · Q2 8:15"]);
   });
 
   it("does not hold a touchdown that ends the game, and drops one taken back", () => {
