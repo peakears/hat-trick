@@ -598,9 +598,18 @@ export function hasPlayoffStats(regular: RawAthleteStats): boolean {
   return !!regular.filters?.find((f) => f.name === "seasontype")?.options?.some((o) => o.value === "3");
 }
 
-/** The player's main stat category: the first ESPN lists that the page has columns for ("passing", "defensive"). */
-function mainCategory(raw: RawAthleteStats | undefined): string | undefined {
-  return raw?.categories.find((c) => PLAYER_COLUMNS[c.name])?.name;
+/**
+ * The player's main stat category: the first ESPN lists that the page has columns for ("passing", "defensive"). From
+ * the season stats, or, when they failed, from the game log, whose columns also start with the main category.
+ */
+function mainCategory(raw: RawAthleteStats | undefined, gamelog: RawGamelog | undefined): string | undefined {
+  const fromStats = raw?.categories.find((c) => PLAYER_COLUMNS[c.name])?.name;
+  if (fromStats || !gamelog) return fromStats;
+  for (const name of gamelog.names) {
+    const found = Object.entries(PLAYER_COLUMNS).find(([, t]) => t.columns.some((c) => c.key === name));
+    if (found) return found[0];
+  }
+  return undefined;
 }
 
 /** The category's columns that `names` has, in the table's order. */
@@ -712,7 +721,7 @@ export function mapPlayer(
   const regularStats = seasonType(extras.regular) === "2" ? extras.regular : undefined;
   // ESPN answers a playoffs request for a player without any with the regular season: keep it only if it says so.
   const playoffStats = seasonType(extras.playoffs) === "3" ? extras.playoffs : undefined;
-  const category = mainCategory(regularStats);
+  const category = mainCategory(regularStats, extras.gamelog);
   const regular = category ? seasonLines(regularStats, category, false) : undefined;
   const playoffs = category ? seasonLines(playoffStats, category, true) : undefined;
   return compact({

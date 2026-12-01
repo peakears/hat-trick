@@ -970,6 +970,22 @@ describe("NFL adapter", () => {
       expect(warnings).toHaveLength(2);
     });
 
+    it("still lists the last games when only the season stats fail", async () => {
+      const { adapter, warnings } = fixtureAdapter((url) => {
+        if (/\/stats\?/.test(url)) throw new Error("offline");
+      });
+      for (const [id, first] of [
+        ["12483", "CMP"],
+        ["4249128", "TOT"],
+        ["16339", "FG"],
+      ]) {
+        const { lastGames } = await adapter.getPlayer(id);
+        expect(lastGames.columns[0]?.label).toBe(first);
+        expect(lastGames.games).toHaveLength(5);
+      }
+      expect(warnings.length).toBeGreaterThan(0);
+    });
+
     it("words positions in Canadian spelling and sentence case", () => {
       expect(positionName("Center")).toBe("Centre");
       expect(positionName("Running Back")).toBe("Running back");
