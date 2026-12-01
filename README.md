@@ -108,7 +108,7 @@ Planned (each links to its issue):
 - [Betting odds](https://github.com/peakears/hat-trick/issues/7), if a usable source exists (off by default)
 - [More customization](https://github.com/peakears/hat-trick/issues/53) in Settings (colours, what each game card shows)
 - [Alternate app icons](https://github.com/peakears/hat-trick/issues/9), picked in Settings
-- [More leagues](https://github.com/peakears/hat-trick/issues/8) (the NFL is in progress; [golf](https://github.com/peakears/hat-trick/issues/167) next)
+- [More leagues](https://github.com/peakears/hat-trick/issues/8) ([golf](https://github.com/peakears/hat-trick/issues/167) next)
 
 See the [changelog](CHANGELOG.md) for what changed in each release.
 
