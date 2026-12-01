@@ -373,7 +373,7 @@ describe("NFL adapter", () => {
 
     it("has points for and against, with the words for them", async () => {
       const standings = await fixtureAdapter().adapter.getStandings();
-      expect(standings.scoreTerms).toEqual({ view: "Points", for: "PF", against: "PA", difference: "Point diff" });
+      expect(standings.scoreTerms).toEqual({ for: "PF", against: "PA", difference: "Point diff" });
       const buf = standings.groups[0].rows[0];
       expect(buf).toMatchObject({ team: { id: "BUF" }, goalsFor: 313, goalsAgainst: 208, goalDifferential: 105 });
       for (const row of standings.groups.flatMap((g) => g.rows)) {
