@@ -265,7 +265,7 @@ export function mapLeaderBoard(
   const entries: LeaderEntry[] = [];
   for (const a of raw.athletes ?? []) {
     const value = a.categories.find(sameGroup)?.values[index];
-    if (index < 0 || value === undefined || !Number.isFinite(value)) continue;
+    if (index < 0 || value === undefined || value === null || !Number.isFinite(value)) continue;
     const teamId = a.athlete.teamShortName;
     entries.push({
       rank: 0,

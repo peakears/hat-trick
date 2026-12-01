@@ -473,6 +473,21 @@ describe("NFL adapter", () => {
       ]);
     });
 
+    it("keeps players with null stats in other groups, and leaves out one with no value on the board", async () => {
+      // The live response lists every group for every player, with nulls for stats they have none of.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (!url.includes("sort=passing.passingYards")) return;
+        body.categories.push({ name: "kicking", names: ["fieldGoalsMade"] });
+        for (const a of body.athletes) a.categories.push({ name: "kicking", values: [null] });
+        const passing = body.athletes[0].categories.find((c: { name: string }) => c.name === "passing");
+        passing.values = passing.values.map(() => null);
+      });
+      const [yards] = await adapter.getLeaders({ category: "passing.passingYards", limit: 3 });
+      expect(yards.entries.map((e) => e.value).slice(0, 2)).toEqual([3049, 3036]);
+      expect(yards.entries.map((e) => e.player.name)).not.toContain("Joe Burrow");
+      expect(warnings).toEqual([]);
+    });
+
     it("rejects an unknown category", async () => {
       await expect(fixtureAdapter().adapter.getLeaders({ category: "kicking.punts" })).rejects.toThrow(/Unknown NFL/);
     });
