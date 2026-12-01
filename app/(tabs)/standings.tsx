@@ -85,9 +85,11 @@ export default function StandingsScreen() {
           renderSectionHeader={({ section }) => (
             <View style={{ backgroundColor: colors.background }}>
               {section.conference && (
+                // As wide as the screen, not the team cell, so "American Football Conference" stays on one line.
                 <Animated.Text
                   accessibilityRole="header"
-                  style={[styles.conference, { color: colors.accent, width: teamWidth }, pinned]}
+                  numberOfLines={1}
+                  style={[styles.conference, { color: colors.accent, width: screenWidth }, pinned]}
                 >
                   {section.conference}
                 </Animated.Text>
@@ -125,7 +127,8 @@ export default function StandingsScreen() {
                     style={[styles.band, { backgroundColor: colors.surfaceSunken, borderTopColor: colors.cardBorder }]}
                   >
                     <Animated.Text
-                      style={[styles.bandText, { color: colors.muted, width: teamWidth }, pinned]}
+                      numberOfLines={1}
+                      style={[styles.bandText, { color: colors.muted, width: screenWidth }, pinned]}
                       importantForAccessibility="no"
                     >
                       {bandStart.toUpperCase()}
