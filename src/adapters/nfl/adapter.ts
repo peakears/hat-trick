@@ -108,7 +108,8 @@ export class NflAdapter implements LeagueAdapter {
   async getGameDetail(gameId: string, options?: RequestOptions): Promise<GameDetail> {
     const id = encodeURIComponent(gameId);
     const detail = mapSummary(await this.source.get(`${SITE_URL}/summary?event=${id}`, RawSummarySchema, options));
-    if (detail.game.status !== "live") return detail;
+    // Only while the clock runs: at halftime and between quarters the scoreboard has no down and distance.
+    if (detail.game.status !== "live" || detail.game.clock?.timeRemaining === undefined) return detail;
     const event = await this.source.extra(`${SITE_URL}/scoreboard/${id}`, RawEventSchema, "down and distance", options);
     const situation = event && mapGame(event).situation;
     return situation ? { ...detail, game: { ...detail.game, situation } } : detail;

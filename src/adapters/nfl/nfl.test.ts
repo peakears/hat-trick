@@ -19,6 +19,7 @@ const FIXTURES: [RegExp, string][] = [
   [/\/summary\?event=401873079$/, "summary-401873079-final.json"], // GB 13 at LAR 26
   [/\/summary\?event=401873081$/, "summary-401873081-live.json"], // CHI at DET, live
   [/\/summary\?event=401873082$/, "summary-401873082-pre.json"], // KC at BUF, scheduled
+  // After week 12's Wednesday game; NYG 6-3-1 and WSH 4-5-1 tied.
   [/\/standings\?level=3$/, "standings-now.json"],
   // One game's scoreboard entry (the game page's down and distance while live), recorded once LV at CLE was over.
   [/\/scoreboard\/401873086$/, "scoreboard-event-401873086-final.json"],
@@ -32,7 +33,7 @@ const FIXTURES: [RegExp, string][] = [
     [new RegExp(`/athletes/${id}/gamelog\\?region=us&lang=en$`), `athlete-${id}-gamelog.json`],
   ]),
   [/\/athletes\/12483\/stats\?region=us&lang=en&seasontype=3$/, "athlete-12483-stats-playoffs.json"],
-  // Lake and McManus have played in the playoffs too; their playoff stats are not recorded, so the request fails. // after week 12's Wednesday game; NYG 6-3-1 and WSH 4-5-1 tied
+  // Lake and McManus have played in the playoffs too; their playoff stats are not recorded, so the request fails.
   ...LEADER_CATEGORIES.map(({ category }): [RegExp, string] => [
     new RegExp(`/byathlete\\?.*sort=${category.replace(".", "\\.")}:desc`),
     `leaders-${category}.json`,
@@ -675,6 +676,15 @@ describe("NFL adapter", () => {
       expect(failing.warnings.map((w) => w.message)).toEqual([
         "down and distance left out: NFL API request failed: offline",
       ]);
+    });
+
+    it("asks for no down and distance at halftime", async () => {
+      const { adapter, urls } = fixtureAdapter((url, body) => {
+        if (url.includes("/summary?event=401873081")) body.header.competitions[0].status.type.name = "STATUS_HALFTIME";
+      });
+      const detail = await adapter.getGameDetail("401873081");
+      expect(detail.game).toMatchObject({ status: "live", clock: { label: "Halftime" } });
+      expect(urls.some((u) => u.includes("/scoreboard/"))).toBe(false);
     });
 
     it("reads a single game's scoreboard entry: its own shape, recorded", async () => {
