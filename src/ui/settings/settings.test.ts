@@ -36,6 +36,8 @@ describe("parseSettings", () => {
       onboardingComplete: false,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
   });
@@ -81,6 +83,8 @@ describe("parseSettings", () => {
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
     expect(parseSettings(JSON.stringify({ theme: "purple", showBetting: true }))).toEqual({
@@ -102,6 +106,8 @@ describe("parseSettings", () => {
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
   });
@@ -182,6 +188,8 @@ describe("loadSettings / saveSettings", () => {
       onboardingComplete: true,
       league: "nba",
       scoresAllLeagues: false,
+      leagueOrder: ["nfl", "nhl", "nba"],
+      hiddenLeagues: ["nba"],
       teamAlerts: { "nhl:TOR": { live: false } },
     };
     await saveSettings(store, settings);
@@ -202,6 +210,16 @@ describe("loadSettings / saveSettings", () => {
     expect(DEFAULT_SETTINGS.scoresAllLeagues).toBe(true);
     expect(parseSettings(JSON.stringify({ scoresAllLeagues: false })).scoresAllLeagues).toBe(false);
     expect(parseSettings(JSON.stringify({ scoresAllLeagues: "no" })).scoresAllLeagues).toBe(true);
+  });
+
+  it("shows every league in the app's order until leagues are chosen, and drops a bad list", () => {
+    expect(DEFAULT_SETTINGS.leagueOrder).toEqual([]);
+    expect(DEFAULT_SETTINGS.hiddenLeagues).toEqual([]);
+    expect(parseSettings(JSON.stringify({ hiddenLeagues: ["nba"] })).hiddenLeagues).toEqual(["nba"]);
+    expect(parseSettings(JSON.stringify({ hiddenLeagues: "nba", leagueOrder: [1] }))).toMatchObject({
+      hiddenLeagues: [],
+      leagueOrder: [],
+    });
   });
 
   it("falls back to defaults, with setup done, when the store throws", async () => {

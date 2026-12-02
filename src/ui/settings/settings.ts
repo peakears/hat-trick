@@ -52,6 +52,10 @@ export interface Settings {
   league: string;
   /** Scores shows every league's games (the league row's "All"), rather than `league`'s alone. */
   scoresAllLeagues: boolean;
+  /** The order of the leagues (LeagueIds) in the league row and Scores' All view; Settings › Leagues sets it. */
+  leagueOrder: string[];
+  /** Leagues left out of the tabs (LeagueIds). Hidden rather than shown, so a league added later shows up. */
+  hiddenLeagues: string[];
   /** Per favourite, the notifications switched off for it (team-alerts.ts); every other favourite gets them all. */
   teamAlerts: TeamAlerts;
 }
@@ -75,6 +79,8 @@ export const DEFAULT_SETTINGS: Settings = {
   onboardingComplete: false,
   league: "nhl",
   scoresAllLeagues: true,
+  leagueOrder: [],
+  hiddenLeagues: [],
   teamAlerts: {},
 };
 
@@ -104,6 +110,8 @@ const schema = z.object({
   onboardingComplete: z.boolean().catch(true),
   league: z.string().min(1).catch(DEFAULT_SETTINGS.league),
   scoresAllLeagues: z.boolean().catch(DEFAULT_SETTINGS.scoresAllLeagues),
+  leagueOrder: z.array(z.string()).catch(DEFAULT_SETTINGS.leagueOrder),
+  hiddenLeagues: z.array(z.string()).catch(DEFAULT_SETTINGS.hiddenLeagues),
   // A team's entry that cannot be read is dropped (its alerts come back on), never the whole setting.
   teamAlerts: z
     .record(
