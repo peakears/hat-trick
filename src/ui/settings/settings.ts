@@ -38,6 +38,11 @@ export interface Settings {
   liveScores: boolean;
   /** While following a game, notify for each goal and the final. */
   goalAlerts: boolean;
+  /** No game start reminders and no scoring alerts between quietStart and quietEnd (quiet-hours.ts). */
+  quietHours: boolean;
+  /** Minutes after local midnight. */
+  quietStart: number;
+  quietEnd: number;
   /** Look for a newer release on GitHub (at most once a day). The only request the app makes besides game data. */
   checkForUpdates: boolean;
   /** Whose TV channels to show: "auto" uses the phone's region. */
@@ -72,6 +77,9 @@ export const DEFAULT_SETTINGS: Settings = {
   reminderLeadMinutes: 30,
   liveScores: false,
   goalAlerts: true,
+  quietHours: false,
+  quietStart: 23 * 60,
+  quietEnd: 7 * 60,
   checkForUpdates: true,
   tvRegion: "auto",
   spoilerShield: false,
@@ -101,6 +109,9 @@ const schema = z.object({
   reminderLeadMinutes: z.literal(REMINDER_LEADS).catch(DEFAULT_SETTINGS.reminderLeadMinutes),
   liveScores: z.boolean().catch(DEFAULT_SETTINGS.liveScores),
   goalAlerts: z.boolean().catch(DEFAULT_SETTINGS.goalAlerts),
+  quietHours: z.boolean().catch(DEFAULT_SETTINGS.quietHours),
+  quietStart: z.number().int().min(0).max(1439).catch(DEFAULT_SETTINGS.quietStart),
+  quietEnd: z.number().int().min(0).max(1439).catch(DEFAULT_SETTINGS.quietEnd),
   checkForUpdates: z.boolean().catch(DEFAULT_SETTINGS.checkForUpdates),
   tvRegion: z.enum(TV_REGIONS).catch(DEFAULT_SETTINGS.tvRegion),
   spoilerShield: z.boolean().catch(DEFAULT_SETTINGS.spoilerShield),

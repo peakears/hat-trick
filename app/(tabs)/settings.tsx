@@ -1,4 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -13,6 +14,7 @@ import {
   useReminderToggle,
 } from "../../src/ui/components/SettingsRows";
 import { timeLabel } from "../../src/ui/common/format";
+import { dateToMinutes, minutesToDate } from "../../src/ui/notifications/quiet-hours";
 import { installStatusText, isBusy } from "../../src/ui/updates/install-update";
 import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../../src/ui/common/links";
 import { liveTrackingAvailable } from "../../src/ui/notifications/live-tracker-native";
@@ -104,7 +106,6 @@ export default function SettingsScreen() {
           value={liveAvailable && settings.liveScores}
           onChange={setLiveScores}
           disabled={!liveAvailable}
-          last={!(liveAvailable && settings.liveScores)}
         />
         {liveAvailable && settings.liveScores && (
           <View style={styles.subSetting}>
@@ -117,8 +118,20 @@ export default function SettingsScreen() {
               }
               value={settings.goalAlerts}
               onChange={(goalAlerts) => update({ goalAlerts })}
-              last
             />
+          </View>
+        )}
+        <ToggleRow
+          label="Quiet hours"
+          detail={`No reminders or scoring alerts from ${quietLabel(settings.quietStart)} to ${quietLabel(settings.quietEnd)}.`}
+          value={settings.quietHours}
+          onChange={(quietHours) => update({ quietHours })}
+          last={!settings.quietHours}
+        />
+        {settings.quietHours && (
+          <View style={[styles.row, styles.subRow]}>
+            <TimeButton label="From" minutes={settings.quietStart} onPick={(quietStart) => update({ quietStart })} />
+            <TimeButton label="To" minutes={settings.quietEnd} onPick={(quietEnd) => update({ quietEnd })} />
           </View>
         )}
       </Section>
@@ -314,6 +327,37 @@ function NavRow({
   );
 }
 
+/** A time of day (minutes after midnight) as the app writes times: "11:00 p.m.". */
+function quietLabel(minutes: number): string {
+  return timeLabel(minutesToDate(minutes).toISOString());
+}
+
+/** "From 11:00 p.m.": opens Android's time dialog. */
+function TimeButton({ label, minutes, onPick }: { label: string; minutes: number; onPick: (minutes: number) => void }) {
+  const colors = useColors();
+  const open = () =>
+    DateTimePickerAndroid.open({
+      value: minutesToDate(minutes),
+      mode: "time",
+      onChange: (event, value) => {
+        if (event.type === "set" && value) onPick(dateToMinutes(value));
+      },
+    });
+  return (
+    <Pressable
+      onPress={open}
+      disabled={Platform.OS !== "android"}
+      hitSlop={6}
+      accessibilityRole="button"
+      accessibilityLabel={`${label} ${quietLabel(minutes)}, change`}
+      style={styles.timeButton}
+    >
+      <Text style={[styles.detail, { color: colors.muted }]}>{label}</Text>
+      <Text style={[styles.label, styles.linkText, { color: colors.accent }]}>{quietLabel(minutes)}</Text>
+    </Pressable>
+  );
+}
+
 /** A row that opens a web page in the browser. */
 function LinkRow({
   label,
@@ -352,6 +396,7 @@ const styles = StyleSheet.create({
   // A setting that belongs to the switch above it, indented under it.
   subRow: { paddingLeft: 30 },
   subSetting: { paddingLeft: 16 },
+  timeButton: { flex: 1, gap: 2 },
   value: { fontSize: 15, maxWidth: "40%" },
   divider: { borderBottomWidth: DIVIDER },
   linkText: { fontWeight: "600" },
