@@ -5,6 +5,7 @@ import type { KeyValueStore } from "../../data";
 import { TV_REGIONS, type TvRegionPreference } from "../game/broadcasts";
 import { ACCENTS, type AccentId } from "../theme/palette";
 import { STANDINGS_VIEWS, type StandingsView } from "../standings/standings";
+import { SPOILER_SCOPES, type SpoilerScope } from "../spoilers/spoilers";
 
 /**
  * User preferences, stored on the device under their own key (never under `cache:`,
@@ -49,6 +50,8 @@ export interface Settings {
   tvRegion: TvRegionPreference;
   /** Hide scores and box scores until the user taps to show them (for watching games on delay). */
   spoilerShield: boolean;
+  /** Which games the shield covers: every game, or only the favourite teams'. */
+  spoilerScope: SpoilerScope;
   /** How the Standings tab groups teams; the last view picked. */
   standingsView: StandingsView;
   /** The first-run setup was finished or skipped, so it is not shown again. */
@@ -83,6 +86,7 @@ export const DEFAULT_SETTINGS: Settings = {
   checkForUpdates: true,
   tvRegion: "auto",
   spoilerShield: false,
+  spoilerScope: "all",
   standingsView: "division",
   onboardingComplete: false,
   league: "nhl",
@@ -115,6 +119,7 @@ const schema = z.object({
   checkForUpdates: z.boolean().catch(DEFAULT_SETTINGS.checkForUpdates),
   tvRegion: z.enum(TV_REGIONS).catch(DEFAULT_SETTINGS.tvRegion),
   spoilerShield: z.boolean().catch(DEFAULT_SETTINGS.spoilerShield),
+  spoilerScope: z.enum(SPOILER_SCOPES).catch(DEFAULT_SETTINGS.spoilerScope),
   standingsView: z.enum(STANDINGS_VIEWS).catch(DEFAULT_SETTINGS.standingsView),
   // Stored settings without this field were saved by a version before first-run setup existed: that user has
   // used the app, so they skip it. Only a fresh install (nothing stored) starts with it false.

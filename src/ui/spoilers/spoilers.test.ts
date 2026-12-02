@@ -17,6 +17,17 @@ function game(id: string, status: GameStatus, extra: Partial<Game> = {}): Game {
 }
 
 describe("isGameHidden", () => {
+  it("covers only the favourites' games when the shield is for favourite teams", () => {
+    expect(isGameHidden(game("1", "final"), true, NO_REVEALS, ["nhl:TOR"])).toBe(true);
+    expect(isGameHidden(game("1", "final"), true, NO_REVEALS, ["nhl:MTL"])).toBe(false);
+    // Favourites are matched in the game's own league.
+    expect(isGameHidden(game("1", "final"), true, NO_REVEALS, ["nba:TOR"])).toBe(false);
+    // With no favourites, nothing is hidden.
+    expect(isGameHidden(game("1", "final"), true, NO_REVEALS, [])).toBe(false);
+    // Still nothing while the shield is off.
+    expect(isGameHidden(game("1", "final"), false, NO_REVEALS, ["nhl:TOR"])).toBe(false);
+  });
+
   it("hides live and finished games while the shield is on", () => {
     expect(isGameHidden(game("1", "live"), true, NO_REVEALS)).toBe(true);
     expect(isGameHidden(game("1", "final"), true, NO_REVEALS)).toBe(true);

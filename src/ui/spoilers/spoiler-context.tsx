@@ -1,13 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Game } from "../../domain";
 import { useSettings } from "../settings/settings-context";
-import { NO_REVEALS, isGameHidden, revealAllGames, revealGame, statusLabelFor, type Reveals } from "./spoilers";
+import {
+  NO_REVEALS,
+  isGameHidden,
+  revealAllGames,
+  revealGame,
+  statusLabelFor,
+  type Reveals,
+  type ShieldedGame,
+} from "./spoilers";
 
 interface SpoilerContextValue {
   /** The Settings switch. */
   enabled: boolean;
   /** True while this game's score, box score and result-revealing details should be hidden. */
-  isHidden: (game: Pick<Game, "id" | "status">) => boolean;
+  isHidden: (game: ShieldedGame) => boolean;
   /** Status text that does not give the result away while the game is hidden. */
   statusLabel: (game: Game) => string;
   /** "Show all scores" was tapped, so there is nothing left to reveal on Scores. */
@@ -22,6 +30,8 @@ const SpoilerContext = createContext<SpoilerContextValue | null>(null);
 export function SpoilerProvider({ children }: { children: ReactNode }) {
   const { settings } = useSettings();
   const enabled = settings.spoilerShield;
+  // Only the favourites' games, when the shield covers just them; undefined covers every game.
+  const only = settings.spoilerScope === "favorites" ? settings.favoriteTeams : undefined;
   const [reveals, setReveals] = useState<Reveals>(NO_REVEALS);
 
   // Turning the shield on (again) starts from everything hidden.
@@ -30,12 +40,12 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
   }, [enabled]);
 
   const isHidden = useCallback(
-    (game: Pick<Game, "id" | "status">) => isGameHidden(game, enabled, reveals),
-    [enabled, reveals],
+    (game: ShieldedGame) => isGameHidden(game, enabled, reveals, only),
+    [enabled, reveals, only],
   );
   const statusLabel = useCallback(
-    (game: Game) => statusLabelFor(game, isGameHidden(game, enabled, reveals)),
-    [enabled, reveals],
+    (game: Game) => statusLabelFor(game, isGameHidden(game, enabled, reveals, only)),
+    [enabled, reveals, only],
   );
 
   const value = useMemo<SpoilerContextValue>(

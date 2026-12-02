@@ -1,5 +1,6 @@
 import type { Game } from "../../domain";
 import { gameStatusLabel } from "../common/format";
+import { favoritesFor, involvesFavorite } from "../team/favorites";
 
 /**
  * Spoiler shield rules (scores only: Scores cards and the game page; Standings and Leaders are not shielded). Pure module: no React Native imports, so it is unit tested.
@@ -29,7 +30,23 @@ function hasScore(game: Pick<Game, "status">): boolean {
   return game.status === "live" || game.status === "final";
 }
 
-export function isGameHidden(game: Pick<Game, "id" | "status">, enabled: boolean, reveals: Reveals): boolean {
+/** Which games the shield covers: every game, or only those of the favourite teams (Settings › Watching). */
+export const SPOILER_SCOPES = ["all", "favorites"] as const;
+export type SpoilerScope = (typeof SPOILER_SCOPES)[number];
+
+export type ShieldedGame = Pick<Game, "id" | "status" | "league" | "home" | "away">;
+
+/**
+ * Whether a game's score is hidden. With `favoritesOnly` (the favourites' `league:team` keys, when the shield covers
+ * only them), a game without a favourite team is never hidden.
+ */
+export function isGameHidden(
+  game: ShieldedGame,
+  enabled: boolean,
+  reveals: Reveals,
+  favoritesOnly?: readonly string[],
+): boolean {
+  if (favoritesOnly && !involvesFavorite(game, favoritesFor(game.league, favoritesOnly))) return false;
   return enabled && hasScore(game) && !reveals.all && !reveals.games.includes(game.id);
 }
 
