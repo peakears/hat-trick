@@ -173,7 +173,8 @@ export default function StandingsScreen() {
                     <TeamLogo team={item.team} size={24} />
                     {/* Two lines, so long names ("Golden Knights") wrap on narrow screens instead of being cut off. */}
                     <Text numberOfLines={2} style={[styles.team, { color: colors.text }]}>
-                      {item.team.name}
+                      {/* The nickname ("Raiders"), so names fit beside the columns; the team page has the full name. */}
+                      {item.team.shortName ?? item.team.name}
                     </Text>
                   </Animated.View>
                   {columns.map((c) => (

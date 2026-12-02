@@ -248,7 +248,8 @@ function standingRow(
     team: {
       id: entry.team.abbreviation,
       league: LEAGUE,
-      name: entry.team.shortDisplayName ?? entry.team.displayName,
+      name: entry.team.displayName,
+      shortName: entry.team.shortDisplayName,
       abbrev: entry.team.abbreviation,
       logoUrl: entry.team.logos?.[0]?.href,
     },

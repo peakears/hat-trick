@@ -9,6 +9,8 @@ export interface Team {
   id: string;
   league: LeagueId;
   name: string;
+  /** The nickname ("Raiders", "Oilers"), where the league gives one; the Standings tab shows it to fit. */
+  shortName?: string;
   abbrev: string;
   logoUrl?: string;
 }

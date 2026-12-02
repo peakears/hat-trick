@@ -842,11 +842,11 @@ describe("NHL adapter", () => {
   });
 
   describe("standings", () => {
-    it("groups by division with common team names", async () => {
+    it("groups by division with full and common team names", async () => {
       const standings = await fixtureAdapter().adapter.getStandings();
       expect(standings.groups.map((g) => g.name)).toEqual(["Pacific", "Central", "Metropolitan", "Atlantic"]);
       expect(standings.groups[0].rows[0]).toMatchObject({
-        team: { id: "EDM", name: "Oilers" },
+        team: { id: "EDM", name: "Edmonton Oilers", shortName: "Oilers" },
         rank: 1,
         streak: "W6",
       });

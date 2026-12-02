@@ -381,15 +381,20 @@ describe("NFL adapter", () => {
       }
     });
 
-    it("names teams by their nickname, or the full name when ESPN leaves it out", async () => {
+    it("has each team's full name and nickname, and does without the nickname", async () => {
       const rows = (await fixtureAdapter().adapter.getStandings()).groups.flatMap((g) => g.rows);
-      expect(rows.find((r) => r.team.id === "LV")!.team.name).toBe("Raiders");
+      expect(rows.find((r) => r.team.id === "LV")!.team).toMatchObject({
+        name: "Las Vegas Raiders",
+        shortName: "Raiders",
+      });
       const { adapter, warnings } = fixtureAdapter((_url, body) => {
         for (const c of body.children)
           for (const d of c.children) for (const e of d.standings.entries) delete e.team.shortDisplayName;
       });
       const full = (await adapter.getStandings()).groups.flatMap((g) => g.rows);
-      expect(full.find((r) => r.team.id === "LV")!.team.name).toBe("Las Vegas Raiders");
+      const lv = full.find((r) => r.team.id === "LV")!.team;
+      expect(lv.name).toBe("Las Vegas Raiders");
+      expect(lv.shortName).toBeUndefined();
       expect(warnings).toEqual([]);
     });
 
@@ -397,7 +402,11 @@ describe("NFL adapter", () => {
       const rows = (await fixtureAdapter().adapter.getStandings()).groups.flatMap((g) => g.rows);
       const nyg = rows.find((r) => r.team.id === "NYG")!;
       expect(nyg).toMatchObject({
-        team: { name: "Giants", logoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png" },
+        team: {
+          name: "New York Giants",
+          shortName: "Giants",
+          logoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+        },
         wins: 6,
         losses: 3,
         ties: 1,

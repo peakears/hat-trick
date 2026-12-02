@@ -89,7 +89,7 @@ const RawStandingsEntrySchema = z.object({
   team: z.object({
     abbreviation: z.string().min(1),
     displayName: z.string().min(1),
-    // The nickname ("Raiders"), shown in the standings like the NHL's; the full name when it is missing.
+    // The nickname ("Raiders"), for the Standings tab; it shows the full name when this is missing.
     shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
     logos: lenientArray(z.object({ href: z.string() }), "team.logos"),
   }),
