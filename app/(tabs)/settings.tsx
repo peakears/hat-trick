@@ -13,7 +13,7 @@ import {
   TV_REGION_OPTIONS,
   useReminderToggle,
 } from "../../src/ui/components/SettingsRows";
-import { timeLabel } from "../../src/ui/common/format";
+import { timeLabel, type TimeFormat } from "../../src/ui/common/format";
 import { dateToMinutes, minutesToDate } from "../../src/ui/notifications/quiet-hours";
 import { installStatusText, isBusy } from "../../src/ui/updates/install-update";
 import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../../src/ui/common/links";
@@ -27,6 +27,12 @@ import type { UpdateStatus } from "../../src/ui/updates/updates";
 import { useColors, DIVIDER } from "../../src/ui/theme/theme";
 import { favoritesLabel } from "../../src/ui/team/favorites";
 import { APP_VERSION, useUpdate } from "../../src/ui/updates/update-context";
+
+const TIME_FORMAT_OPTIONS: { value: TimeFormat; label: string }[] = [
+  { value: "auto", label: "Auto" },
+  { value: "12h", label: "12-hour" },
+  { value: "24h", label: "24-hour" },
+];
 
 const SPOILER_SCOPE_OPTIONS: { value: SpoilerScope; label: string }[] = [
   { value: "all", label: "All games" },
@@ -158,8 +164,20 @@ export default function SettingsScreen() {
           detail="Off shows abbreviations and initials instead."
           value={settings.showLogos}
           onChange={(showLogos) => update({ showLogos })}
-          last
         />
+        <View style={styles.row}>
+          <View style={styles.rowText}>
+            <Text style={[styles.label, { color: colors.text }]}>Time</Text>
+            <Text style={[styles.detail, { color: colors.muted }]}>Auto follows your phone.</Text>
+          </View>
+          <View style={styles.picker}>
+            <Segmented
+              options={TIME_FORMAT_OPTIONS}
+              value={settings.timeFormat}
+              onChange={(timeFormat) => update({ timeFormat })}
+            />
+          </View>
+        </View>
       </Section>
 
       <Section title="Watching">

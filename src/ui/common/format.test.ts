@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Game, GameStatus, Standings } from "../../domain";
 import {
+  resolveUse24h,
+  timeLabel,
   addDays,
   dateLabel,
   dateToPickerValue,
@@ -57,6 +59,30 @@ describe("dates", () => {
     expect(dateLabel("2026-11-16", "2026-11-17")).toBe("Yesterday");
     expect(dateLabel("2026-11-18", "2026-11-17")).toBe("Tomorrow");
     expect(dateLabel("2026-11-20", "2026-11-17")).toMatch(/20/);
+  });
+});
+
+describe("time format", () => {
+  // 7:05 pm and 9:30 am local time, whatever the time zone the tests run in.
+  const evening = new Date(2026, 11, 2, 19, 5).toISOString();
+  const morning = new Date(2026, 11, 2, 9, 30).toISOString();
+
+  it("writes the 24-hour clock itself", () => {
+    expect(timeLabel(evening, true)).toBe("19:05");
+    expect(timeLabel(morning, true)).toBe("09:30");
+  });
+
+  it("writes the 12-hour clock with AM or PM", () => {
+    expect(timeLabel(evening, false)).toMatch(/^7:05\s?(PM|p\.m\.)$/i);
+    expect(timeLabel(morning, false)).toMatch(/^9:30\s?(AM|a\.m\.)$/i);
+  });
+
+  it("follows the phone with Auto, and the locale when the phone cannot say", () => {
+    expect(resolveUse24h("auto", true)).toBe(true);
+    expect(resolveUse24h("auto", false)).toBe(false);
+    expect(resolveUse24h("auto", null)).toBeUndefined();
+    expect(resolveUse24h("24h", false)).toBe(true);
+    expect(resolveUse24h("12h", true)).toBe(false);
   });
 });
 

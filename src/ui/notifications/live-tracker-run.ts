@@ -7,6 +7,7 @@
 // stop once the app leaves the front.
 import { loadSettings, type Settings } from "../settings/settings";
 import { inQuietHours } from "./quiet-hours";
+import { applyTimeFormat } from "../common/clock-native";
 import { scoresToday } from "../common/format";
 import {
   followKey,
@@ -86,6 +87,7 @@ export async function startLiveTracking(): Promise<void> {
   if (startingSince !== undefined && Date.now() - startingSince < START_TIMEOUT_MS) return;
   const { data, store } = getServices();
   const settings = await loadSettings(store);
+  applyTimeFormat(settings.timeFormat);
   if (!wanted(settings)) return;
   const games = (await gamesNow(data, settings, Date.now())).toFollow.filter((g) => !stoppedGames.has(followKey(g)));
   if (games.length === 0 || running) return;
@@ -112,6 +114,7 @@ async function runLoop(): Promise<void> {
     while (!stopRequested) {
       keepAwake(KEEP_AWAKE_MS); // renewed each check, so a loop that dies lets it lapse
       const settings = await loadSettings(store);
+      applyTimeFormat(settings.timeFormat);
       if (!wanted(settings)) break;
       const now = Date.now();
       const today = await gamesNow(data, settings, now);

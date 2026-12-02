@@ -5,6 +5,7 @@ import type { LeagueId } from "../../domain";
 import { AsyncStorageStore } from "../data/async-storage-store";
 import { toggleFavorite } from "../team/favorites";
 import { pruneAlerts } from "../notifications/team-alerts";
+import { applyTimeFormat } from "../common/clock-native";
 import { DEFAULT_SETTINGS, colorSchemeOverride, loadSettings, saveSettings, type Settings } from "./settings";
 
 // Keep the splash screen up until the stored theme is applied, so a dark-theme user never sees a light flash.
@@ -26,6 +27,8 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
+  // Before the screens below draw, so every time they write follows the setting (and the phone's switch).
+  applyTimeFormat(settings.timeFormat);
 
   useEffect(() => {
     let active = true;
