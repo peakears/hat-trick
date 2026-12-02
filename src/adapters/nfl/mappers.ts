@@ -183,7 +183,7 @@ function standingRow(entry: RawStandingsEntry, rank: number, divisionName: strin
     team: {
       id: entry.team.abbreviation,
       league: LEAGUE,
-      name: entry.team.displayName,
+      name: entry.team.shortDisplayName ?? entry.team.displayName,
       abbrev: entry.team.abbreviation,
       logoUrl: entry.team.logos?.[0]?.href,
     },
