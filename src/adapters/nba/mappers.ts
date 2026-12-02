@@ -147,6 +147,7 @@ function scoreboardTeam(team: RawEvent["competitions"][number]["competitors"][nu
     id: team.abbreviation,
     league: LEAGUE,
     name: team.displayName,
+    shortName: team.shortDisplayName,
     abbrev: team.abbreviation,
     logoUrl: team.logo,
   };

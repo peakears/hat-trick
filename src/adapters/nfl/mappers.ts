@@ -96,7 +96,14 @@ function gameClock({ period = 0, displayClock, type }: RawStatus): GameClock {
 }
 
 function team(raw: RawCompetitor["team"]): Team {
-  return { id: raw.abbreviation, league: LEAGUE, name: raw.displayName, abbrev: raw.abbreviation, logoUrl: raw.logo };
+  return {
+    id: raw.abbreviation,
+    league: LEAGUE,
+    name: raw.displayName,
+    shortName: raw.shortDisplayName,
+    abbrev: raw.abbreviation,
+    logoUrl: raw.logo,
+  };
 }
 
 /** Each quarter's points, from both teams' linescores, while live or final. */

@@ -173,7 +173,11 @@ describe("NFL adapter", () => {
         status: "final",
         endedIn: "regulation",
         startTime: "2026-11-26T01:00:00.000Z",
-        away: { team: { id: "GB", abbrev: "GB", name: "Green Bay Packers" }, score: 13, record: "6-5" },
+        away: {
+          team: { id: "GB", abbrev: "GB", name: "Green Bay Packers", shortName: "Packers" },
+          score: 13,
+          record: "6-5",
+        },
         home: { team: { id: "LAR", name: "Los Angeles Rams" }, score: 26, record: "7-4" },
         venue: { name: "SoFi Stadium", city: "Inglewood" },
       });

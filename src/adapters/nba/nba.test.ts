@@ -143,7 +143,7 @@ describe("NBA adapter", () => {
         status: "live",
         clock: { period: 4, label: "Q4", timeRemaining: "4:06" },
         away: {
-          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers" },
+          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers", shortName: "Pacers" },
           record: expect.stringMatching(/^\d+-\d+$/),
         },
         home: { team: { id: "NY", name: "New York Knicks" }, record: "10-6" },

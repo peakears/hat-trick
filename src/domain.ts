@@ -9,7 +9,7 @@ export interface Team {
   id: string;
   league: LeagueId;
   name: string;
-  /** The nickname ("Raiders", "Oilers"), where the league gives one; the Standings tab shows it to fit. */
+  /** The nickname ("Raiders", "Oilers"), where the league gives one; the Standings tab and score cards show it. */
   shortName?: string;
   abbrev: string;
   logoUrl?: string;

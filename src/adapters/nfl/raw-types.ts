@@ -11,6 +11,8 @@ const RawScoreboardTeamSchema = z.object({
   id: minor(z.string(), "team.id"),
   abbreviation: z.string().min(1),
   displayName: z.string().min(1),
+  // The nickname ("Rams"), which the score cards show; the full name when it is missing.
+  shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
   logo: minor(z.string(), "team.logo"),
 });
 
