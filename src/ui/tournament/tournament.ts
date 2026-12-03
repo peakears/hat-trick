@@ -49,6 +49,14 @@ export function progressLabel(entry: LeaderboardEntry, h24?: boolean): string {
   }
 }
 
+/**
+ * How wide the progress (Thru) column needs to be: room for a tee time ("1:19 PM*") only when a row shows one, else
+ * just "17", "F" or "CUT", so the column sits close to the scores.
+ */
+export function progressColumnWidth(entries: readonly LeaderboardEntry[], h24?: boolean): number {
+  return entries.some((e) => progressLabel(e, h24).length > 3) ? 70 : 36;
+}
+
 /** The position column: "T5", or a dash for a player with none (not started, or out). */
 export function positionLabel(entry: LeaderboardEntry): string {
   return entry.position ?? "–";

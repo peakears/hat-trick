@@ -22,6 +22,7 @@ import {
   entrySpoken,
   leaderboardSections,
   positionLabel,
+  progressColumnWidth,
   progressLabel,
   toParLabel,
   tournamentInfo,
@@ -67,6 +68,8 @@ export default function TournamentScreen() {
   const sections: LeaderboardSection[] = hidden ? [] : leaderboardSections(t);
   // Before the start, the progress column holds tee times, so it is called that.
   const progressHeading = t.status === "scheduled" ? "Tee time" : "Thru";
+  // Wide enough for a tee time only while one is shown: once all have teed off, "17" and "F" sit by the scores.
+  const progress = [styles.progress, { width: t.status === "scheduled" ? 70 : progressColumnWidth(t.leaderboard) }];
 
   const row = (e: LeaderboardEntry) => {
     const expanded = open === e.player.id;
@@ -103,7 +106,7 @@ export default function TournamentScreen() {
             {e.toPar === undefined ? "" : toParLabel(e.toPar)}
           </Text>
           <Text style={[styles.today, tabular, { color: colors.muted }]}>{e.today ?? ""}</Text>
-          <Text style={[styles.progress, tabular, { color: colors.muted }]}>{progressLabel(e)}</Text>
+          <Text style={[progress, tabular, { color: colors.muted }]}>{progressLabel(e)}</Text>
         </Pressable>
         {expanded && (
           <View style={styles.scorecard}>
@@ -161,9 +164,7 @@ export default function TournamentScreen() {
                 <Text style={[styles.name, styles.heading, { color: colors.muted }]}>PLAYER</Text>
                 <Text style={[styles.toPar, styles.heading, { color: colors.muted }]}>TOT</Text>
                 <Text style={[styles.today, styles.heading, { color: colors.muted }]}>RND</Text>
-                <Text style={[styles.progress, styles.heading, { color: colors.muted }]}>
-                  {progressHeading.toUpperCase()}
-                </Text>
+                <Text style={[progress, styles.heading, { color: colors.muted }]}>{progressHeading.toUpperCase()}</Text>
               </View>
             )}
           </>

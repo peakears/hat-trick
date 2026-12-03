@@ -8,6 +8,7 @@ import {
   entrySpoken,
   isOut,
   leaderboardSections,
+  progressColumnWidth,
   progressLabel,
   roundNines,
   toParLabel,
@@ -59,6 +60,13 @@ describe("tournament labels", () => {
       "17:19*",
     );
     expect(progressLabel(entry({ state: "scheduled" }))).toBe("–");
+  });
+
+  it("makes room in the progress column for tee times only when one is shown", () => {
+    expect(progressColumnWidth([entry({ thru: 17 }), entry({ state: "finished" }), entry({ state: "cut" })])).toBe(36);
+    expect(
+      progressColumnWidth([entry({ thru: 17 }), entry({ state: "scheduled", teeTime: "2026-12-03T17:19Z" })], true),
+    ).toBe(70);
   });
 
   it("writes a tournament's days and status", () => {

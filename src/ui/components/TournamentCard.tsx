@@ -13,6 +13,7 @@ import {
   cardEntries,
   entrySpoken,
   positionLabel,
+  progressColumnWidth,
   progressLabel,
   toParLabel,
   tournamentStatusLabel,
@@ -36,6 +37,7 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
   const favoriteIds = favoritePlayerIds(tournament.league, settings.favoritePlayers);
   const { top, favorites } = cardEntries(tournament, undefined, favoriteIds);
   const entries = [...top, ...favorites];
+  const progress = [styles.progress, { width: progressColumnWidth(entries) }];
   const favorite = new Set(favoriteIds);
   const status = tournamentStatusLabel(tournament);
   const sub = [status, tournament.course].filter(Boolean).join(" · ");
@@ -56,7 +58,7 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
           {toParLabel(e.toPar)}
         </Text>
       )}
-      <Text style={[styles.progress, tabular, { color: colors.muted }]}>{progressLabel(e)}</Text>
+      <Text style={[progress, tabular, { color: colors.muted }]}>{progressLabel(e)}</Text>
     </View>
   );
 
@@ -106,7 +108,7 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
               // The progress column is a bare hole count ("12"), so it is headed.
               <View style={styles.row}>
                 <View style={styles.name} />
-                <Text style={[styles.progress, styles.caption, { color: colors.muted }]}>THRU</Text>
+                <Text style={[progress, styles.caption, { color: colors.muted }]}>THRU</Text>
               </View>
             )}
             {top.map(row)}
