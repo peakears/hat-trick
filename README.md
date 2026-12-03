@@ -35,7 +35,6 @@ Every league (NHL, NBA and NFL):
 - **Spoiler shield** that hides scores until you tap Show, for games you watch on delay
 - **Quiet hours** with no reminders or alerts overnight
 - **Your look:** light, dark or pure black, six accent colours, logos on or off, 12- or 24-hour time
-- **Works offline** with the last data it fetched
 - **Update notice** that downloads and installs new releases for you
 
 By league:
