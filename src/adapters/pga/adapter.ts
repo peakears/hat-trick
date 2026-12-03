@@ -3,6 +3,7 @@ import type {
   LeaderBoard,
   LeaderQuery,
   LeagueAdapter,
+  PlayerDetail,
   RequestOptions,
   Scorecard,
   Standings,
@@ -10,6 +11,7 @@ import type {
 } from "../../domain";
 import { EspnSource, type EspnSourceOptions } from "../espn/source";
 import {
+  ATHLETES_URL,
   CALENDAR_TTL_MS,
   DEFAULT_LEADER_LIMIT,
   LEADER_CATEGORIES,
@@ -20,8 +22,10 @@ import {
   SCOREBOARD_URL,
   STATS_URL,
 } from "./constants";
-import { eventsOn, mapLeaderBoard, mapScorecard, mapStandings, mapTournament } from "./mappers";
+import { eventsOn, mapLeaderBoard, mapPlayer, mapScorecard, mapStandings, mapTournament } from "./mappers";
 import {
+  RawAthleteBioSchema,
+  RawAthleteOverviewSchema,
   RawCalendarSchema,
   RawLeaderboardSchema,
   RawPlayerSummarySchema,
@@ -36,8 +40,8 @@ export interface PgaAdapterOptions extends EspnSourceOptions {
 
 /**
  * The PGA Tour from ESPN's keyless golf API: the week's tournaments with their leaderboards (in place of games: a
- * field of players, not two teams), each player's scorecard, the FedEx Cup (as standings) and season stat leaders.
- * Game, team and player pages are left out.
+ * field of players, not two teams), each player's scorecard, the FedEx Cup (as standings), season stat leaders
+ * and player pages (bio, season, ranks, recent events). Game and team pages are left out.
  */
 export class PgaAdapter implements LeagueAdapter {
   readonly league = LEAGUE;
@@ -73,6 +77,20 @@ export class PgaAdapter implements LeagueAdapter {
   async getScorecard(tournamentId: string, playerId: string, options?: RequestOptions): Promise<Scorecard> {
     const url = `${PLAYER_SUMMARY_URL}/${encodeURIComponent(tournamentId)}/playersummary?player=${encodeURIComponent(playerId)}`;
     return mapScorecard(await this.source.get(url, RawPlayerSummarySchema, options), tournamentId);
+  }
+
+  /**
+   * A golfer's page: the bio (region=us, so the birth date is month first), and the season overview as an extra (40 to
+   * 200 KB: left out if it fails, the page keeps the bio).
+   */
+  async getPlayer(playerId: string, options?: RequestOptions): Promise<PlayerDetail> {
+    const base = `${ATHLETES_URL}/${encodeURIComponent(playerId)}`;
+    const query = "region=us&lang=en";
+    const [bio, overview] = await Promise.all([
+      this.source.get(`${base}?${query}`, RawAthleteBioSchema, options),
+      this.source.extra(`${base}/overview?${query}`, RawAthleteOverviewSchema, "season overview", options),
+    ]);
+    return mapPlayer(bio, overview);
   }
 
   /** The FedEx Cup: the season's points, best first. */

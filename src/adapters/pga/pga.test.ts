@@ -18,6 +18,10 @@ const FIXTURES: [RegExp, string][] = [
   [/\/401850980\/playersummary\?player=10057$/, "playersummary-401850980-10057-final.json"], // Ramey, the winner
   [/\/401850980\/playersummary\?player=10048$/, "playersummary-401850980-10048-cut.json"], // missed the cut
   [/\/401850980\/playersummary\?player=6017$/, "playersummary-401850980-6017-wd.json"], // C.T. Pan, withdrew in R2
+  [/\/athletes\/9478\?region=us&lang=en$/, "athlete-9478.json"], // Scottie Scheffler
+  [/\/athletes\/9478\/overview\?region=us&lang=en$/, "athlete-9478-overview.json"],
+  [/\/athletes\/11378\?region=us&lang=en$/, "athlete-11378.json"], // Robert MacIntyre: no weight
+  [/\/athletes\/11378\/overview\?region=us&lang=en$/, "athlete-11378-overview.json"],
   [/sort=general\.cupPoints:desc/, "stats-cupPoints.json"],
   ...LEADER_CATEGORIES.map(({ category }): [RegExp, string] => [
     new RegExp(`sort=general\\.${category}:`),
@@ -86,7 +90,7 @@ runLeagueAdapterContract({
     leaderQueries: [{}, { category: "scoringAverage", limit: 3 }, { category: "greensInRegPct" }],
     gameIds: [],
     teamIds: [],
-    playerIds: [],
+    playerIds: ["9478", "11378"],
     playGameIds: [],
     specialEventDates: [],
     tournamentDates: ["2026-12-03", "2026-11-15", "2026-12-10", "2026-12-01"],
@@ -111,14 +115,16 @@ describe("PGA adapter", () => {
     await adapter.getScorecard("401850980", "10057");
     await adapter.getScorecard("401850980", "6017");
     await adapter.getScorecard("401850982", "10140");
+    await adapter.getPlayer("9478");
+    await adapter.getPlayer("11378");
     expect(warnings).toEqual([]);
   });
 
-  it("names the league and has tournaments and scorecards, and none of the team sports' pages", () => {
+  it("names the league and has tournaments, scorecards and player pages, and none of the team sports' pages", () => {
     const adapter = new PgaAdapter();
     expect(adapter).toMatchObject({ league: "pga", name: "PGA Tour", gameStartTerm: "Tee time" });
     expect("liveAlerts" in adapter).toBe(false);
-    for (const method of ["getGameDetail", "getPlays", "getTeam", "getPlayer", "getSpotlight", "getSpecialEvents"]) {
+    for (const method of ["getGameDetail", "getPlays", "getTeam", "getSpotlight", "getSpecialEvents"]) {
       expect(method in adapter, method).toBe(false);
     }
   });
@@ -368,6 +374,72 @@ describe("PGA adapter", () => {
     it("rejects an unknown category", async () => {
       await expect(fixtureAdapter().adapter.getLeaders({ category: "putts" })).rejects.toThrow(/Unknown PGA/);
     });
+  });
+
+  it("maps a golfer's page: bio, season, majors, ranks and recent events", async () => {
+    const { adapter, urls } = fixtureAdapter();
+    const p = await adapter.getPlayer("9478");
+    expect(urls).toEqual([
+      "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/athletes/9478?region=us&lang=en",
+      "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/athletes/9478/overview?region=us&lang=en",
+    ]);
+    expect(p.player).toMatchObject({ id: "9478", league: "pga", name: "Scottie Scheffler", country: "USA" });
+    expect(p.bio).toEqual({
+      birthDate: "1996-06-21",
+      birthPlace: "Dallas, Texas",
+      heightIn: 75,
+      heightCm: 191,
+      weightLb: 200,
+      weightKg: 91,
+      handedness: "R",
+      handednessTerm: "Plays",
+      draftless: true,
+      turnedPro: 2018,
+      college: "Texas",
+    });
+    expect(p.seasonLabel).toBe("2026");
+    expect(p.season).toEqual([
+      { label: "Events", value: "20" },
+      { label: "Cuts made", value: "19" },
+      { label: "Top 10s", value: "13" },
+      { label: "Wins", value: "3" },
+      { label: "Scoring avg", value: "67.9" },
+      { label: "Earnings", value: "$30,937,524" },
+    ]);
+    expect(p.seasonSplits?.map((s) => s.label)).toEqual(["Majors"]);
+    expect(p.ranks?.slice(0, 3)).toEqual([
+      { label: "FedEx Cup points", value: expect.any(String), rank: expect.stringMatching(/^\d+(st|nd|rd|th)$/) },
+      { label: "Scoring average", value: "67.9", rank: "1st" },
+      { label: "Earnings", value: "$30,937,524", rank: "1st" },
+    ]);
+    expect(p.ranks?.find((r) => r.label === "Driving accuracy")?.value).toMatch(/%$/);
+    const recent = p.recentTournaments!.rows;
+    expect(recent[0]).toMatchObject({ tournamentId: "401850982", name: "Hero World Challenge", date: "2026-12-03" });
+    expect(recent.map((r) => r.date)).toEqual([...recent.map((r) => r.date)].sort().reverse());
+    expect(p.lastGames.games).toEqual([]);
+  });
+
+  it("writes a withdrawal in a golfer's recent events, and keeps the page when the overview fails", async () => {
+    const p = await fixtureAdapter().adapter.getPlayer("11378");
+    expect(p.bio.weightLb).toBeUndefined();
+    expect(p.recentTournaments!.rows.find((r) => r.name === "FedEx St. Jude Championship")?.values).toEqual({
+      pos: "WD",
+      toPar: "+12",
+    });
+    expect(p.recentTournaments!.rows.find((r) => r.name === "BMW Championship")?.values).toEqual({
+      pos: "T7",
+      toPar: "-10",
+      earnings: "$667,500",
+    });
+
+    const { adapter, warnings } = fixtureAdapter((url) => {
+      if (url.includes("/overview")) throw new Error("offline");
+    });
+    const bare = await adapter.getPlayer("11378");
+    expect(bare.player.name).toBe("Robert MacIntyre");
+    expect(bare.recentTournaments).toBeUndefined();
+    expect(bare.ranks?.map((r) => r.label)).toEqual(["FedEx Cup points", "Scoring average", "Earnings"]);
+    expect(warnings.some((w) => w.url.includes("/overview"))).toBe(true);
   });
 
   it("reads to par in words", () => {

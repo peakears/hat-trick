@@ -8,15 +8,30 @@ import type {
   LeaderEntry,
   LeaderboardEntry,
   Player,
+  PlayerDetail,
+  PlayerTournamentLine,
   PointsRow,
   RoundScore,
   Scorecard,
   Standings,
+  StatItem,
+  StatRank,
   Tournament,
 } from "../../domain";
+import { birthDate, bodySize } from "../espn/athlete";
 import { compact } from "../espn/compact";
 import { DEFAULT_ROUNDS, LEAGUE, POINTS_BANDS } from "./constants";
-import type { RawCalendar, RawCompetitor, RawLeaderboard, RawPlayerSummary, RawStats } from "./raw-types";
+import { PLAYER_RANKS, PLAYER_SEASON_LABELS, RECENT_COLUMNS } from "./constants";
+import type {
+  RawAthleteBio,
+  RawAthleteOverview,
+  RawCalendar,
+  RawCompetitor,
+  RawLeaderboard,
+  RawPlayerSummary,
+  RawRecentEvent,
+  RawStats,
+} from "./raw-types";
 
 /** The day part of an ESPN time ("2026-12-03T05:00Z" -> "2026-12-03"). */
 const day = (time: string) => time.slice(0, 10);
@@ -278,4 +293,89 @@ export function mapLeaderBoard(
   const format = percent ? ("percent" as const) : money ? ("money" as const) : undefined;
   // Money is written whole by its format, so no decimals are sent with it.
   return compact({ category, label, decimals: money ? undefined : decimals, format, entries: shown });
+}
+
+// ---------- Player page ----------
+
+/** One split of the overview's season line ("PGA Tour", "Majors") as tiles, under the app's own labels. */
+function splitTiles(labels: string[], stats: string[]): StatItem[] {
+  return labels.flatMap((label, i) => {
+    const value = stats[i];
+    const name = PLAYER_SEASON_LABELS[label];
+    return name && value !== undefined && value !== "" && value !== "--" ? [{ label: name, value }] : [];
+  });
+}
+
+/** A recent event's line: the finish ("T7", "CUT", "WD"), the total to par and the money, when paid. */
+function recentLine(event: RawRecentEvent): PlayerTournamentLine {
+  const c = event.competitions[0].competitors[0];
+  const stat = (name: string) => c.stats?.find((s) => s.name === name)?.displayValue;
+  const status = c.status;
+  const out = status?.type.name === "STATUS_CUT" ? (status.type.shortDetail ?? "CUT") : undefined;
+  const position = status?.position?.displayName;
+  const toPar = stat("scoreToPar");
+  const money = stat("amount");
+  return {
+    tournamentId: event.id,
+    name: event.name,
+    date: day(event.date),
+    values: Object.fromEntries(
+      Object.entries({
+        pos: out ?? (position && position !== "-" ? position : undefined),
+        toPar: toPar && toPar !== "-" ? toPar : undefined,
+        earnings: money && /^\$[\d,]+$/.test(money) && money !== "$0" ? money : undefined,
+      }).filter((e): e is [string, string] => e[1] !== undefined),
+    ),
+  };
+}
+
+/** Collapses ESPN's padding in a place name ("Dallas, Texas      " -> "Dallas, Texas"). */
+const tidy = (text: string | undefined) => text?.replace(/\s+/g, " ").replace(/\s+,/g, ",").trim() || undefined;
+
+/**
+ * A golfer's page: the bio, the season (the PGA Tour line as tiles, majors below), where they rank, and their last
+ * events on this tour. The overview is an extra: without it the page has the bio and the bio's three ranked stats.
+ */
+export function mapPlayer(bio: RawAthleteBio, overview: RawAthleteOverview | undefined): PlayerDetail {
+  const a = bio.athlete;
+  const stats = overview?.statistics;
+  const splits = stats?.splits ?? [];
+  const tour = splits.find((s) => s.displayName === "PGA Tour");
+  const others = splits.filter((s) => s !== tour);
+  // The overview's rankings, with the bio's summary filling in the ones it lacks (the FedEx Cup, scoring average).
+  const ranked = new Map<string, { displayValue: string; rankDisplayValue?: string }>();
+  for (const s of a.statsSummary?.statistics ?? []) ranked.set(s.name, s);
+  for (const s of overview?.seasonRankings?.categories ?? []) ranked.set(s.name, s);
+  const ranks: StatRank[] = PLAYER_RANKS.flatMap((r) => {
+    const s = ranked.get(r.name);
+    if (!s?.rankDisplayValue) return [];
+    return [{ label: r.label, value: r.percent ? `${s.displayValue}%` : s.displayValue, rank: s.rankDisplayValue }];
+  });
+  const recent = (overview?.recentTournaments ?? []).find((t) => t.slug === LEAGUE)?.eventsStats ?? [];
+  return compact({
+    player: athlete(a),
+    active: a.status ? a.status.type === "active" : true,
+    goalie: false,
+    bio: compact({
+      birthDate: birthDate(a.displayDOB),
+      birthPlace: tidy(a.displayBirthPlace),
+      ...bodySize(a.displayHeight, a.displayWeight),
+      handedness: a.hand?.abbreviation,
+      handednessTerm: "Plays",
+      draftless: true,
+      turnedPro: a.turnedPro,
+      college: a.college?.name,
+    }),
+    seasonLabel: bio.season ? String(bio.season.year) : undefined,
+    season: stats && tour ? splitTiles(stats.labels, tour.stats) : [],
+    seasonSplits:
+      stats && others.length > 0
+        ? others.map((s) => ({ label: s.displayName, items: splitTiles(stats.labels, s.stats) }))
+        : undefined,
+    career: { regularSeason: [], playoffs: [] },
+    lastGames: { columns: [], games: [] },
+    seasons: { columns: [], rows: [] },
+    ranks: ranks.length > 0 ? ranks : undefined,
+    recentTournaments: recent.length > 0 ? { columns: RECENT_COLUMNS, rows: recent.map(recentLine) } : undefined,
+  });
 }

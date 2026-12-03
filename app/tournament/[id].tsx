@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams, type ErrorBoundaryProps } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from "expo-router";
 import { useState } from "react";
 import { Pressable, SectionList, StyleSheet, Text, View } from "react-native";
 import type { LeaderboardEntry, Tournament } from "../../src/domain";
@@ -9,6 +9,7 @@ import { RevealButton } from "../../src/ui/components/ShieldUi";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { CrashScreen, ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
+import { playerRoute } from "../../src/ui/common/routes";
 import { usePageLeague } from "../../src/ui/data/use-page-league";
 import { usePolled } from "../../src/ui/data/use-polled";
 import { useSpoilers } from "../../src/ui/spoilers/spoiler-context";
@@ -43,6 +44,8 @@ export default function TournamentScreen() {
   const tournament = usePolled(`${league}:tournament:${id}`, (o) => sports.getTournament(league, id, o));
   const [open, setOpen] = useState<string | undefined>(undefined);
   const hasScorecards = sports.supports(league, "scorecard");
+  const hasPlayers = sports.supports(league, "player");
+  const router = useRouter();
 
   if (tournament.loading) return <ListSkeleton rows={12} />;
   if (!tournament.data) {
@@ -62,8 +65,9 @@ export default function TournamentScreen() {
 
   const row = (e: LeaderboardEntry) => {
     const expanded = open === e.player.id;
-    // A player not started has no card to show yet.
-    const opens = hasScorecards && e.toPar !== undefined;
+    // A player not started has no card to show yet, but still a link to their page.
+    const hasCard = hasScorecards && e.toPar !== undefined;
+    const opens = hasCard || hasPlayers;
     return (
       <View style={[styles.rowWrap, { borderBottomColor: colors.border }]}>
         <Pressable
@@ -73,7 +77,11 @@ export default function TournamentScreen() {
           accessibilityRole={opens ? "button" : undefined}
           accessibilityState={opens ? { expanded } : undefined}
           accessibilityLabel={entrySpoken(e)}
-          accessibilityHint={opens ? (expanded ? "Hides the scorecard" : "Shows the scorecard") : undefined}
+          accessibilityHint={
+            opens
+              ? `${expanded ? "Hides" : "Shows"} ${hasCard ? "the scorecard" : "a link to the player's page"}`
+              : undefined
+          }
         >
           <Text style={[styles.position, tabular, { color: colors.muted }]}>{positionLabel(e)}</Text>
           <Flag player={e.player} />
@@ -88,8 +96,21 @@ export default function TournamentScreen() {
         </Pressable>
         {expanded && (
           <View style={styles.scorecard}>
-            <Earnings entry={e} />
-            <ScorecardView league={league} tournamentId={t.id} entry={e} />
+            <View style={styles.expandedTop}>
+              <Earnings entry={e} />
+              {hasPlayers && (
+                <Pressable
+                  onPress={() => router.push(playerRoute(e.player))}
+                  accessibilityRole="link"
+                  accessibilityLabel={`${e.player.name}, open player page`}
+                  hitSlop={8}
+                  style={styles.playerLink}
+                >
+                  <Text style={[styles.info, styles.linkText, { color: colors.accent }]}>Player page ›</Text>
+                </Pressable>
+              )}
+            </View>
+            {hasCard && <ScorecardView league={league} tournamentId={t.id} entry={e} />}
           </View>
         )}
       </View>
@@ -209,4 +230,7 @@ const styles = StyleSheet.create({
   progress: { width: 70, fontSize: 13, textAlign: "right" },
   scorecard: { paddingBottom: 8, gap: 6 },
   flagSpace: { width: 24 },
+  expandedTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 20 },
+  playerLink: { marginLeft: "auto" },
+  linkText: { fontWeight: "600" },
 });

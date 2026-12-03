@@ -9,7 +9,7 @@ import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { TeamLogo } from "../../src/ui/components/TeamLogo";
 import { PointsStandings } from "../../src/ui/components/PointsStandings";
 import { favoritesFor, isFavorite } from "../../src/ui/team/favorites";
-import { teamRoute } from "../../src/ui/common/routes";
+import { playerRoute, teamRoute } from "../../src/ui/common/routes";
 import { useSettings } from "../../src/ui/settings/settings-context";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
 import { useLeague } from "../../src/ui/data/use-league";
@@ -53,6 +53,7 @@ export default function StandingsScreen() {
           meta={standings.meta}
           refreshing={standings.refreshing}
           onRefresh={standings.refresh}
+          onOpenPlayer={sports.supports(league, "player") ? (p) => router.push(playerRoute(p)) : undefined}
         />
       </View>
     );

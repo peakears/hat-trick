@@ -1,6 +1,6 @@
-import { SectionList, StyleSheet, Text, View } from "react-native";
+import { Pressable, SectionList, StyleSheet, Text, View } from "react-native";
 import type { DataMeta } from "../../data";
-import type { PointsList, PointsRow } from "../../domain";
+import type { Player, PointsList, PointsRow } from "../../domain";
 import { pointsLabel, pointsSections, type PointsSection } from "../standings/points";
 import { scoreFontSemiBold } from "../theme/fonts";
 import { DIVIDER, tabular, useColors } from "../theme/theme";
@@ -17,19 +17,29 @@ export function PointsStandings({
   meta,
   refreshing,
   onRefresh,
+  onOpenPlayer,
 }: {
   list: PointsList;
   meta?: DataMeta;
   refreshing: boolean;
   onRefresh: () => void;
+  /** Opens a player's page; rows are not pressable without it (a league with no player pages). */
+  onOpenPlayer?: (player: Player) => void;
 }) {
   const colors = useColors();
   const title = list.season ? `${list.season} ${list.title}` : list.title;
 
   const row = (r: PointsRow) => (
-    <View
-      style={[styles.row, styles.divided, { backgroundColor: colors.card, borderBottomColor: colors.border }]}
-      accessible
+    <Pressable
+      onPress={onOpenPlayer ? () => onOpenPlayer(r.player) : undefined}
+      disabled={!onOpenPlayer}
+      style={({ pressed }) => [
+        styles.row,
+        styles.divided,
+        { backgroundColor: colors.card, borderBottomColor: colors.border, opacity: pressed ? 0.6 : 1 },
+      ]}
+      accessibilityRole={onOpenPlayer ? "button" : undefined}
+      accessibilityHint={onOpenPlayer ? "Opens the player's page" : undefined}
       accessibilityLabel={`${r.rank}. ${r.player.name}${r.player.country ? `, ${r.player.country}` : ""}, ${pointsLabel(r.points)} points${r.events !== undefined ? `, ${r.events} events` : ""}${r.wins ? `, ${r.wins} wins` : ""}`}
     >
       <Text style={[styles.rank, tabular, { color: colors.muted }]}>{r.rank}</Text>
@@ -41,7 +51,7 @@ export function PointsStandings({
       <Text style={[styles.num, tabular, { color: colors.muted }]}>{r.events ?? ""}</Text>
       <Text style={[styles.num, tabular, { color: colors.muted }]}>{r.wins ?? ""}</Text>
       <Text style={[styles.num, tabular, { color: colors.muted }]}>{r.topTens ?? ""}</Text>
-    </View>
+    </Pressable>
   );
 
   return (

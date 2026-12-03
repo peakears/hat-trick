@@ -12,6 +12,7 @@ import {
   playerSubtitle,
   seasonLineLabel,
   shortDate,
+  tournamentLineLabel,
   weightLabel,
 } from "./player";
 
@@ -71,6 +72,26 @@ describe("player bio", () => {
       { label: "Catches", value: "Left" },
       { label: "Draft", value: "Undrafted" },
     ]);
+  });
+
+  it("writes a golfer's bio: how they play, when they turned pro and their college, with no draft", () => {
+    const golfer: PlayerDetail = {
+      ...doughty,
+      player: { id: "9478", league: "pga", name: "Scottie Scheffler", country: "USA" },
+      positionName: undefined,
+      sweaterNumber: undefined,
+      team: undefined,
+      bio: { handedness: "R", handednessTerm: "Plays", draftless: true, turnedPro: 2018, college: "Texas" },
+    };
+    expect(bioRows(golfer, "2026-12-03")).toEqual([
+      { label: "Plays", value: "Right" },
+      { label: "Turned pro", value: "2018" },
+      { label: "College", value: "Texas" },
+    ]);
+    expect(playerSubtitle(golfer)).toBe("USA");
+    expect(
+      tournamentLineLabel({ tournamentId: "1", name: "Hero World Challenge", date: "2026-12-03", values: {} }),
+    ).toEqual({ label: "Hero World Challenge", detail: "Dec 3" });
   });
 
   it("sums up team, number and position", () => {

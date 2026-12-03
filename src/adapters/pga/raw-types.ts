@@ -172,3 +172,99 @@ export const RawStatsSchema = z.object({
   requestedSeason: minor(z.object({ displayName: z.string() }), "requestedSeason"),
 });
 export type RawStats = z.output<typeof RawStatsSchema>;
+
+// ---------- Player page: common/v3 /athletes/<id>?region=us&lang=en and /athletes/<id>/overview ----------
+
+/** A stat with where the player ranks in it ("1st"). */
+const RawRankedStatSchema = z.object({
+  name: z.string(),
+  displayValue: z.string(),
+  rankDisplayValue: minor(z.string(), "rankDisplayValue"),
+});
+
+/**
+ * The bio: display strings only. `displayDOB` is month first ("6/21/1996") only with region=us; MacIntyre has no
+ * weight; `displayBirthPlace` can carry trailing spaces ("Dallas, Texas      "). `statsSummary` has the scoring
+ * average, earnings and FedEx Cup points, each with its rank. Verified on 2026-12-03.
+ */
+export const RawAthleteBioSchema = z.object({
+  athlete: z.object({
+    id: z.string().min(1),
+    displayName: z.string().min(1),
+    headshot: minor(z.object({ href: z.string() }), "athlete.headshot"),
+    flag: minor(z.object({ href: z.string(), alt: minor(z.string(), "flag.alt") }), "athlete.flag"),
+    citizenship: minor(z.string(), "athlete.citizenship"),
+    displayDOB: minor(z.string(), "athlete.displayDOB"),
+    displayBirthPlace: minor(z.string(), "athlete.displayBirthPlace"),
+    displayHeight: minor(z.string(), "athlete.displayHeight"),
+    displayWeight: minor(z.string(), "athlete.displayWeight"),
+    turnedPro: minor(z.number(), "athlete.turnedPro"),
+    college: minor(z.object({ name: z.string() }), "athlete.college"),
+    hand: minor(z.object({ abbreviation: z.string() }), "athlete.hand"),
+    /** type "active". */
+    status: minor(z.object({ type: z.string() }), "athlete.status"),
+    statsSummary: minor(
+      z.object({ statistics: lenientArray(RawRankedStatSchema, "statsSummary.statistics") }),
+      "athlete.statsSummary",
+    ),
+  }),
+  season: minor(z.object({ year: z.number() }), "season"),
+});
+export type RawAthleteBio = z.output<typeof RawAthleteBioSchema>;
+
+/**
+ * One of the player's recent events. The player's line is the only competitor: `status` as on a leaderboard, and
+ * `stats` by name (scoreToPar, amount: "--" before money is paid, cupPoints, ...). Verified on 2026-12-03.
+ */
+const RawRecentEventSchema = z.object({
+  id: z.string().min(1),
+  /** Midnight ET of the first day. */
+  date: z.string(),
+  name: z.string().min(1),
+  competitions: z
+    .array(
+      z.object({
+        competitors: z
+          .array(
+            z.object({
+              status: minor(
+                z.object({
+                  type: z.object({ name: z.string(), shortDetail: minor(z.string(), "shortDetail") }),
+                  position: minor(z.object({ displayName: z.string() }), "status.position"),
+                }),
+                "recent.status",
+              ),
+              stats: lenientArray(z.object({ name: z.string(), displayValue: z.string() }), "recent.stats"),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+
+/**
+ * The season overview, 40 to 200 KB (most of it news, trimmed from the fixtures). `statistics` is the season in six
+ * numbers (`labels` EVENTS, CUTS, TOP10, WINS, AVG, EARNINGS) per split ("PGA Tour", "Majors"); `recentTournaments`
+ * one entry per tour played this season (`slug` "pga", "eur"), each with up to five events, newest first;
+ * `seasonRankings` the player's rank in each stat. Verified on 2026-12-03.
+ */
+export const RawAthleteOverviewSchema = z.object({
+  statistics: minor(
+    z.object({
+      labels: z.array(z.string()),
+      splits: lenientArray(z.object({ displayName: z.string(), stats: z.array(z.string()) }), "statistics.splits"),
+    }),
+    "overview.statistics",
+  ),
+  recentTournaments: lenientArray(
+    z.object({ slug: z.string(), eventsStats: lenientArray(RawRecentEventSchema, "eventsStats") }),
+    "recentTournaments",
+  ),
+  seasonRankings: minor(
+    z.object({ categories: lenientArray(RawRankedStatSchema, "seasonRankings.categories") }),
+    "seasonRankings",
+  ),
+});
+export type RawAthleteOverview = z.output<typeof RawAthleteOverviewSchema>;
+export type RawRecentEvent = z.output<typeof RawRecentEventSchema>;

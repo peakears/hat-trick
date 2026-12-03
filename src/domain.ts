@@ -309,7 +309,30 @@ export interface PlayerBio {
   weightLb?: number;
   /** Shoots (skaters) or catches (goalies): "L" or "R". */
   handedness?: string;
+  /** What the hand is called when it is not shooting or catching: golf's "Plays" (left- or right-handed). */
+  handednessTerm?: string;
   draft?: { year: number; teamId: string; round: number; overallPick: number };
+  /** The league has no draft (golf), so no draft row: absent `draft` otherwise means undrafted. */
+  draftless?: boolean;
+  /** The year the player turned professional (golf). */
+  turnedPro?: number;
+  /** The college the player went to ("Texas"), when the league reports it. */
+  college?: string;
+}
+
+/** One of a golfer's recent tournaments. `values` are keyed by the table's column keys (position, to par, earnings). */
+export interface PlayerTournamentLine {
+  tournamentId: string;
+  name: string;
+  date: string; // YYYY-MM-DD, the first day
+  values: Record<string, string | number>;
+}
+
+/** Where a player ranks in the league in one stat: "Scoring average", "67.9", "1st". */
+export interface StatRank {
+  label: string;
+  value: string;
+  rank: string;
 }
 
 /** One of the player's recent games. `values` are keyed by the table's column keys. */
@@ -353,6 +376,12 @@ export interface PlayerDetail {
   lastGames: { columns: StatColumn[]; games: PlayerGameLine[] };
   /** Newest first, every league the player has played in. */
   seasons: { columns: StatColumn[]; rows: PlayerSeasonLine[] };
+  /** More of this season's tiles, each under a label of its own ("Majors"), after `season`. */
+  seasonSplits?: { label: string; items: StatItem[] }[];
+  /** Where the player ranks in the league this season, in display order (golf). */
+  ranks?: StatRank[];
+  /** A sport played in tournaments (golf) has these instead of `lastGames`: most recent first. */
+  recentTournaments?: { columns: StatColumn[]; rows: PlayerTournamentLine[] };
 }
 
 // ---------- Standings ----------
