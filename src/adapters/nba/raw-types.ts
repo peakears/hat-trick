@@ -2,13 +2,15 @@
 // mappers use are listed (zod drops the rest). Core fields are plain zod (a mismatch fails the response), minor
 // ones use minor() and lists of rows lenientArray() (validate.ts). Verified on 2026-11-22 against the fixtures.
 import { z } from "zod";
-import { lenientArray, minor } from "./validate";
+import { lenientArray, minor } from "../validate";
 
 // ---------- Scoreboard: /scoreboard?dates=YYYYMMDD ----------
 
 const RawScoreboardTeamSchema = z.object({
   abbreviation: z.string().min(1),
   displayName: z.string().min(1),
+  // The nickname ("Rams"), which the score cards show; the full name when it is missing.
+  shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
   logo: minor(z.string(), "team.logo"),
 });
 
@@ -89,6 +91,8 @@ const RawStandingsEntrySchema = z.object({
   team: z.object({
     abbreviation: z.string().min(1),
     displayName: z.string().min(1),
+    // The nickname ("Raiders"), for the Standings tab; it shows the full name when this is missing.
+    shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
     logos: lenientArray(z.object({ href: z.string() }), "team.logos"),
   }),
   stats: z

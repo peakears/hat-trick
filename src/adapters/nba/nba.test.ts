@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { runLeagueAdapterContract } from "../../contract/league-adapter.contract";
 import type { AdapterWarning, Game } from "../../domain";
-import { NbaAdapter, NbaApiError, NbaResponseError } from ".";
+import { NbaAdapter, EspnApiError, EspnResponseError } from ".";
 import { LEADER_CATEGORIES } from "./constants";
 import { birthDate, draft, periodLabel, positionName } from "./mappers";
 
@@ -143,7 +143,7 @@ describe("NBA adapter", () => {
         status: "live",
         clock: { period: 4, label: "Q4", timeRemaining: "4:06" },
         away: {
-          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers" },
+          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers", shortName: "Pacers" },
           record: expect.stringMatching(/^\d+-\d+$/),
         },
         home: { team: { id: "NY", name: "New York Knicks" }, record: "10-6" },
@@ -286,7 +286,11 @@ describe("NBA adapter", () => {
       const standings = await fixtureAdapter().adapter.getStandings();
       const bkn = standings.groups[0].rows.find((r) => r.team.id === "BKN")!;
       expect(bkn).toMatchObject({
-        team: { name: "Brooklyn Nets", logoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" },
+        team: {
+          name: "Brooklyn Nets",
+          shortName: "Nets",
+          logoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+        },
         divisionName: "Atlantic",
         conferenceName: "Eastern Conference",
         gamesPlayed: bkn.wins + bkn.losses,
@@ -765,7 +769,7 @@ describe("NBA adapter", () => {
       const { adapter } = fixtureAdapter((url, body) => {
         if (url.includes("standings")) body.children[0].children[0].standings.entries[0].stats = [];
       });
-      await expect(adapter.getStandings()).rejects.toBeInstanceOf(NbaResponseError);
+      await expect(adapter.getStandings()).rejects.toBeInstanceOf(EspnResponseError);
     });
 
     it("drops a bad minor field with a warning and keeps the rest", async () => {
@@ -790,7 +794,7 @@ describe("NBA adapter", () => {
     it("reports HTTP errors with the status", async () => {
       const adapter = new NbaAdapter({ fetch: async () => new Response("down", { status: 503 }) });
       const err = await adapter.getStandings().catch((e) => e);
-      expect(err).toBeInstanceOf(NbaApiError);
+      expect(err).toBeInstanceOf(EspnApiError);
       expect(err.status).toBe(503);
     });
   });

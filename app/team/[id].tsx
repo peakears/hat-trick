@@ -3,7 +3,7 @@ import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
-import type { Game, StandingRow, TeamDetail } from "../../src/domain";
+import type { Game, StandingRow, Standings, TeamDetail } from "../../src/domain";
 import { FavoriteStar } from "../../src/ui/components/FavoriteStar";
 import { NextGameCard } from "../../src/ui/components/NextGameCard";
 import { StatTableView } from "../../src/ui/components/StatTableView";
@@ -37,17 +37,19 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   return <CrashScreen error={error} retry={retry} />;
 }
 
-/** The big record numbers, each with its own label (no OT losses where the league has none). */
+/** The big record numbers, each with its own label (no OT losses or ties where the league has none). */
 function recordParts(row: StandingRow): { label: string; value: number }[] {
   const parts = [
     { label: "W", value: row.wins },
     { label: "L", value: row.losses },
   ];
-  return row.otLosses === undefined ? parts : [...parts, { label: "OTL", value: row.otLosses }];
+  if (row.otLosses !== undefined) parts.push({ label: "OTL", value: row.otLosses });
+  if (row.ties !== undefined) parts.push({ label: "T", value: row.ties });
+  return parts;
 }
 
 /** The smaller numbers under the record, skipping any the league does not have. */
-function statTiles(row: StandingRow): { label: string; value: string }[] {
+function statTiles(row: StandingRow, terms: Standings["scoreTerms"]): { label: string; value: string }[] {
   const tiles = [
     { label: "Games", value: row.gamesPlayed.toString() },
     { label: "Points", value: row.points?.toString() },
@@ -55,7 +57,7 @@ function statTiles(row: StandingRow): { label: string; value: string }[] {
     { label: "Games back", value: row.gamesBehind === undefined ? undefined : gamesBehindLabel(row.gamesBehind) },
     { label: "Streak", value: row.streak },
     {
-      label: "Goal diff",
+      label: terms?.difference ?? "Goal diff",
       value: row.goalDifferential === undefined ? undefined : goalDifferentialLabel(row.goalDifferential),
     },
   ];
@@ -73,10 +75,10 @@ function CompactGame({ game, teamId, today }: { game: Game; teamId: string; toda
 
   let outcome;
   if (line.result) {
-    const { won, score, endedIn } = line.result;
+    const { outcome: result, score, endedIn } = line.result;
     outcome = (
-      <Text style={[styles.gameOutcome, tabular, { color: won ? colors.text : colors.muted }]}>
-        <Text style={styles.bold}>{won ? "W" : "L"}</Text> {score}
+      <Text style={[styles.gameOutcome, tabular, { color: result === "L" ? colors.muted : colors.text }]}>
+        <Text style={styles.bold}>{result}</Text> {score}
         {endedIn ? ` ${endedIn}` : ""}
       </Text>
     );
@@ -280,7 +282,7 @@ export default function TeamScreen() {
             ))}
           </View>
           <View style={[styles.tiles, { borderTopColor: colors.border }]}>
-            {statTiles(row).map((t) => (
+            {statTiles(row, standings.data.scoreTerms).map((t) => (
               <View key={t.label} style={styles.tile}>
                 <Text style={[styles.tileValue, tabular, { color: colors.text }]}>{t.value}</Text>
                 <Text style={[styles.tileLabel, { color: colors.muted }]}>{t.label}</Text>

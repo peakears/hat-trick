@@ -1,0 +1,380 @@
+{
+  "id": "401873086",
+  "uid": "s:20~l:28~e:401873086",
+  "date": "2026-11-30T01:20Z",
+  "name": "Las Vegas Raiders at Cleveland Browns",
+  "shortName": "LV @ CLE",
+  "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+  },
+  "week": {
+    "number": 12
+  },
+  "competitions": [
+    {
+      "id": "401873086",
+      "uid": "s:20~l:28~e:401873086~c:401873086",
+      "date": "2026-11-30T01:20Z",
+      "attendance": 0,
+      "type": {
+        "id": "1",
+        "abbreviation": "STD"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "conferenceCompetition": false,
+      "playByPlayAvailable": true,
+      "recent": true,
+      "venue": {
+        "id": "3679",
+        "fullName": "Huntington Bank Field",
+        "address": {
+          "city": "Cleveland",
+          "state": "OH",
+          "country": "USA"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "id": "5",
+          "uid": "s:20~l:28~t:5",
+          "type": "team",
+          "order": 0,
+          "homeAway": "home",
+          "team": {
+            "id": "5",
+            "uid": "s:20~l:28~t:5",
+            "location": "Cleveland",
+            "name": "Browns",
+            "abbreviation": "CLE",
+            "displayName": "Cleveland Browns",
+            "shortDisplayName": "Browns",
+            "color": "472a08",
+            "alternateColor": "ff3c00",
+            "isActive": true,
+            "venue": {
+              "id": "3679"
+            },
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+            "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png"
+          },
+          "score": "3",
+          "linescores": [
+            {
+              "value": 0.0,
+              "displayValue": "0",
+              "period": 1
+            },
+            {
+              "value": 3.0,
+              "displayValue": "3",
+              "period": 2
+            }
+          ],
+          "statistics": [],
+          "curatedRank": {
+            "current": 99
+          },
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "6-4"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "4-0"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "2-4"
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "uid": "s:20~l:28~t:13",
+          "type": "team",
+          "order": 1,
+          "homeAway": "away",
+          "team": {
+            "id": "13",
+            "uid": "s:20~l:28~t:13",
+            "location": "Las Vegas",
+            "name": "Raiders",
+            "abbreviation": "LV",
+            "displayName": "Las Vegas Raiders",
+            "shortDisplayName": "Raiders",
+            "color": "000000",
+            "alternateColor": "a5acaf",
+            "isActive": true,
+            "venue": {
+              "id": "6501"
+            },
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+            "logoDark": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png"
+          },
+          "score": "0",
+          "linescores": [
+            {
+              "value": 0.0,
+              "displayValue": "0",
+              "period": 1
+            },
+            {
+              "value": 0.0,
+              "displayValue": "0",
+              "period": 2
+            }
+          ],
+          "statistics": [],
+          "curatedRank": {
+            "current": 99
+          },
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "4-7"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "1-4"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "3-3"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "situation": {
+        "lastPlay": {
+          "id": "4018730861528",
+          "type": {
+            "id": "59",
+            "text": "Field Goal Good",
+            "abbreviation": "FG"
+          },
+          "text": " A.Szmyt 36 yard field goal is GOOD, Center-R.Sunahara, Holder-C.Bojorquez.",
+          "scoreValue": 3,
+          "team": {
+            "id": "5"
+          },
+          "probability": {
+            "tiePercentage": 0.0,
+            "homeWinPercentage": 0.7031,
+            "awayWinPercentage": 0.29690000000000005,
+            "secondsLeft": 0
+          },
+          "statYardage": 36,
+          "drive": {
+            "description": "7 plays, 52 yards, 3:59",
+            "start": {
+              "yardLine": 30,
+              "text": "CLE 30"
+            },
+            "end": {
+              "yardLine": 82,
+              "text": "LV 18"
+            },
+            "timeElapsed": {
+              "displayValue": "3:59"
+            },
+            "result": "FG"
+          },
+          "start": {
+            "yardLine": 82,
+            "team": {
+              "id": "5"
+            }
+          },
+          "end": {
+            "yardLine": 100,
+            "team": {
+              "id": "5"
+            }
+          },
+          "athletesInvolved": [
+            {
+              "id": "4039396",
+              "fullName": "Corey Bojorquez",
+              "displayName": "Corey Bojorquez",
+              "shortName": "C. Bojorquez",
+              "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4039396.png",
+              "jersey": "13",
+              "position": "P",
+              "team": {
+                "id": "5"
+              }
+            }
+          ]
+        },
+        "down": -1,
+        "yardLine": 100,
+        "distance": 10,
+        "isRedZone": true,
+        "homeTimeouts": 2,
+        "awayTimeouts": 3
+      },
+      "status": {
+        "clock": 290.0,
+        "displayClock": "4:50",
+        "period": 2,
+        "type": {
+          "id": "2",
+          "name": "STATUS_IN_PROGRESS",
+          "state": "in",
+          "completed": false,
+          "description": "In Progress",
+          "detail": "4:50 - 2nd Quarter",
+          "shortDetail": "4:50 - 2nd"
+        },
+        "isTBDFlex": false
+      },
+      "leaders": [
+        {
+          "name": "passingYards",
+          "displayName": "Passing Leader",
+          "shortDisplayName": "PASS",
+          "abbreviation": "PYDS",
+          "leaders": [
+            {
+              "displayValue": "8/13, 106 YDS",
+              "value": 106.0,
+              "athlete": {
+                "id": "3122840",
+                "fullName": "Deshaun Watson",
+                "displayName": "Deshaun Watson",
+                "shortName": "D. Watson",
+                "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+                "jersey": "4",
+                "position": {
+                  "abbreviation": "QB"
+                },
+                "team": {
+                  "id": "5"
+                },
+                "active": true
+              },
+              "team": {
+                "id": "5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "rushingYards",
+          "displayName": "Rushing Leader",
+          "shortDisplayName": "RUSH",
+          "abbreviation": "RYDS",
+          "leaders": [
+            {
+              "displayValue": "6 CAR, 24 YDS",
+              "value": 24.0,
+              "athlete": {
+                "id": "4685702",
+                "fullName": "Quinshon Judkins",
+                "displayName": "Quinshon Judkins",
+                "shortName": "Q. Judkins",
+                "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+                "jersey": "10",
+                "position": {
+                  "abbreviation": "RB"
+                },
+                "team": {
+                  "id": "5"
+                },
+                "active": true
+              },
+              "team": {
+                "id": "5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "receivingYards",
+          "displayName": "Receiving Leader",
+          "shortDisplayName": "REC",
+          "abbreviation": "RECYDS",
+          "leaders": [
+            {
+              "displayValue": "3 REC, 44 YDS",
+              "value": 44.0,
+              "athlete": {
+                "id": "4870653",
+                "fullName": "KC Concepcion",
+                "displayName": "KC Concepcion",
+                "shortName": "K. Concepcion",
+                "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4870653.png",
+                "jersey": "1",
+                "position": {
+                  "abbreviation": "WR"
+                },
+                "team": {
+                  "id": "5"
+                },
+                "active": true
+              },
+              "team": {
+                "id": "5"
+              }
+            }
+          ]
+        }
+      ],
+      "format": {
+        "regulation": {
+          "periods": 4
+        },
+        "overtime": {
+          "periods": 1
+        }
+      },
+      "startDate": "2026-11-30T01:20Z",
+      "broadcast": "NBC"
+    }
+  ],
+  "weather": {
+    "displayValue": "18",
+    "temperature": 49,
+    "highTemperature": 49,
+    "conditionId": "Rain",
+    "link": {
+      "language": "en-US",
+      "rel": [
+        "44114"
+      ],
+      "href": "http://www.accuweather.com/en/us/huntington-bank-field-oh/44113/current-weather/41494_poi?lang=en-us",
+      "text": "Weather",
+      "shortText": "Weather",
+      "isExternal": true,
+      "isPremium": false
+    }
+  },
+  "status": {
+    "clock": 290.0,
+    "displayClock": "4:50",
+    "period": 2,
+    "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "4:50 - 2nd Quarter",
+      "shortDetail": "4:50 - 2nd"
+    }
+  }
+}

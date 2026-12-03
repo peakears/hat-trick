@@ -12,6 +12,9 @@ import {
   TRACK_LATE_MS,
   TRACK_LEAD_MS,
   TAP_REPEAT_MS,
+  BONUS_LATE_CHECKS,
+  BONUS_WAIT_CHECKS,
+  type FollowState,
 } from "./live-tracker";
 
 const NOW = Date.parse("2026-11-22T00:30:00Z");
@@ -341,5 +344,97 @@ describe("every league", () => {
     const flipped = detail(nba({ away: 84, home: 82 }));
     expect(followUpdate(state, flipped, { ...late, hidden: true }).alerts).toEqual([]);
     expect(followUpdate(state, flipped, { ...late, goalAlerts: false }).alerts).toEqual([]);
+  });
+});
+
+describe("football: each score by its points", () => {
+  const nfl = (away: number, home: number, over: Omit<Partial<Game>, "away" | "home"> = {}): Game => {
+    const g = game({ away, home, clock: { period: 2, label: "Q2", timeRemaining: "8:15" }, ...over });
+    const side = (s: Game["away"], abbrev: string) => ({
+      ...s,
+      team: { id: abbrev, league: "nfl", name: abbrev, abbrev },
+    });
+    return { ...g, league: "nfl", away: side(g.away, "CAR"), home: side(g.home, "TB") };
+  };
+  const rule = {
+    kind: "pointScores",
+    regulationPeriods: 4,
+    names: { 6: "Touchdown", 3: "Field goal", 2: "Safety" },
+    bonus: { after: 6, names: { 1: "Extra point", 2: "Two-point conversion" } },
+  } as const;
+  const opts = { ...on, rule };
+  /** Checks in turn after a first one at `start`, the alerts of each. */
+  const checksFrom = (start: Game, ...games: Game[]) => {
+    let state: FollowState | undefined = followUpdate(undefined, detail(start), opts).state;
+    return games.map((g) => {
+      const update = followUpdate(state, detail(g), opts);
+      state = update.state;
+      return update.alerts.map((a) => `${a.title} | ${a.body}`);
+    });
+  };
+  const checks = (...games: Game[]) => checksFrom(nfl(0, 0), ...games);
+
+  it("holds a touchdown for its extra point, then announces the two as one", () => {
+    expect(checks(nfl(0, 6), nfl(0, 7), nfl(0, 7))).toEqual([[], ["Touchdown: TB | CAR 0–7 TB · Q2 8:15"], []]);
+    // A two-point conversion, and a touchdown and its kick between two checks.
+    expect(checks(nfl(6, 0), nfl(8, 0))).toEqual([[], ["Touchdown: CAR | CAR 8–0 TB · Q2 8:15"]]);
+    expect(checks(nfl(7, 0))).toEqual([["Touchdown: CAR | CAR 7–0 TB · Q2 8:15"]]);
+  });
+
+  it("names field goals and safeties at once", () => {
+    expect(checks(nfl(3, 0), nfl(3, 2))).toEqual([
+      ["Field goal: CAR | CAR 3–0 TB · Q2 8:15"],
+      ["Safety: TB | CAR 3–2 TB · Q2 8:15"],
+    ]);
+  });
+
+  it("announces a touchdown alone after a few checks, and a late kick on its own", () => {
+    const waiting = Array.from({ length: BONUS_WAIT_CHECKS }, () => nfl(0, 6));
+    const result = checks(...waiting, nfl(0, 6), nfl(0, 7), nfl(0, 10));
+    expect(result.slice(0, BONUS_WAIT_CHECKS)).toEqual(waiting.map(() => []));
+    expect(result.slice(BONUS_WAIT_CHECKS)).toEqual([
+      ["Touchdown: TB | CAR 0–6 TB · Q2 8:15"],
+      ["Extra point: TB | CAR 0–7 TB · Q2 8:15"],
+      ["Field goal: TB | CAR 0–10 TB · Q2 8:15"],
+    ]);
+  });
+
+  it("keeps a touchdown held while the other side scores", () => {
+    expect(checks(nfl(0, 6), nfl(3, 6), nfl(3, 7))).toEqual([
+      [],
+      ["Field goal: CAR | CAR 3–6 TB · Q2 8:15"],
+      ["Touchdown: TB | CAR 3–7 TB · Q2 8:15"],
+    ]);
+  });
+
+  it("holds both sides' touchdowns at once", () => {
+    expect(checks(nfl(6, 0), nfl(6, 6), nfl(7, 6), nfl(7, 7))).toEqual([
+      [],
+      [],
+      ["Touchdown: CAR | CAR 7–6 TB · Q2 8:15"],
+      ["Touchdown: TB | CAR 7–7 TB · Q2 8:15"],
+    ]);
+  });
+
+  it("takes a late kick for BONUS_LATE_CHECKS checks after the touchdown is announced alone", () => {
+    const announced = Array.from({ length: BONUS_WAIT_CHECKS + 1 }, () => nfl(0, 6));
+    const late = Array.from({ length: BONUS_LATE_CHECKS - 1 }, () => nfl(0, 6));
+    expect(checks(...announced, ...late, nfl(0, 7)).at(-1)).toEqual(["Extra point: TB | CAR 0–7 TB · Q2 8:15"]);
+    expect(checks(...announced, ...late, nfl(0, 6), nfl(0, 7)).at(-1)).toEqual(["Score: TB | CAR 0–7 TB · Q2 8:15"]);
+  });
+
+  it("does not hold a touchdown that ends the game, and drops one taken back", () => {
+    const final = nfl(20, 23, { status: "final", clock: undefined });
+    expect(checksFrom(nfl(20, 17), final)).toEqual([
+      ["Touchdown: TB | CAR 20–23 TB · Final", "Final: CAR 20–23 TB | Final"],
+    ]);
+    expect(checks(nfl(0, 6), nfl(0, 0), nfl(0, 0))).toEqual([[], [], []]);
+  });
+
+  it("announces overtime as it starts", () => {
+    const ot = nfl(20, 20, { clock: { period: 5, label: "OT", timeRemaining: "10:00" } });
+    expect(checksFrom(nfl(20, 20, { clock: { period: 4, label: "Q4", timeRemaining: "0:00" } }), ot)).toEqual([
+      ["OT: CAR 20–20 TB | Tied at the end of regulation"],
+    ]);
   });
 });

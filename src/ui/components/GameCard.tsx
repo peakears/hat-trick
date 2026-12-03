@@ -12,11 +12,12 @@ import { tabular, useColors, useScheme } from "../theme/theme";
 import { leagueTint } from "../theme/palette";
 import { scoreFont } from "../theme/fonts";
 import { useTvRegion } from "../game/use-tv-region";
-import { showLiveDetail, standoutText } from "../scores/game-card";
+import { showLiveDetail, situationText, standoutText } from "../scores/game-card";
 import { ChannelLine } from "./ChannelLine";
 import { FlashScore } from "./FlashScore";
 import { PeriodTable } from "./PeriodTable";
 import { RevealButton } from "./ShieldUi";
+import { SituationLine } from "./SituationLine";
 import { SpecialEventTag } from "./SpecialEventTag";
 import { TeamLogo } from "./TeamLogo";
 
@@ -49,6 +50,7 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
   const showScores = game.status !== "scheduled" && game.status !== "postponed";
   const detail = showLiveDetail(game, hidden);
   const standout = detail && game.standout ? standoutText(game.standout) : undefined;
+  const situation = detail && game.situation ? situationText(game.situation, game) : undefined;
 
   const row = (side: GameSide, which: "home" | "away") => {
     const dim = won !== undefined && won !== which;
@@ -65,7 +67,8 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
             (favorite || (!dim && won)) && styles.bold,
           ]}
         >
-          {side.team.name}
+          {/* The nickname ("Rams"), as the NHL's scores give it; screen readers get the full name below. */}
+          {side.team.shortName ?? side.team.name}
         </Text>
         {!showScores && side.record && (
           // Before puck drop there is no score, so the season record takes that spot.
@@ -98,7 +101,7 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
         { backgroundColor: colors.card, borderColor: colors.cardBorder, opacity: pressed ? 0.7 : 1 },
       ]}
       accessibilityRole={opens ? "button" : undefined}
-      accessibilityLabel={`${game.specialEvent ? `${game.specialEvent}. ` : ""}${game.away.team.name} at ${game.home.team.name}, ${statusLabel}${hidden ? ". Score hidden" : ""}${favoriteNote}${standout ? `. ${standout.spoken}` : ""}${channels.length > 0 ? `. On TV: ${channelsLabel(channels)}` : ""}`}
+      accessibilityLabel={`${game.specialEvent ? `${game.specialEvent}. ` : ""}${game.away.team.name} at ${game.home.team.name}, ${statusLabel}${hidden ? ". Score hidden" : ""}${favoriteNote}${situation ? `. ${situation.spoken}` : ""}${standout ? `. ${standout.spoken}` : ""}${channels.length > 0 ? `. On TV: ${channelsLabel(channels)}` : ""}`}
     >
       <View style={styles.main}>
         <View style={styles.teams}>
@@ -116,9 +119,10 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
         </View>
       </View>
       {detail && (
-        // Each period's score and the standout, live only. Part of the card's spoken label, so hidden from readers.
+        // Each period's score, where play stands and the standout, live only. Part of the card's spoken label, so hidden from readers.
         <View style={styles.detail} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <PeriodTable game={game} compact />
+          {situation && <SituationLine situation={situation} />}
           {standout && (
             <Text numberOfLines={1} style={[styles.standout, { color: colors.text }]}>
               <Text style={{ color: colors.muted }}>Top performer · </Text>

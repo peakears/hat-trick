@@ -9,6 +9,8 @@ export interface Team {
   id: string;
   league: LeagueId;
   name: string;
+  /** The nickname ("Raiders", "Oilers"), where the league gives one; the Standings tab and score cards show it. */
+  shortName?: string;
   abbrev: string;
   logoUrl?: string;
 }
@@ -82,6 +84,17 @@ export interface Game {
   periods?: PeriodScore[];
   /** The game's standout player so far (most points), worded by the adapter. Live and final games only. */
   standout?: GameStandout;
+  /** Where play stands right now (football's down and distance). Live games only, while play is on. */
+  situation?: GameSituation;
+}
+
+export interface GameSituation {
+  /** Worded by the adapter: "2nd & 8 at DET 22". */
+  text: string;
+  /** The team with the ball, when the league says. */
+  possessionTeamId?: string;
+  /** Inside the opponent's 20-yard line. */
+  redZone?: boolean;
 }
 
 export interface PeriodScore {
@@ -197,6 +210,11 @@ export interface GameDetail {
   boxscore: { home: StatTable[]; away: StatTable[] };
   /** In the order scored. Absent when the league has no goal list for this game (yet); empty when no goals. */
   goals?: Goal[];
+  /**
+   * Every score in order, as plays of kind "score", for a league whose scores are not goals (football's
+   * touchdowns and field goals). Absent for a league that sends `goals`, and before the first score.
+   */
+  scoringPlays?: Play[];
   /** First star first. Absent when the league has not named them (before and during the game) or they could not be loaded. */
   threeStars?: GameStar[];
   /** In the order taken. Absent when the league has no penalty list for this game (yet); empty when there were none. */
@@ -239,7 +257,8 @@ export interface Play {
   id: string;
   period: number;
   periodLabel: string; // "1st", "OT", "SO" - adapter formats it, as for goals
-  time: string; // elapsed in the period, "03:22"
+  /** The period's clock as the league shows it: elapsed in hockey ("03:22"), time left in football ("9:55"). */
+  time: string;
   kind: PlayKind;
   /** The team the play belongs to (the scorer's, the shooter's, the one penalized). Absent for a stoppage. */
   teamId?: string;
@@ -339,6 +358,7 @@ export interface RecordSplit {
   wins: number;
   losses: number;
   otLosses?: number; // hockey only
+  ties?: number; // football only
   goalsFor?: number;
   goalsAgainst?: number;
 }
@@ -351,6 +371,7 @@ export interface StandingRow {
   wins: number;
   losses: number;
   otLosses?: number; // hockey only
+  ties?: number; // football only
   points?: number;
   /** Share of games won, 0-1 (basketball standings sort by it). */
   winPercent?: number;
@@ -399,6 +420,12 @@ export interface Standings {
    * conference rank decides nothing on its own (the NHL's playoff spots are by division and wild card).
    */
   conferenceBands?: StandingsBand[];
+  /**
+   * The league's short words for a row's scores for and against and their difference (goalsFor, goalsAgainst,
+   * goalDifferential): football's { for: "PF", against: "PA", difference: "Point diff" }. They add those columns to
+   * the Standings tab; undefined leaves them out and calls the difference a goal difference.
+   */
+  scoreTerms?: { for: string; against: string; difference: string };
   updatedAt: string;
 }
 
@@ -490,8 +517,24 @@ export function adapterSupports(adapter: LeagueAdapter, feature: LeagueFeature):
  * - eachScore: every score, with the scorer from the game page's goal list (hockey's goals).
  * - lateLeadChanges: a change of lead from the last regulation period on, and the start of each overtime (for a
  *   sport that scores too often to announce each score). Read from the scores alone, so no game page is loaded.
+ * - pointScores: every score, named by how many points it was worth, and the start of each overtime (football's
+ *   touchdowns and field goals). Read from the scores alone too.
  */
-export type LiveAlertRule = { kind: "eachScore" } | { kind: "lateLeadChanges"; regulationPeriods: number };
+export type LiveAlertRule =
+  | { kind: "eachScore" }
+  | { kind: "lateLeadChanges"; regulationPeriods: number }
+  | {
+      kind: "pointScores";
+      regulationPeriods: number;
+      /** What a score worth so many points is called, capitalized: { 6: "Touchdown", 3: "Field goal", 2: "Safety" }. */
+      names: Readonly<Record<number, string>>;
+      /**
+       * A score that a bonus can follow straight after, and the bonus's names by points (a touchdown's extra point or
+       * two-point conversion): the score's alert waits a few checks for the bonus, so the two make one alert, named
+       * after the score; a bonus later than that gets an alert of its own.
+       */
+      bonus?: { after: number; names: Readonly<Record<number, string>> };
+    };
 
 export interface LeagueAdapter {
   readonly league: LeagueId;
