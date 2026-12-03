@@ -1,5 +1,6 @@
 // First-run setup (issue #120). Pure: step order and the team picker's groups, tested in onboarding.test.ts.
 import type { LeagueId, Standings, Team } from "../../domain";
+import { shownLeagues, type LeagueChoice } from "../leagues/followed";
 import { favoriteLeague } from "../team/favorites";
 
 /**
@@ -50,34 +51,35 @@ export function leaguesSentence(abbrevs: readonly string[]): string {
 }
 
 /**
- * The leagues setup shows as followed: every league while Scores shows All, else the one league Scores shows
- * (`league`, already checked against the app's leagues).
+ * The leagues setup shows as followed: every league shown (Settings › Leagues) while Scores shows All, else the one
+ * league Scores shows (`league`, already checked against the leagues shown).
  */
 export function followedLeagues(
-  settings: { scoresAllLeagues: boolean },
+  settings: { scoresAllLeagues: boolean } & LeagueChoice,
   league: LeagueId,
   available: readonly LeagueId[],
 ): LeagueId[] {
-  return settings.scoresAllLeagues ? [...available] : [league];
+  return settings.scoresAllLeagues ? shownLeagues(available, settings) : [league];
 }
 
 /**
  * What tapping a league in "Which leagues do you follow?" saves. More than one followed: Scores shows All (and the
  * tabs keep their league if it is still followed). One: Scores shows that league alone. The last one cannot be
- * turned off.
+ * turned off. Leagues not followed are hidden from the tabs, as Settings › Leagues hides them.
  */
 export function toggleFollowedLeague(
   followed: readonly LeagueId[],
   tapped: LeagueId,
   available: readonly LeagueId[],
   current: LeagueId,
-): { league: LeagueId; scoresAllLeagues: boolean } {
+): { league: LeagueId; scoresAllLeagues: boolean; hiddenLeagues: LeagueId[] } {
   const on = followed.includes(tapped);
   const next = on ? followed.filter((l) => l !== tapped) : [...followed, tapped];
   const kept = available.filter((l) => next.includes(l));
-  if (kept.length === 0) return { league: tapped, scoresAllLeagues: false };
-  if (kept.length === 1) return { league: kept[0], scoresAllLeagues: false };
-  return { league: kept.includes(current) ? current : kept[0], scoresAllLeagues: true };
+  const hidden = (shown: readonly LeagueId[]) => available.filter((l) => !shown.includes(l));
+  if (kept.length === 0) return { league: tapped, scoresAllLeagues: false, hiddenLeagues: hidden([tapped]) };
+  if (kept.length === 1) return { league: kept[0], scoresAllLeagues: false, hiddenLeagues: hidden(kept) };
+  return { league: kept.includes(current) ? current : kept[0], scoresAllLeagues: true, hiddenLeagues: hidden(kept) };
 }
 
 /** The setup screen is shown at launch once settings are read and setup was never finished or skipped. */

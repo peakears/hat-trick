@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { addDays, scoresToday } from "../common/format";
 import { planReminders } from "./reminders";
+import { outsideQuietHours } from "./quiet-hours";
 import { applyReminders, cancelAllReminders, hasReminderPermission } from "./reminders-native";
 import { useSettings } from "../settings/settings-context";
 import { NHL, useSportsData } from "../data/sports-data-context";
@@ -22,7 +23,7 @@ const LOOKAHEAD_DAYS = 7;
 export function useReminderSync(): void {
   const sports = useSportsData();
   const { settings, loaded } = useSettings();
-  const { remindersEnabled, reminderLeadMinutes } = settings;
+  const { remindersEnabled, reminderLeadMinutes, quietHours, quietStart, quietEnd } = settings;
   // Every league's favourites, less those whose reminders are switched off in Settings.
   const favoriteTeams = useMemo(
     () => favoritesWithAlert(settings.favoriteTeams, settings.teamAlerts, "reminders"),
@@ -61,13 +62,25 @@ export function useReminderSync(): void {
 
       const games = results.flatMap((r) => (r.status === "fulfilled" ? r.value.data : []));
       const term = (league: string) => sports.gameStartTerm(league);
-      await applyReminders(planReminders(games, favoriteTeams, reminderLeadMinutes, Date.now(), term));
+      const planned = planReminders(games, favoriteTeams, reminderLeadMinutes, Date.now(), term);
+      // None in quiet hours: they would wake you for a game you will not watch.
+      await applyReminders(outsideQuietHours(planned, { quietHours, quietStart, quietEnd }));
     }
     sync().catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [sports, loaded, remindersEnabled, favoriteTeams, reminderLeadMinutes, foregrounded]);
+  }, [
+    sports,
+    loaded,
+    remindersEnabled,
+    favoriteTeams,
+    reminderLeadMinutes,
+    quietHours,
+    quietStart,
+    quietEnd,
+    foregrounded,
+  ]);
 }
 
 /** Opens the game when a reminder notification is tapped (including when it launched the app). */

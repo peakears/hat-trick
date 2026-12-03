@@ -1,15 +1,8 @@
 import { useRouter } from "expo-router";
 import { useRef } from "react";
-import {
-  Animated,
-  Pressable,
-  RefreshControl,
-  SectionList,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Animated, Pressable, SectionList, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
+import type { StandingRow } from "../../src/domain";
 import { Segmented } from "../../src/ui/components/Segmented";
 import { ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
@@ -79,9 +72,7 @@ export default function StandingsScreen() {
           sections={sections}
           keyExtractor={(item) => item.row.team.id}
           stickySectionHeadersEnabled
-          refreshControl={
-            <RefreshControl refreshing={standings.refreshing} onRefresh={standings.refresh} colors={[colors.accent]} />
-          }
+          refreshControl={<PullToRefresh refreshing={standings.refreshing} onRefresh={standings.refresh} />}
           renderSectionHeader={({ section }) => (
             <View style={{ backgroundColor: colors.background }}>
               {section.conference && (

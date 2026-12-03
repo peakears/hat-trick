@@ -33,7 +33,15 @@ interface State<T> {
  *
  * `key` identifies what is loaded (e.g. the date); when it changes, the old data is cleared.
  */
-export function usePolled<T>(key: string, load: (options: FetchOptions) => Promise<Fetched<T>>): Polled<T> {
+/**
+ * `enabled` false keeps the hook's place (a screen that calls one per league must call the same number every render)
+ * but loads nothing and polls nothing, so it stays loading.
+ */
+export function usePolled<T>(
+  key: string,
+  load: (options: FetchOptions) => Promise<Fetched<T>>,
+  enabled = true,
+): Polled<T> {
   const [state, setState] = useState<State<T>>({ key, refreshing: false });
   const loadRef = useRef(load);
   const runRef = useRef<(force: boolean) => void>(() => {});
@@ -52,6 +60,11 @@ export function usePolled<T>(key: string, load: (options: FetchOptions) => Promi
     let seq = 0; // only the latest request may update state
 
     setState({ key, refreshing: false });
+    if (!enabled) {
+      runRef.current = () => {};
+      pauseRef.current = () => {};
+      return;
+    }
 
     const schedule = (ms: number) => {
       clearTimeout(timer);
@@ -87,7 +100,7 @@ export function usePolled<T>(key: string, load: (options: FetchOptions) => Promi
       clearTimeout(timer);
       subscription.remove();
     };
-  }, [key]);
+  }, [key, enabled]);
 
   // Leaving the screen stops its timer; coming back checks at once (from the cache if still fresh) and resumes.
   // The first focus is skipped: the effect above has just loaded.
@@ -105,10 +118,12 @@ export function usePolled<T>(key: string, load: (options: FetchOptions) => Promi
   // Read by refresh() so it can stay a stable callback.
   const metaRef = useRef(current.meta);
   metaRef.current = current.meta;
+  const enabledRef = useRef(enabled);
+  enabledRef.current = enabled;
 
   const refresh = useCallback(() => {
     // Pulling again right after an update does nothing: no spinner, no request.
-    if (!canManualRefresh(metaRef.current, Date.now())) return;
+    if (!enabledRef.current || !canManualRefresh(metaRef.current, Date.now())) return;
     setState((s) => ({ ...s, refreshing: true }));
     runRef.current(true);
   }, []);

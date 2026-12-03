@@ -61,6 +61,6 @@ export function toggleFavorite(favorites: readonly string[], league: LeagueId, t
 }
 
 /** True when either team in the game is a favourite. `favorites` is the game's league's team ids. */
-export function involvesFavorite(game: Game, favorites: readonly string[]): boolean {
+export function involvesFavorite(game: Pick<Game, "home" | "away">, favorites: readonly string[]): boolean {
   return isFavorite(favorites, game.home.team.id) || isFavorite(favorites, game.away.team.id);
 }

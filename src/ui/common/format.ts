@@ -63,9 +63,44 @@ export function dateLabel(date: string, today: string): string {
   });
 }
 
-/** A time of day in the device's time zone and locale, e.g. "7:00 PM". */
-export function timeLabel(iso: string): string {
-  return new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+/** How clock times are written (Settings › Appearance): the phone's own setting, or always 12- or 24-hour. */
+export const TIME_FORMATS = ["auto", "12h", "24h"] as const;
+export type TimeFormat = (typeof TIME_FORMATS)[number];
+
+/**
+ * Whether times use the 24-hour clock: the setting, or with "auto" the phone's 24-hour switch (`phone24h`, from
+ * expo-localization; null when unknown, which leaves it to the locale).
+ */
+export function resolveUse24h(format: TimeFormat, phone24h: boolean | null): boolean | undefined {
+  if (format === "24h") return true;
+  if (format === "12h") return false;
+  return phone24h ?? undefined;
+}
+
+// Set by `applyTimeFormat()` (common/clock-native.ts) from the settings provider and the live score loop, so every
+// time the app writes, notifications included, follows one choice. Undefined: the locale's default.
+let use24h: boolean | undefined;
+
+export function setUse24h(value: boolean | undefined): void {
+  use24h = value;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * A time of day in the device's time zone: "7:00 PM" (or the locale's "7:00 p.m."), or "19:00" on the 24-hour clock.
+ * The 24-hour form is written here, not left to the date formatter, which follows the region and not the phone's
+ * 24-hour switch.
+ */
+export function timeLabel(iso: string, h24: boolean | undefined = use24h): string {
+  const date = new Date(iso);
+  if (h24) return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  if (h24 === undefined) return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const local = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", hour12: true });
+  // A formatter that ignores hour12 writes no AM or PM: write it here instead.
+  if (/[a-z]/i.test(local)) return local;
+  const h = date.getHours();
+  return `${h % 12 || 12}:${pad(date.getMinutes())} ${h < 12 ? "AM" : "PM"}`;
 }
 
 /** The short status shown next to a game: start time, live clock, or how it ended. */

@@ -2,7 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { LeagueId } from "../../domain";
 import { useSportsData } from "../data/sports-data-context";
-import { useLeague } from "../data/use-league";
+import { useLeague, useShownLeagues } from "../data/use-league";
 import { leagueChipLabel, leagueChipSpoken, showLeagueRow, type DayCount } from "../leagues/league-row";
 import { useSettings } from "../settings/settings-context";
 import { scoreFontSemiBold } from "../theme/fonts";
@@ -28,7 +28,7 @@ export function LeagueBar({
   const sports = useSportsData();
   const league = useLeague();
   const { update } = useSettings();
-  const leagues = sports.leagues();
+  const leagues = useShownLeagues();
   const shown = showLeagueRow(leagues);
   const allCount = counts && sumCounts(leagues.map((id) => counts[id]));
 

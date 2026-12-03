@@ -5,6 +5,8 @@ import type { KeyValueStore } from "../../data";
 import { TV_REGIONS, type TvRegionPreference } from "../game/broadcasts";
 import { ACCENTS, type AccentId } from "../theme/palette";
 import { STANDINGS_VIEWS, type StandingsView } from "../standings/standings";
+import { TIME_FORMATS, type TimeFormat } from "../common/format";
+import { SPOILER_SCOPES, type SpoilerScope } from "../spoilers/spoilers";
 
 /**
  * User preferences, stored on the device under their own key (never under `cache:`,
@@ -25,6 +27,10 @@ export interface Settings {
   /** The colour of links, buttons and highlights. */
   accent: AccentId;
   showLogos: boolean;
+  /** How clock times are written: the phone's 24-hour setting ("auto"), or always 12- or 24-hour. */
+  timeFormat: TimeFormat;
+  /** A light tap when a pull to refresh is let go and when a swipe changes the day on Scores. */
+  haptics: boolean;
   /** Does nothing, and has no switch in Settings, unless betting info (issue #7) is built. */
   showBetting: boolean;
   /** Team ids (three-letter abbreviations) the user starred. Their games sort to the top of Scores. */
@@ -36,12 +42,19 @@ export interface Settings {
   liveScores: boolean;
   /** While following a game, notify for each goal and the final. */
   goalAlerts: boolean;
+  /** No game start reminders and no scoring alerts between quietStart and quietEnd (quiet-hours.ts). */
+  quietHours: boolean;
+  /** Minutes after local midnight. */
+  quietStart: number;
+  quietEnd: number;
   /** Look for a newer release on GitHub (at most once a day). The only request the app makes besides game data. */
   checkForUpdates: boolean;
   /** Whose TV channels to show: "auto" uses the phone's region. */
   tvRegion: TvRegionPreference;
   /** Hide scores and box scores until the user taps to show them (for watching games on delay). */
   spoilerShield: boolean;
+  /** Which games the shield covers: every game, or only the favourite teams'. */
+  spoilerScope: SpoilerScope;
   /** How the Standings tab groups teams; the last view picked. */
   standingsView: StandingsView;
   /** The first-run setup was finished or skipped, so it is not shown again. */
@@ -50,6 +63,10 @@ export interface Settings {
   league: string;
   /** Scores shows every league's games (the league row's "All"), rather than `league`'s alone. */
   scoresAllLeagues: boolean;
+  /** The order of the leagues (LeagueIds) in the league row and Scores' All view; Settings › Leagues sets it. */
+  leagueOrder: string[];
+  /** Leagues left out of the tabs (LeagueIds). Hidden rather than shown, so a league added later shows up. */
+  hiddenLeagues: string[];
   /** Per favourite, the notifications switched off for it (team-alerts.ts); every other favourite gets them all. */
   teamAlerts: TeamAlerts;
 }
@@ -59,19 +76,27 @@ export const DEFAULT_SETTINGS: Settings = {
   pureBlack: false,
   accent: "blue",
   showLogos: true,
+  timeFormat: "auto",
+  haptics: true,
   showBetting: false,
   favoriteTeams: [],
   remindersEnabled: false,
   reminderLeadMinutes: 30,
   liveScores: false,
   goalAlerts: true,
+  quietHours: false,
+  quietStart: 23 * 60,
+  quietEnd: 7 * 60,
   checkForUpdates: true,
   tvRegion: "auto",
   spoilerShield: false,
+  spoilerScope: "all",
   standingsView: "division",
   onboardingComplete: false,
   league: "nhl",
   scoresAllLeagues: true,
+  leagueOrder: [],
+  hiddenLeagues: [],
   teamAlerts: {},
 };
 
@@ -84,6 +109,8 @@ const schema = z.object({
   pureBlack: z.boolean().catch(DEFAULT_SETTINGS.pureBlack),
   accent: z.enum(ACCENTS).catch(DEFAULT_SETTINGS.accent),
   showLogos: z.boolean().catch(DEFAULT_SETTINGS.showLogos),
+  timeFormat: z.enum(TIME_FORMATS).catch(DEFAULT_SETTINGS.timeFormat),
+  haptics: z.boolean().catch(DEFAULT_SETTINGS.haptics),
   showBetting: z.boolean().catch(DEFAULT_SETTINGS.showBetting),
   // `league:team` keys. Bare ids from a version before favourites had a league are the NHL's; duplicates are dropped.
   favoriteTeams: z.array(z.string()).transform(normalizeFavorites).catch([]),
@@ -91,15 +118,21 @@ const schema = z.object({
   reminderLeadMinutes: z.literal(REMINDER_LEADS).catch(DEFAULT_SETTINGS.reminderLeadMinutes),
   liveScores: z.boolean().catch(DEFAULT_SETTINGS.liveScores),
   goalAlerts: z.boolean().catch(DEFAULT_SETTINGS.goalAlerts),
+  quietHours: z.boolean().catch(DEFAULT_SETTINGS.quietHours),
+  quietStart: z.number().int().min(0).max(1439).catch(DEFAULT_SETTINGS.quietStart),
+  quietEnd: z.number().int().min(0).max(1439).catch(DEFAULT_SETTINGS.quietEnd),
   checkForUpdates: z.boolean().catch(DEFAULT_SETTINGS.checkForUpdates),
   tvRegion: z.enum(TV_REGIONS).catch(DEFAULT_SETTINGS.tvRegion),
   spoilerShield: z.boolean().catch(DEFAULT_SETTINGS.spoilerShield),
+  spoilerScope: z.enum(SPOILER_SCOPES).catch(DEFAULT_SETTINGS.spoilerScope),
   standingsView: z.enum(STANDINGS_VIEWS).catch(DEFAULT_SETTINGS.standingsView),
   // Stored settings without this field were saved by a version before first-run setup existed: that user has
   // used the app, so they skip it. Only a fresh install (nothing stored) starts with it false.
   onboardingComplete: z.boolean().catch(true),
   league: z.string().min(1).catch(DEFAULT_SETTINGS.league),
   scoresAllLeagues: z.boolean().catch(DEFAULT_SETTINGS.scoresAllLeagues),
+  leagueOrder: z.array(z.string()).catch(DEFAULT_SETTINGS.leagueOrder),
+  hiddenLeagues: z.array(z.string()).catch(DEFAULT_SETTINGS.hiddenLeagues),
   // A team's entry that cannot be read is dropped (its alerts come back on), never the whole setting.
   teamAlerts: z
     .record(

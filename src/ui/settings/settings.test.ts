@@ -22,21 +22,44 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
+      haptics: true,
       showBetting: false,
       favoriteTeams: [],
       remindersEnabled: false,
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: false,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
+  });
+
+  it("has quiet hours off, 11 pm to 7 am, by default, and drops a time that is not a minute of the day", () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({ quietHours: false, quietStart: 23 * 60, quietEnd: 7 * 60 });
+    expect(parseSettings(JSON.stringify({ quietHours: true, quietStart: 1320, quietEnd: 1440 }))).toMatchObject({
+      quietHours: true,
+      quietStart: 1320,
+      quietEnd: 7 * 60,
+    });
+  });
+
+  it("has haptic feedback on by default, and reads a stored choice or a bad value", () => {
+    expect(DEFAULT_SETTINGS.haptics).toBe(true);
+    expect(parseSettings(JSON.stringify({ haptics: false })).haptics).toBe(false);
+    expect(parseSettings(JSON.stringify({ haptics: "no" })).haptics).toBe(true);
   });
 
   it("returns defaults for corrupt JSON or a non-object, with setup done (something was stored)", () => {
@@ -60,19 +83,27 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
+      haptics: true,
       showBetting: false,
       favoriteTeams: [],
       remindersEnabled: false,
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
     expect(parseSettings(JSON.stringify({ theme: "purple", showBetting: true }))).toEqual({
@@ -80,19 +111,27 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
+      haptics: true,
       showBetting: true,
       favoriteTeams: [],
       remindersEnabled: false,
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
+      leagueOrder: [],
+      hiddenLeagues: [],
       teamAlerts: {},
     });
   });
@@ -115,6 +154,9 @@ describe("parseSettings", () => {
     expect(parseSettings(JSON.stringify({ liveScores: "yes", goalAlerts: 0 }))).toMatchObject({
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
     });
   });
 
@@ -139,6 +181,12 @@ describe("parseSettings", () => {
     expect(DEFAULT_SETTINGS.spoilerShield).toBe(false);
     expect(parseSettings(JSON.stringify({ spoilerShield: true })).spoilerShield).toBe(true);
     expect(parseSettings(JSON.stringify({ spoilerShield: "yes" })).spoilerShield).toBe(false);
+    expect(DEFAULT_SETTINGS.timeFormat).toBe("auto");
+    expect(parseSettings(JSON.stringify({ timeFormat: "24h" })).timeFormat).toBe("24h");
+    expect(parseSettings(JSON.stringify({ timeFormat: "military" })).timeFormat).toBe("auto");
+    expect(DEFAULT_SETTINGS.spoilerScope).toBe("all");
+    expect(parseSettings(JSON.stringify({ spoilerScope: "favorites" })).spoilerScope).toBe("favorites");
+    expect(parseSettings(JSON.stringify({ spoilerScope: "mine" })).spoilerScope).toBe("all");
   });
 
   it("defaults the standings view to Division and keeps a stored one", () => {
@@ -159,19 +207,27 @@ describe("loadSettings / saveSettings", () => {
       pureBlack: true,
       accent: "purple",
       showLogos: false,
+      timeFormat: "24h",
+      haptics: false,
       showBetting: true,
       favoriteTeams: ["nhl:TOR", "nba:BOS"],
       remindersEnabled: true,
       reminderLeadMinutes: 15,
       liveScores: true,
       goalAlerts: false,
+      quietHours: true,
+      quietStart: 1320,
+      quietEnd: 390,
       checkForUpdates: false,
       tvRegion: "CA",
       spoilerShield: true,
+      spoilerScope: "favorites",
       standingsView: "conference",
       onboardingComplete: true,
       league: "nba",
       scoresAllLeagues: false,
+      leagueOrder: ["nfl", "nhl", "nba"],
+      hiddenLeagues: ["nba"],
       teamAlerts: { "nhl:TOR": { live: false } },
     };
     await saveSettings(store, settings);
@@ -192,6 +248,16 @@ describe("loadSettings / saveSettings", () => {
     expect(DEFAULT_SETTINGS.scoresAllLeagues).toBe(true);
     expect(parseSettings(JSON.stringify({ scoresAllLeagues: false })).scoresAllLeagues).toBe(false);
     expect(parseSettings(JSON.stringify({ scoresAllLeagues: "no" })).scoresAllLeagues).toBe(true);
+  });
+
+  it("shows every league in the app's order until leagues are chosen, and drops a bad list", () => {
+    expect(DEFAULT_SETTINGS.leagueOrder).toEqual([]);
+    expect(DEFAULT_SETTINGS.hiddenLeagues).toEqual([]);
+    expect(parseSettings(JSON.stringify({ hiddenLeagues: ["nba"] })).hiddenLeagues).toEqual(["nba"]);
+    expect(parseSettings(JSON.stringify({ hiddenLeagues: "nba", leagueOrder: [1] }))).toMatchObject({
+      hiddenLeagues: [],
+      leagueOrder: [],
+    });
   });
 
   it("falls back to defaults, with setup done, when the store throws", async () => {
