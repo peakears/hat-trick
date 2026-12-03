@@ -32,15 +32,15 @@ export function isOut(entry: Pick<LeaderboardEntry, "state">): boolean {
 }
 
 /**
- * A player's progress, beside the score: "Thru 12", "F" (round done), the tee time with a star for a start on the
- * back nine ("1:19 PM*"), or "CUT", "WD", "DQ".
+ * A player's progress, beside the score, under a Thru heading: the holes played ("12"), "F" (round done), the tee time
+ * with a star for a start on the back nine ("1:19 PM*"), or "CUT", "WD", "DQ".
  */
 export function progressLabel(entry: LeaderboardEntry, h24?: boolean): string {
   const out = OUT_LABELS[entry.state];
   if (out) return out;
   switch (entry.state) {
     case "playing":
-      return entry.thru === undefined ? "Playing" : entry.thru >= 18 ? "F" : `Thru ${entry.thru}`;
+      return entry.thru === undefined ? "Playing" : entry.thru >= 18 ? "F" : String(entry.thru);
     case "finished":
       return "F";
     default:
@@ -121,9 +121,9 @@ export function entrySpoken(entry: LeaderboardEntry, h24?: boolean): string {
     parts.push(entry.teeTime ? `tees off at ${progressLabel(entry, h24).replace("*", "")}` : "not started");
   } else {
     parts.push(toParSpoken(entry.toPar));
-    const progress = progressLabel(entry, h24);
-    if (progress === "F") parts.push("round finished");
-    else if (progress.startsWith("Thru")) parts.push(progress.toLowerCase());
+    const thru = entry.state === "playing" ? entry.thru : undefined;
+    if (entry.state === "finished" || (thru ?? 0) >= 18) parts.push("round finished");
+    else if (thru !== undefined) parts.push(`thru ${thru}`);
   }
   return parts.filter(Boolean).join(", ");
 }

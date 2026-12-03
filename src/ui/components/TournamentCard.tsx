@@ -88,8 +88,14 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
           </View>
         ) : entries.length > 0 ? (
           <>
-            {tournament.status === "scheduled" && (
+            {tournament.status === "scheduled" ? (
               <Text style={[styles.caption, { color: colors.muted }]}>FIRST TEE TIMES</Text>
+            ) : (
+              // The progress column is a bare hole count ("12"), so it is headed.
+              <View style={styles.row}>
+                <View style={styles.name} />
+                <Text style={[styles.progress, styles.caption, { color: colors.muted }]}>THRU</Text>
+              </View>
             )}
             {entries.map(row)}
           </>

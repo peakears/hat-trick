@@ -45,7 +45,7 @@ describe("tournament labels", () => {
   });
 
   it("writes a player's progress", () => {
-    expect(progressLabel(entry({ thru: 12 }))).toBe("Thru 12");
+    expect(progressLabel(entry({ thru: 12 }))).toBe("12");
     expect(progressLabel(entry({ thru: 18 }))).toBe("F");
     expect(progressLabel(entry({ state: "finished" }))).toBe("F");
     expect(progressLabel(entry({ state: "cut" }))).toBe("CUT");

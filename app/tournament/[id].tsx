@@ -88,7 +88,7 @@ export default function TournamentScreen() {
         </Pressable>
         {expanded && (
           <View style={styles.scorecard}>
-            <RoundsLine entry={e} />
+            <Earnings entry={e} />
             <ScorecardView league={league} tournamentId={t.id} entry={e} />
           </View>
         )}
@@ -171,17 +171,11 @@ function Header({ tournament: t }: { tournament: Tournament }) {
   );
 }
 
-/** The player's finished rounds above their card: "R1 68 (-4) · R2 68 (-4)". */
-function RoundsLine({ entry }: { entry: LeaderboardEntry }) {
+/** The player's prize money above their card, once final (each round's strokes are on the card's round switch). */
+function Earnings({ entry }: { entry: LeaderboardEntry }) {
   const colors = useColors();
-  const played = entry.rounds.flatMap((r, i) => (r ? [`R${i + 1} ${r.strokes} (${r.toPar})`] : []));
-  if (played.length === 0) return null;
-  return (
-    <Text style={[styles.info, tabular, { color: colors.muted }]}>
-      {played.join(" · ")}
-      {entry.earnings ? ` · ${entry.earnings}` : ""}
-    </Text>
-  );
+  if (!entry.earnings) return null;
+  return <Text style={[styles.info, tabular, { color: colors.muted }]}>Earnings: {entry.earnings}</Text>;
 }
 
 const styles = StyleSheet.create({
