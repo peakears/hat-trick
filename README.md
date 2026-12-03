@@ -40,6 +40,8 @@ By league:
 
 ## Install
 
+Hat Trick is for Android phones running Android 7.0 or newer. There is no iOS version.
+
 Each [release](https://github.com/peakears/hat-trick/releases) has an APK attached (`hat-trick-vX.Y.Z.apk`).
 
 1. On your Android phone, open the latest release and download the `.apk`.
@@ -48,9 +50,46 @@ Each [release](https://github.com/peakears/hat-trick/releases) has an APK attach
 
 Android may warn that the app is from an unknown developer, because it is not from the Play Store. That is expected for a sideloaded app.
 
-The app contacts only the NHL's public API (for NHL data), ESPN's public API (for NBA and NFL data, only when you pick those leagues) and GitHub (once a day, to see whether a newer release exists; you can turn this off in Settings). The app only downloads an update when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
-
 Every pull request also gets a test APK, under **Artifacts** on its CI run. For a branch with no pull request, open **Actions**, pick **Test APK (manual)**, click **Run workflow** and choose the branch. Test APKs are signed with a different key than releases, so Android will not install one over a release (or the other way round): uninstall first.
+
+## Privacy
+
+No account, no ads, no analytics and no tracking. Your settings, favourite teams, cached scores and the diagnostics log stay on your phone (the log leaves it only if you share it).
+
+The app connects to only three places:
+
+- **The NHL's public API** and image server, for NHL data, logos and photos.
+- **ESPN's public API** and image server, for NBA and NFL data, logos and photos, and only while you look at those leagues.
+- **GitHub**, at most once a day, to see whether a newer release exists (you can turn this off in Settings). An update is downloaded only when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
+
+Game start reminders are local notifications scheduled on the phone, and live scores are checked by the app itself. Your TV channel country comes from the phone's region setting, with no location permission. Videos are not played in the app: tapping one opens nhl.com's own page in a browser tab.
+
+## Roadmap
+
+What each version added is on the [Releases page](https://github.com/peakears/hat-trick/releases) and in [CHANGELOG.md](CHANGELOG.md).
+
+Planned (each links to its issue):
+
+- [Starting goalies](https://github.com/peakears/hat-trick/issues/30) on upcoming games
+- [French translation](https://github.com/peakears/hat-trick/issues/86), with French team, city and arena names from the NHL API
+- [Betting odds](https://github.com/peakears/hat-trick/issues/7), if a usable source exists (off by default)
+- [More customization](https://github.com/peakears/hat-trick/issues/53) in Settings (colours, what each game card shows)
+- [Alternate app icons](https://github.com/peakears/hat-trick/issues/9), picked in Settings
+- [More leagues](https://github.com/peakears/hat-trick/issues/8) ([golf](https://github.com/peakears/hat-trick/issues/167) next)
+
+See the [changelog](CHANGELOG.md) for what changed in each release.
+
+## Support
+
+Hat Trick is free, with no ads or paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peakears)
+
+## Disclaimer
+
+This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, ESPN or any team. NHL, NBA, NFL and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos or other trademarked assets; these images are loaded from the API at runtime.
+
+This is a free, non-commercial project for personal use.
 
 ## Getting started
 
@@ -98,7 +137,7 @@ league adapters -> domain model -> on-device cache -> app UI
 - `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
 - `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings, Leaders and Settings tabs, and the game page
 
-Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device. Live scores are checked by the app itself, from the same league APIs, while a followed game is on. The TV country is read from the phone's region setting, with no location permission and no network request. NBA and NFL data come from ESPN's public API, and only while you look at them. The only other network request is the daily update check against GitHub. Videos are not played by the app: tapping one opens nhl.com's own page in a browser tab, only for nhl.com video links.
+Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device, and live scores are checked by the app itself while a followed game is on. What the app sends over the network, and to whom, is in [Privacy](#privacy).
 
 Adding a league means writing a new adapter that implements `LeagueAdapter` and passes the shared contract tests in `src/contract/`. Nothing above it changes: see [Adding a league](#adding-a-league) for the steps.
 
@@ -108,21 +147,6 @@ Adding a league means writing a new adapter that implements `LeagueAdapter` and 
 - **Data:** [zod](https://zod.dev/) validates the responses of the unofficial NHL and ESPN APIs, AsyncStorage holds the on-device cache and settings, and expo-image draws team logos and player photos.
 - **Tests and tooling:** [vitest](https://vitest.dev/) (tests run on recorded API responses, never the live API), Prettier, and commitlint with husky for Conventional Commits.
 - **Releases:** GitHub Actions builds the APKs, and release-please keeps the release PR and changelog.
-
-## Roadmap
-
-What each version added is on the [Releases page](https://github.com/peakears/hat-trick/releases) and in [CHANGELOG.md](CHANGELOG.md).
-
-Planned (each links to its issue):
-
-- [Starting goalies](https://github.com/peakears/hat-trick/issues/30) on upcoming games
-- [French translation](https://github.com/peakears/hat-trick/issues/86), with French team, city and arena names from the NHL API
-- [Betting odds](https://github.com/peakears/hat-trick/issues/7), if a usable source exists (off by default)
-- [More customization](https://github.com/peakears/hat-trick/issues/53) in Settings (colours, what each game card shows)
-- [Alternate app icons](https://github.com/peakears/hat-trick/issues/9), picked in Settings
-- [More leagues](https://github.com/peakears/hat-trick/issues/8) ([golf](https://github.com/peakears/hat-trick/issues/167) next)
-
-See the [changelog](CHANGELOG.md) for what changed in each release.
 
 ## Contributing
 
@@ -149,7 +173,7 @@ Each league is an adapter: a folder that turns one data source into the app's ow
 - **Reachable from the phone itself:** the app has no server, so every request goes straight from the device to the source.
 - **No key, if possible.** If the source needs one, users enter their own in Settings and it is stored with `expo-secure-store`. Never commit a key, and the app must still work for every other league without one.
 - **Enough for the three required screens:** a day's scores, standings and stat leaders. Game, team and player pages are optional.
-- Add the source's hosts to the privacy line in [Install](#install) and [How it works](#how-it-works), and to the network rule in `CLAUDE.md`.
+- Add the source's hosts to the [Privacy](#privacy) section, and to the network rule in `CLAUDE.md`.
 
 #### 2. Record fixtures
 
@@ -215,7 +239,7 @@ These are the places a league differs. Each is a field the adapter fills, never 
 - [ ] `npm run typecheck`, `npm test` and `npm run format:check` pass.
 - [ ] `CI=1 npx expo export --platform android --output-dir <tmp dir>` bundles.
 - [ ] On a phone, with the test APK from the pull request: the league row, Scores (All and the league alone), Standings, Leaders, and each page the adapter has, in light and dark, with the spoiler shield on and off.
-- [ ] The README's Features and privacy lines name the league and its source.
+- [ ] The README's Features list and Privacy section name the league and its source.
 - [ ] The adapter's `CLAUDE.md` lists its endpoints, fixtures and what is still unverified.
 
 ### Release signing (maintainers)
@@ -238,18 +262,6 @@ Then add four repository secrets (Settings > Secrets and variables > Actions):
 | `ANDROID_KEY_PASSWORD`      | the key password (the same as the keystore password unless you set a different one) |
 
 Never commit the keystore (`*.keystore` is in `.gitignore`). Releases are created as drafts and published only after the signed APK is attached. If the secrets are missing or the build fails, the release stays an unpublished draft (visible only to maintainers) and the workflow says why.
-
-## Disclaimer
-
-This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, ESPN or any team. NHL, NBA, NFL and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos or other trademarked assets; these images are loaded from the API at runtime.
-
-This is a free, non-commercial project for personal use.
-
-## Support
-
-Hat Trick is free, with no ads or paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
-
-[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peakears)
 
 ## License
 
