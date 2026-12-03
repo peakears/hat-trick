@@ -8,9 +8,7 @@
 
 A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL, and more leagues later.
 
-Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host. No account, no ads, no tracking.
-
-> **Status: released.** Hat Trick works on Android phones with the NHL, the NBA and the NFL. Download the latest APK from [Releases](https://github.com/peakears/hat-trick/releases) (see [Install](#install)). New features are on the [Roadmap](#roadmap).
+Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host.
 
 <!-- TODO: screenshots row (docs/screenshots/), once the logo question is settled -->
 
@@ -35,7 +33,7 @@ Every league (NHL, NBA and NFL):
 - **Spoiler shield** that hides scores until you tap Show, for games you watch on delay
 - **Quiet hours** with no reminders or alerts overnight
 - **Your look:** light, dark or pure black, six accent colours, logos on or off, 12- or 24-hour time
-- **Update notice** that downloads and installs new releases for you
+- **Update notice** that downloads a new release and opens Android's installer for you
 
 By league:
 
@@ -90,6 +88,9 @@ Live scores keep checking while the app is closed, and Android requires an app d
 **Are scores delayed?**
 A little. The app asks for new data rather than having it pushed (there is no server): open screens refresh live games about every 20 seconds and the live score notification about every 30, on top of any delay in the league's own data.
 
+**Something isn't working. How do I report it?**
+In the app, **Settings › About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
+
 ## Roadmap
 
 What each version added is on the [Releases page](https://github.com/peakears/hat-trick/releases) and in [CHANGELOG.md](CHANGELOG.md).
@@ -107,7 +108,7 @@ See the [changelog](CHANGELOG.md) for what changed in each release.
 
 ## Support
 
-Hat Trick is free, with no ads or paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
+Hat Trick is free, with no paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peakears)
 
