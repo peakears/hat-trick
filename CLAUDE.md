@@ -72,7 +72,7 @@ Open work lives in GitHub issues, the source of truth; do not copy it here. Desi
 
 - Betting info (#7): opt-in, behind a Settings switch (`showBetting` exists in `settings.ts` but has no row until then), only if a usable source exists (NHL partner odds, else a keyed odds API with the user's own key). Display only: no sportsbook links or affiliate codes (that would make the app commercial). Add a README note: odds are restricted in some places.
 - Alternate app icons (#9): colour variants from `generate.py` as `activity-alias` entries; needs a config plugin for `expo prebuild`.
-- More leagues (#8): league differences reach screens as data from the adapter (period labels, standings bands, leader categories, live alert rules), never a league check, so the README's "Adding a league" is the whole job. Golf's next step (#167): more tours from the same adapter (`golf/lpga`, `golf/eur`). Good time to split `mappers.ts` and `settings.tsx` if they have grown.
+- More leagues (#8): league differences reach screens as data from the adapter (period labels, standings bands, leader categories, live alert rules), never a league check, so the README's "Adding a league" is the whole job. Golf's next step (#182): more tours from the same adapter (`golf/lpga`, `golf/eur`). Good time to split `mappers.ts` and `settings.tsx` if they have grown.
 
 ## Commits and releases
 
