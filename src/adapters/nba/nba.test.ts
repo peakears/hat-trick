@@ -143,7 +143,7 @@ describe("NBA adapter", () => {
         status: "live",
         clock: { period: 4, label: "Q4", timeRemaining: "4:06" },
         away: {
-          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers" },
+          team: { id: "IND", abbrev: "IND", name: "Indiana Pacers", shortName: "Pacers" },
           record: expect.stringMatching(/^\d+-\d+$/),
         },
         home: { team: { id: "NY", name: "New York Knicks" }, record: "10-6" },
@@ -286,7 +286,11 @@ describe("NBA adapter", () => {
       const standings = await fixtureAdapter().adapter.getStandings();
       const bkn = standings.groups[0].rows.find((r) => r.team.id === "BKN")!;
       expect(bkn).toMatchObject({
-        team: { name: "Brooklyn Nets", logoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" },
+        team: {
+          name: "Brooklyn Nets",
+          shortName: "Nets",
+          logoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+        },
         divisionName: "Atlantic",
         conferenceName: "Eastern Conference",
         gamesPlayed: bkn.wins + bkn.losses,

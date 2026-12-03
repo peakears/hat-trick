@@ -11,6 +11,8 @@ const RawScoreboardTeamSchema = z.object({
   id: minor(z.string(), "team.id"),
   abbreviation: z.string().min(1),
   displayName: z.string().min(1),
+  // The nickname ("Rams"), which the score cards show; the full name when it is missing.
+  shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
   logo: minor(z.string(), "team.logo"),
 });
 
@@ -97,6 +99,8 @@ const RawStandingsEntrySchema = z.object({
   team: z.object({
     abbreviation: z.string().min(1),
     displayName: z.string().min(1),
+    // The nickname ("Raiders"), for the Standings tab; it shows the full name when this is missing.
+    shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
     logos: lenientArray(z.object({ href: z.string() }), "team.logos"),
   }),
   stats: z
@@ -137,7 +141,9 @@ const RawLeaderAthleteSchema = z.object({
     /** Trimmed to the first (default) logo in the fixtures; see CLAUDE.md. */
     teamLogos: lenientArray(z.object({ href: z.string() }), "athlete.teamLogos"),
   }),
-  categories: z.array(z.object({ name: z.string(), values: z.array(z.number()) })),
+  /** A stat the player has none of is `null`: a quarterback's kicking and defence groups are all nulls (seen on
+   * 2026-11-30; the fixtures keep only the board's own group). */
+  categories: z.array(z.object({ name: z.string(), values: z.array(z.number().nullable()) })),
 });
 
 export const RawLeadersSchema = z.object({

@@ -9,6 +9,8 @@ import { lenientArray, minor } from "../validate";
 const RawScoreboardTeamSchema = z.object({
   abbreviation: z.string().min(1),
   displayName: z.string().min(1),
+  // The nickname ("Rams"), which the score cards show; the full name when it is missing.
+  shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
   logo: minor(z.string(), "team.logo"),
 });
 
@@ -89,6 +91,8 @@ const RawStandingsEntrySchema = z.object({
   team: z.object({
     abbreviation: z.string().min(1),
     displayName: z.string().min(1),
+    // The nickname ("Raiders"), for the Standings tab; it shows the full name when this is missing.
+    shortDisplayName: minor(z.string().min(1), "team.shortDisplayName"),
     logos: lenientArray(z.object({ href: z.string() }), "team.logos"),
   }),
   stats: z

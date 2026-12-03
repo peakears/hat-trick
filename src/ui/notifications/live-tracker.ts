@@ -50,8 +50,8 @@ export interface FollowState {
   period?: number;
   /** The team last seen ahead, -1 away or 1 home, kept through a tie (lateLeadChanges: a change of lead). */
   leader?: -1 | 1;
-  /** pointScores: a score that may still get its bonus (a touchdown waiting for its extra point). */
-  pending?: PendingScore;
+  /** pointScores: scores that may still get their bonus (a touchdown waiting for its extra point), at most one a side. */
+  pending?: PendingScore[];
 }
 
 /** A score waiting for its bonus. */
@@ -59,7 +59,7 @@ export interface PendingScore {
   side: "away" | "home";
   /** The side's score before it. */
   from: number;
-  /** Checks waited so far. */
+  /** Checks waited so far; counted again from 0 once announced alone. */
   checks: number;
   /** Announced without its bonus after BONUS_WAIT_CHECKS; the bonus, if it comes, gets an alert of its own. */
   announced: boolean;
@@ -67,7 +67,7 @@ export interface PendingScore {
 
 /** How many checks a score waits for its bonus before it is announced alone: about 90 s at TRACK_POLL_MS. */
 export const BONUS_WAIT_CHECKS = 3;
-/** How many checks a score announced alone still takes a late bonus as its own (about 5 min): later, a rise is a score. */
+/** How many more checks a score announced alone still takes a late bonus as its own (about 5 min): later, a rise is a score. */
 export const BONUS_LATE_CHECKS = 10;
 
 export interface Alert {
@@ -223,14 +223,14 @@ function pointScores(
   game: Game,
   previous: FollowState,
   rule: Extract<LiveAlertRule, { kind: "pointScores" }>,
-): { alerts: Alert[]; pending?: PendingScore } {
+): { alerts: Alert[]; pending?: PendingScore[] } {
   const alerts: Alert[] = [];
   const overtime = overtimeAlert(game, previous, rule.regulationPeriods);
   if (overtime) alerts.push(overtime);
   const status = gameStatusLabel(game);
   const live = game.status === "live";
   const { bonus } = rule;
-  let pending: PendingScore | undefined;
+  const pending: PendingScore[] = [];
   const announce = (side: "away" | "home", name: string) => {
     const score = game[side].score ?? 0;
     alerts.push({
@@ -243,13 +243,14 @@ function pointScores(
   for (const side of ["away", "home"] as const) {
     const now = game[side].score ?? 0;
     const before = side === "away" ? previous.awayScore : previous.homeScore;
-    const held = previous.pending?.side === side ? previous.pending : undefined;
+    const held = previous.pending?.find((p) => p.side === side);
     if (held?.announced) {
-      // Already announced alone: the next rise is its bonus if it is one, else a score of its own.
+      // Already announced alone: the next rise is its bonus if it is one, else a score of its own. From the scores
+      // alone, a safety soon after a failed conversion reads as a late two-point conversion.
       const bonusName = bonus?.names[now - before];
-      if (now === before)
-        pending = live && held.checks < BONUS_LATE_CHECKS ? { ...held, checks: held.checks + 1 } : undefined;
-      else if (bonusName) announce(side, bonusName);
+      if (now === before) {
+        if (live && held.checks + 1 < BONUS_LATE_CHECKS) pending.push({ ...held, checks: held.checks + 1 });
+      } else if (bonusName) announce(side, bonusName);
       else if (now > before) announce(side, rule.names[now - before] ?? "Score");
       continue;
     }
@@ -259,17 +260,17 @@ function pointScores(
     if (bonus && points === bonus.after && live) {
       const checks = held ? held.checks + 1 : 0;
       if (checks < BONUS_WAIT_CHECKS) {
-        pending = { side, from, checks, announced: false };
+        pending.push({ side, from, checks, announced: false });
         continue;
       }
       announce(side, rule.names[points] ?? "Score");
-      pending = { side, from, checks, announced: true };
+      pending.push({ side, from, checks: 0, announced: true });
       continue;
     }
     const withBonus = bonus && bonus.names[points - bonus.after] !== undefined ? rule.names[bonus.after] : undefined;
     announce(side, rule.names[points] ?? withBonus ?? "Score");
   }
-  return { alerts, pending };
+  return { alerts, pending: pending.length > 0 ? pending : undefined };
 }
 
 /**

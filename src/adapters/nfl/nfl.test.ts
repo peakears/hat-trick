@@ -19,6 +19,7 @@ const FIXTURES: [RegExp, string][] = [
   [/\/summary\?event=401873079$/, "summary-401873079-final.json"], // GB 13 at LAR 26
   [/\/summary\?event=401873081$/, "summary-401873081-live.json"], // CHI at DET, live
   [/\/summary\?event=401873082$/, "summary-401873082-pre.json"], // KC at BUF, scheduled
+  // After week 12's Wednesday game; NYG 6-3-1 and WSH 4-5-1 tied.
   [/\/standings\?level=3$/, "standings-now.json"],
   // One game's scoreboard entry (the game page's down and distance while live), recorded once LV at CLE was over.
   [/\/scoreboard\/401873086$/, "scoreboard-event-401873086-final.json"],
@@ -32,7 +33,7 @@ const FIXTURES: [RegExp, string][] = [
     [new RegExp(`/athletes/${id}/gamelog\\?region=us&lang=en$`), `athlete-${id}-gamelog.json`],
   ]),
   [/\/athletes\/12483\/stats\?region=us&lang=en&seasontype=3$/, "athlete-12483-stats-playoffs.json"],
-  // Lake and McManus have played in the playoffs too; their playoff stats are not recorded, so the request fails. // after week 12's Wednesday game; NYG 6-3-1 and WSH 4-5-1 tied
+  // Lake and McManus have played in the playoffs too; their playoff stats are not recorded, so the request fails.
   ...LEADER_CATEGORIES.map(({ category }): [RegExp, string] => [
     new RegExp(`/byathlete\\?.*sort=${category.replace(".", "\\.")}:desc`),
     `leaders-${category}.json`,
@@ -172,7 +173,11 @@ describe("NFL adapter", () => {
         status: "final",
         endedIn: "regulation",
         startTime: "2026-11-26T01:00:00.000Z",
-        away: { team: { id: "GB", abbrev: "GB", name: "Green Bay Packers" }, score: 13, record: "6-5" },
+        away: {
+          team: { id: "GB", abbrev: "GB", name: "Green Bay Packers", shortName: "Packers" },
+          score: 13,
+          record: "6-5",
+        },
         home: { team: { id: "LAR", name: "Los Angeles Rams" }, score: 26, record: "7-4" },
         venue: { name: "SoFi Stadium", city: "Inglewood" },
       });
@@ -372,7 +377,7 @@ describe("NFL adapter", () => {
 
     it("has points for and against, with the words for them", async () => {
       const standings = await fixtureAdapter().adapter.getStandings();
-      expect(standings.scoreTerms).toEqual({ view: "Points", for: "PF", against: "PA", difference: "Point diff" });
+      expect(standings.scoreTerms).toEqual({ for: "PF", against: "PA", difference: "Point diff" });
       const buf = standings.groups[0].rows[0];
       expect(buf).toMatchObject({ team: { id: "BUF" }, goalsFor: 313, goalsAgainst: 208, goalDifferential: 105 });
       for (const row of standings.groups.flatMap((g) => g.rows)) {
@@ -380,11 +385,32 @@ describe("NFL adapter", () => {
       }
     });
 
+    it("has each team's full name and nickname, and does without the nickname", async () => {
+      const rows = (await fixtureAdapter().adapter.getStandings()).groups.flatMap((g) => g.rows);
+      expect(rows.find((r) => r.team.id === "LV")!.team).toMatchObject({
+        name: "Las Vegas Raiders",
+        shortName: "Raiders",
+      });
+      const { adapter, warnings } = fixtureAdapter((_url, body) => {
+        for (const c of body.children)
+          for (const d of c.children) for (const e of d.standings.entries) delete e.team.shortDisplayName;
+      });
+      const full = (await adapter.getStandings()).groups.flatMap((g) => g.rows);
+      const lv = full.find((r) => r.team.id === "LV")!.team;
+      expect(lv.name).toBe("Las Vegas Raiders");
+      expect(lv.shortName).toBeUndefined();
+      expect(warnings).toEqual([]);
+    });
+
     it("counts ties, in the record and the home and road splits", async () => {
       const rows = (await fixtureAdapter().adapter.getStandings()).groups.flatMap((g) => g.rows);
       const nyg = rows.find((r) => r.team.id === "NYG")!;
       expect(nyg).toMatchObject({
-        team: { name: "New York Giants", logoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png" },
+        team: {
+          name: "New York Giants",
+          shortName: "Giants",
+          logoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+        },
         wins: 6,
         losses: 3,
         ties: 1,
@@ -471,6 +497,21 @@ describe("NFL adapter", () => {
         ["Byron Murphy Jr.", 4, 3],
         ["Zyon McCollum", 4, 3],
       ]);
+    });
+
+    it("keeps players with null stats in other groups, and leaves out one with no value on the board", async () => {
+      // The live response lists every group for every player, with nulls for stats they have none of.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (!url.includes("sort=passing.passingYards")) return;
+        body.categories.push({ name: "kicking", names: ["fieldGoalsMade"] });
+        for (const a of body.athletes) a.categories.push({ name: "kicking", values: [null] });
+        const passing = body.athletes[0].categories.find((c: { name: string }) => c.name === "passing");
+        passing.values = passing.values.map(() => null);
+      });
+      const [yards] = await adapter.getLeaders({ category: "passing.passingYards", limit: 3 });
+      expect(yards.entries.map((e) => e.value).slice(0, 2)).toEqual([3049, 3036]);
+      expect(yards.entries.map((e) => e.player.name)).not.toContain("Joe Burrow");
+      expect(warnings).toEqual([]);
     });
 
     it("rejects an unknown category", async () => {
@@ -660,6 +701,15 @@ describe("NFL adapter", () => {
       expect(failing.warnings.map((w) => w.message)).toEqual([
         "down and distance left out: NFL API request failed: offline",
       ]);
+    });
+
+    it("asks for no down and distance at halftime", async () => {
+      const { adapter, urls } = fixtureAdapter((url, body) => {
+        if (url.includes("/summary?event=401873081")) body.header.competitions[0].status.type.name = "STATUS_HALFTIME";
+      });
+      const detail = await adapter.getGameDetail("401873081");
+      expect(detail.game).toMatchObject({ status: "live", clock: { label: "Halftime" } });
+      expect(urls.some((u) => u.includes("/scoreboard/"))).toBe(false);
     });
 
     it("reads a single game's scoreboard entry: its own shape, recorded", async () => {
@@ -953,6 +1003,22 @@ describe("NFL adapter", () => {
       expect(detail.seasons).toEqual({ columns: [], rows: [] });
       expect(detail.lastGames).toEqual({ columns: [], games: [] });
       expect(warnings).toHaveLength(2);
+    });
+
+    it("still lists the last games when only the season stats fail", async () => {
+      const { adapter, warnings } = fixtureAdapter((url) => {
+        if (/\/stats\?/.test(url)) throw new Error("offline");
+      });
+      for (const [id, first] of [
+        ["12483", "CMP"],
+        ["4249128", "TOT"],
+        ["16339", "FG"],
+      ]) {
+        const { lastGames } = await adapter.getPlayer(id);
+        expect(lastGames.columns[0]?.label).toBe(first);
+        expect(lastGames.games).toHaveLength(5);
+      }
+      expect(warnings.length).toBeGreaterThan(0);
     });
 
     it("words positions in Canadian spelling and sentence case", () => {

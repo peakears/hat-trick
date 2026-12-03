@@ -147,6 +147,7 @@ function scoreboardTeam(team: RawEvent["competitions"][number]["competitors"][nu
     id: team.abbreviation,
     league: LEAGUE,
     name: team.displayName,
+    shortName: team.shortDisplayName,
     abbrev: team.abbreviation,
     logoUrl: team.logo,
   };
@@ -249,6 +250,7 @@ function standingRow(
       id: entry.team.abbreviation,
       league: LEAGUE,
       name: entry.team.displayName,
+      shortName: entry.team.shortDisplayName,
       abbrev: entry.team.abbreviation,
       logoUrl: entry.team.logos?.[0]?.href,
     },

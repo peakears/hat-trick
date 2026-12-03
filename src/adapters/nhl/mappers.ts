@@ -553,8 +553,8 @@ export function mapStandings(raw: RawStandingsResponse): Standings {
       team: {
         id: s.teamAbbrev.default,
         league: LEAGUE,
-        // Match the other endpoints, which use the common name ("Oilers", not "Edmonton Oilers").
-        name: s.teamCommonName?.default ?? s.teamName.default,
+        name: s.teamName.default,
+        shortName: s.teamCommonName?.default,
         abbrev: s.teamAbbrev.default,
         logoUrl: s.teamLogo,
       },

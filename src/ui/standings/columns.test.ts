@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StandingRow, Standings } from "../../domain";
-import { availableColumnSets, effectiveColumnSet, standingsColumns } from "./columns";
+import { standingsColumns, standingsLayout, TEAM_MIN_WIDTH } from "./columns";
 
 const row = (over: Partial<StandingRow> = {}): StandingRow => ({
   team: { id: "BUF", league: "nfl", name: "Buffalo Bills", abbrev: "BUF" },
@@ -16,38 +16,55 @@ const standings = (rows: StandingRow[], over: Partial<Standings> = {}): Standing
   updatedAt: "2026-11-30T00:00:00Z",
   ...over,
 });
-const TERMS = { view: "Points", for: "PF", against: "PA", difference: "Point diff" };
+const TERMS = { for: "PF", against: "PA", difference: "Point diff" };
 const football = standings(
   [row({ ties: 0, winPercent: 0.9, streak: "W6", goalsFor: 313, goalsAgainst: 208, goalDifferential: 105 })],
-  {
-    scoreTerms: TERMS,
-  },
+  { scoreTerms: TERMS },
 );
+const hockey = standings([row({ otLosses: 1, points: 19, goalsFor: 40, goalsAgainst: 30 })]);
 
 describe("standings columns", () => {
-  it("offers a scores set only to a league with words for it", () => {
-    expect(availableColumnSets(football)).toEqual([
-      { value: "record", label: "Record" },
-      { value: "scores", label: "Points" },
+  it("shows the record, then scored, allowed and the difference, in one table", () => {
+    const columns = standingsColumns(football);
+    expect(columns.map((c) => c.label)).toEqual(["GP", "W", "L", "T", "PCT", "PF", "PA", "DIFF", "STRK"]);
+    expect(columns.map((c) => c.value(football.groups[0].rows[0]))).toEqual([
+      10,
+      9,
+      1,
+      0,
+      ".900",
+      313,
+      208,
+      "+105",
+      "W6",
     ]);
+  });
+
+  it("leaves scored and allowed out without the league's words for them", () => {
     // Hockey has goals for and against too, but no scoreTerms: its table stays as it was.
-    const hockey = standings([row({ otLosses: 1, points: 19, goalsFor: 40, goalsAgainst: 30 })]);
-    expect(availableColumnSets(hockey)).toEqual([]);
-    expect(effectiveColumnSet(hockey, "scores")).toBe("record");
-    expect(standingsColumns(hockey, "scores").map((c) => c.label)).toEqual(["GP", "W", "L", "OTL", "PTS"]);
+    expect(standingsColumns(hockey).map((c) => c.label)).toEqual(["GP", "W", "L", "OTL", "PTS"]);
+    expect(
+      standingsColumns(hockey)
+        .filter((c) => c.bold)
+        .map((c) => c.label),
+    ).toEqual(["PTS"]);
+  });
+});
+
+describe("standings layout", () => {
+  it("gives the team cell the room left when the columns fit, without scrolling", () => {
+    const layout = standingsLayout(standingsColumns(hockey), 393);
+    expect(layout.scrolls).toBe(false);
+    expect(layout.contentWidth).toBe(393);
+    expect(layout.teamWidth).toBeGreaterThan(TEAM_MIN_WIDTH);
   });
 
-  it("shows the record, or the record in one column with scored, allowed and the difference", () => {
-    expect(standingsColumns(football, "record").map((c) => c.label)).toEqual(["GP", "W", "L", "T", "PCT", "STRK"]);
-    const scores = standingsColumns(football, "scores");
-    expect(scores.map((c) => c.label)).toEqual(["REC", "PF", "PA", "DIFF"]);
-    expect(scores.map((c) => c.value(football.groups[0].rows[0]))).toEqual(["9-1-0", 313, 208, "+105"]);
-    expect(scores.filter((c) => c.bold).map((c) => c.label)).toEqual(["DIFF"]);
-  });
-
-  it("fits a phone: no set wider than the six record columns", () => {
-    const width = (set: "record" | "scores") =>
-      standingsColumns(football, set).reduce((sum, c) => sum + c.width + 4, 0);
-    expect(width("scores")).toBeLessThanOrEqual(width("record"));
+  it("scrolls sideways when the columns do not fit, keeping the team cell readable", () => {
+    const layout = standingsLayout(standingsColumns(football), 393);
+    expect(layout.scrolls).toBe(true);
+    expect(layout.teamWidth).toBe(TEAM_MIN_WIDTH);
+    expect(layout.contentWidth).toBeGreaterThan(393);
+    // A tablet fits it all.
+    expect(standingsLayout(standingsColumns(football), 800).scrolls).toBe(false);
   });
 });

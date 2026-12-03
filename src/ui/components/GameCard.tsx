@@ -66,7 +66,8 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
             (favorite || (!dim && won)) && styles.bold,
           ]}
         >
-          {side.team.name}
+          {/* The nickname ("Rams"), as the NHL's scores give it; screen readers get the full name below. */}
+          {side.team.shortName ?? side.team.name}
         </Text>
         {!showScores && side.record && (
           // Before puck drop there is no score, so the season record takes that spot.

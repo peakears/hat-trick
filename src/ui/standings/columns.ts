@@ -1,11 +1,8 @@
-// The Standings tab's number columns (pure; tested in columns.test.ts). A league with scoreTerms gets a second set,
-// its scores for and against, as a phone has no room for both sets at once.
+// The Standings tab's number columns and their layout (pure; tested in columns.test.ts). The team stays pinned on the
+// left and the numbers scroll sideways when they do not fit, so a league can show every column it has.
 import type { StandingRow, Standings } from "../../domain";
-import { recordLabel, statValue } from "../common/format";
+import { statValue } from "../common/format";
 import { goalDifferentialLabel } from "../team/team";
-
-export const STANDINGS_COLUMN_SETS = ["record", "scores"] as const;
-export type StandingsColumnSet = (typeof STANDINGS_COLUMN_SETS)[number];
 
 export interface StandingsColumn {
   label: string;
@@ -16,64 +13,66 @@ export interface StandingsColumn {
 }
 
 const NUM_WIDTH = 28;
+/** The space between columns, and the padding at the row's right edge. */
+export const COLUMN_GAP = 4;
+export const ROW_END_PADDING = 12;
+/**
+ * The pinned team cell at its narrowest: the favourite bar, padding, rank, logo and room for a name on two lines
+ * ("Golden Knights", "Buccaneers").
+ */
+export const TEAM_MIN_WIDTH = 170;
 
-// Streaks can be three characters ("OT2", "W10"), so that column is wider than the counts.
-const RECORD: StandingsColumn[] = [
-  { label: "GP", width: NUM_WIDTH, value: (r) => r.gamesPlayed },
-  { label: "W", width: NUM_WIDTH, value: (r) => r.wins },
-  { label: "L", width: NUM_WIDTH, value: (r) => r.losses },
-  { label: "OTL", width: NUM_WIDTH, value: (r) => r.otLosses },
-  // Football: ties.
-  { label: "T", width: NUM_WIDTH, value: (r) => r.ties },
-  { label: "PTS", width: NUM_WIDTH, value: (r) => r.points, bold: true },
-  // Basketball: win percentage (".647") and games behind the conference leader ("-" for the leader).
-  { label: "PCT", width: 40, value: (r) => (r.winPercent === undefined ? undefined : statValue(r.winPercent)) },
-  {
-    label: "GB",
-    width: 32,
-    value: (r) => (r.gamesBehind === undefined ? undefined : r.gamesBehind === 0 ? "-" : String(r.gamesBehind)),
-  },
-  { label: "STRK", width: 36, value: (r) => r.streak },
-];
-
-/** The scores set: the record in one column ("9-1-0"), then scored, allowed and the difference ("+105"). */
-function scoreColumns(terms: NonNullable<Standings["scoreTerms"]>): StandingsColumn[] {
-  return [
-    { label: "REC", width: 52, value: (r) => recordLabel(r) },
-    { label: terms.for, width: 36, value: (r) => r.goalsFor },
-    { label: terms.against, width: 36, value: (r) => r.goalsAgainst },
-    {
-      label: "DIFF",
-      width: 44,
-      value: (r) => (r.goalDifferential === undefined ? undefined : goalDifferentialLabel(r.goalDifferential)),
-      bold: true,
-    },
-  ];
-}
-
-/** The column sets the league offers, with their names for the switch: none to choose from without scoreTerms. */
-export function availableColumnSets(standings: Standings | undefined): { value: StandingsColumnSet; label: string }[] {
+/**
+ * The columns to draw, less any column no row has a value for (leagues without hockey-style OT losses or points),
+ * rather than a column of dashes. Scored, allowed and the difference come only with the league's words for them
+ * (scoreTerms), so hockey's table stays as it was.
+ */
+export function standingsColumns(standings: Standings | undefined): StandingsColumn[] {
   const terms = standings?.scoreTerms;
-  return terms
-    ? [
-        { value: "record", label: "Record" },
-        { value: "scores", label: terms.view },
-      ]
-    : [];
-}
-
-/** The set shown: the one chosen, if the league has it, else the record. */
-export function effectiveColumnSet(standings: Standings | undefined, chosen: StandingsColumnSet): StandingsColumnSet {
-  return chosen === "scores" && standings?.scoreTerms ? "scores" : "record";
+  // Streaks can be three characters ("OT2", "W10"), so that column is wider than the counts.
+  const columns: StandingsColumn[] = [
+    { label: "GP", width: NUM_WIDTH, value: (r) => r.gamesPlayed },
+    { label: "W", width: NUM_WIDTH, value: (r) => r.wins },
+    { label: "L", width: NUM_WIDTH, value: (r) => r.losses },
+    { label: "OTL", width: NUM_WIDTH, value: (r) => r.otLosses },
+    // Football: ties.
+    { label: "T", width: NUM_WIDTH, value: (r) => r.ties },
+    { label: "PTS", width: NUM_WIDTH, value: (r) => r.points, bold: true },
+    // Basketball: win percentage (".647") and games behind the conference leader ("-" for the leader).
+    { label: "PCT", width: 40, value: (r) => (r.winPercent === undefined ? undefined : statValue(r.winPercent)) },
+    {
+      label: "GB",
+      width: 32,
+      value: (r) => (r.gamesBehind === undefined ? undefined : r.gamesBehind === 0 ? "-" : String(r.gamesBehind)),
+    },
+    ...(terms
+      ? [
+          { label: terms.for, width: 36, value: (r: StandingRow) => r.goalsFor },
+          { label: terms.against, width: 36, value: (r: StandingRow) => r.goalsAgainst },
+          {
+            label: "DIFF",
+            width: 44,
+            value: (r: StandingRow) =>
+              r.goalDifferential === undefined ? undefined : goalDifferentialLabel(r.goalDifferential),
+          },
+        ]
+      : []),
+    { label: "STRK", width: 36, value: (r) => r.streak },
+  ];
+  const rows = standings?.groups.flatMap((g) => g.rows) ?? [];
+  return columns.filter((c) => rows.some((r) => c.value(r) !== undefined));
 }
 
 /**
- * The columns to draw: the chosen set (the record if the league has no other), less any column no row has a value
- * for (leagues without hockey-style OT losses or points), rather than a column of dashes.
+ * The table's widths on a screen this wide: the team cell takes what the numbers leave, but never less than
+ * TEAM_MIN_WIDTH; past that the table is wider than the screen and scrolls sideways under the pinned team cell.
  */
-export function standingsColumns(standings: Standings | undefined, chosen: StandingsColumnSet): StandingsColumn[] {
-  const terms = standings?.scoreTerms;
-  const set = terms && effectiveColumnSet(standings, chosen) === "scores" ? scoreColumns(terms) : RECORD;
-  const rows = standings?.groups.flatMap((g) => g.rows) ?? [];
-  return set.filter((c) => rows.some((r) => c.value(r) !== undefined));
+export function standingsLayout(
+  columns: StandingsColumn[],
+  screenWidth: number,
+): { teamWidth: number; contentWidth: number; scrolls: boolean } {
+  const numbers = columns.reduce((sum, c) => sum + c.width + COLUMN_GAP, 0) + ROW_END_PADDING;
+  const teamWidth = Math.max(TEAM_MIN_WIDTH, screenWidth - numbers);
+  const contentWidth = teamWidth + numbers;
+  return { teamWidth, contentWidth, scrolls: contentWidth > screenWidth };
 }

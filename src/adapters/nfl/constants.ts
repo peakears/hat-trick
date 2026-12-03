@@ -43,7 +43,7 @@ export const CONFERENCE_BANDS: StandingsBand[] = [{ label: "Playoffs", through: 
 export const QUARTERS = 4;
 
 /** Standings: the words for points scored and allowed (Standings.scoreTerms). */
-export const SCORE_TERMS = { view: "Points", for: "PF", against: "PA", difference: "Point diff" };
+export const SCORE_TERMS = { for: "PF", against: "PA", difference: "Point diff" };
 
 /** The box score's tables, by ESPN's group name, in the order shown, with their titles. Groups not listed are left out. */
 export const BOX_SCORE_TABLES: readonly [group: string, title: string][] = [

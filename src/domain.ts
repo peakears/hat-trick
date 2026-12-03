@@ -9,6 +9,8 @@ export interface Team {
   id: string;
   league: LeagueId;
   name: string;
+  /** The nickname ("Raiders", "Oilers"), where the league gives one; the Standings tab and score cards show it. */
+  shortName?: string;
   abbrev: string;
   logoUrl?: string;
 }
@@ -420,11 +422,10 @@ export interface Standings {
   conferenceBands?: StandingsBand[];
   /**
    * The league's short words for a row's scores for and against and their difference (goalsFor, goalsAgainst,
-   * goalDifferential), and the name of the Standings tab's view of those columns: football's
-   * { view: "Points", for: "PF", against: "PA", difference: "Point diff" }. Undefined leaves that view out and calls
-   * the difference a goal difference.
+   * goalDifferential): football's { for: "PF", against: "PA", difference: "Point diff" }. They add those columns to
+   * the Standings tab; undefined leaves them out and calls the difference a goal difference.
    */
-  scoreTerms?: { view: string; for: string; against: string; difference: string };
+  scoreTerms?: { for: string; against: string; difference: string };
   updatedAt: string;
 }
 

@@ -32,7 +32,6 @@ describe("parseSettings", () => {
       tvRegion: "auto",
       spoilerShield: false,
       standingsView: "division",
-      standingsColumns: "record",
       onboardingComplete: false,
       league: "nhl",
       scoresAllLeagues: true,
@@ -71,7 +70,6 @@ describe("parseSettings", () => {
       tvRegion: "auto",
       spoilerShield: false,
       standingsView: "division",
-      standingsColumns: "record",
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
@@ -92,7 +90,6 @@ describe("parseSettings", () => {
       tvRegion: "auto",
       spoilerShield: false,
       standingsView: "division",
-      standingsColumns: "record",
       onboardingComplete: true,
       league: "nhl",
       scoresAllLeagues: true,
@@ -147,7 +144,6 @@ describe("parseSettings", () => {
   it("defaults the standings view to Division and keeps a stored one", () => {
     expect(parseSettings(JSON.stringify({ standingsView: "league" })).standingsView).toBe("league");
     expect(parseSettings(JSON.stringify({ standingsView: "wild" })).standingsView).toBe("division");
-    expect(parseSettings(JSON.stringify({ standingsColumns: "points" })).standingsColumns).toBe("record");
   });
 
   it("drops unknown fields", () => {
@@ -173,7 +169,6 @@ describe("loadSettings / saveSettings", () => {
       tvRegion: "CA",
       spoilerShield: true,
       standingsView: "conference",
-      standingsColumns: "scores",
       onboardingComplete: true,
       league: "nba",
       scoresAllLeagues: false,
