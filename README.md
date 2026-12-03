@@ -43,7 +43,7 @@ By league:
 
 ## Install
 
-Hat Trick is for Android phones running Android 7.0 or newer. There is no iOS version.
+Hat Trick is for Android phones running Android 7.0 or newer (tested on Android 17; older versions should work but are not checked). There is no iOS version.
 
 Each [release](https://github.com/peakears/hat-trick/releases) has an APK attached (`hat-trick-vX.Y.Z.apk`).
 
