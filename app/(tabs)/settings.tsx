@@ -44,58 +44,13 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
-      <Section title="Theme">
-        <View style={[styles.divider, { borderBottomColor: colors.border }]}>
-          <Segmented options={THEME_OPTIONS} value={settings.theme} onChange={(theme) => update({ theme })} />
-        </View>
-        <ToggleRow
-          label="Pure black (OLED)"
-          detail="A black background whenever the app is dark. Saves battery on OLED screens."
-          value={settings.pureBlack}
-          onChange={(pureBlack) => update({ pureBlack })}
-        />
-        <AccentPicker value={settings.accent} onChange={(accent) => update({ accent })} last />
-      </Section>
-
-      <Section title="Display">
-        <ToggleRow
-          label="Show logos and photos"
-          detail="Team logos and player photos. Off shows abbreviations and initials instead."
-          value={settings.showLogos}
-          onChange={(showLogos) => update({ showLogos })}
-        />
-        <ToggleRow
-          label="Haptic feedback"
-          detail="A light tap when you pull to refresh and when you swipe to another day."
-          value={settings.haptics}
-          onChange={(haptics) => update({ haptics })}
+      <Section title="Your teams">
+        <NavRow
+          label="Favourite teams"
+          value={favoritesSummary(settings.favoriteTeams)}
+          detail="Shown first on Scores. Reminders and live scores follow them."
+          onPress={() => router.push("/favorites")}
           last
-        />
-      </Section>
-
-      <Section title="Spoilers">
-        <ToggleRow
-          label="Spoiler shield"
-          detail="Hides scores and box scores until you tap Show. Useful for watching games on delay."
-          value={settings.spoilerShield}
-          onChange={(spoilerShield) => update({ spoilerShield })}
-          last
-        />
-      </Section>
-
-      <Section title="TV channels">
-        <View style={styles.row}>
-          <View style={styles.rowText}>
-            <Text style={[styles.label, { color: colors.text }]}>Show channels for</Text>
-            <Text style={[styles.detail, { color: colors.muted }]}>
-              Auto uses your phone's region. Pick a country if it's wrong, for example when travelling.
-            </Text>
-          </View>
-        </View>
-        <Segmented
-          options={TV_REGION_OPTIONS}
-          value={settings.tvRegion}
-          onChange={(tvRegion) => update({ tvRegion })}
         />
       </Section>
 
@@ -106,16 +61,16 @@ export default function SettingsScreen() {
             permissionDenied
               ? "Notifications are blocked. Allow them for Hat Trick in your phone's settings, then try again."
               : settings.favoriteTeams.length === 0
-                ? "A notification before your favourite teams' games. Star a team first."
-                : "A notification before your favourite teams' games. Choose teams under Favourite teams."
+                ? "Before your favourite teams' games. Pick a team first."
+                : "Before your favourite teams' games."
           }
           value={settings.remindersEnabled}
           onChange={setReminders}
         />
         {settings.remindersEnabled && (
-          <View style={[styles.row, styles.divider, { borderBottomColor: colors.border }]}>
+          <View style={[styles.row, styles.subRow, styles.divider, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.text }]}>Remind me</Text>
-            <View style={styles.leadPicker}>
+            <View style={styles.picker}>
               <Segmented
                 options={LEAD_OPTIONS}
                 value={String(settings.reminderLeadMinutes)}
@@ -130,8 +85,8 @@ export default function SettingsScreen() {
             !liveAvailable
               ? "Available in the installed Android app (not in Expo Go)."
               : settings.favoriteTeams.length === 0
-                ? "Follows your favourite teams' games in a notification, even with the app closed. Star a team first."
-                : "Follows your favourite teams' games in a notification, even with the app closed. Starts when you open the app, or a reminder, near game time."
+                ? "Your favourite teams' games in a notification, even with the app closed. Pick a team first."
+                : "Your favourite teams' games in a notification, even with the app closed."
           }
           value={liveAvailable && settings.liveScores}
           onChange={setLiveScores}
@@ -139,35 +94,69 @@ export default function SettingsScreen() {
           last={!(liveAvailable && settings.liveScores)}
         />
         {liveAvailable && settings.liveScores && (
-          <ToggleRow
-            label="Scoring alerts"
-            detail={
-              settings.spoilerShield
-                ? "Off while the spoiler shield is on."
-                : "Each goal, with the scorer, in hockey; a change of lead late in the game and overtime in basketball; and the final score."
-            }
-            value={settings.goalAlerts}
-            onChange={(goalAlerts) => update({ goalAlerts })}
-            last
-          />
+          <View style={styles.subSetting}>
+            <ToggleRow
+              label="Scoring alerts"
+              detail={
+                settings.spoilerShield
+                  ? "Off while the spoiler shield is on."
+                  : "Goals, late lead changes and the final score."
+              }
+              value={settings.goalAlerts}
+              onChange={(goalAlerts) => update({ goalAlerts })}
+              last
+            />
+          </View>
         )}
       </Section>
 
-      <Section title="Favourite teams">
-        <Pressable
-          onPress={() => router.push("/favorites")}
-          accessibilityRole="button"
-          accessibilityLabel={`Favourite teams: ${favoritesSummary(settings.favoriteTeams)}. Open`}
-          style={styles.row}
-        >
+      <Section title="Appearance">
+        <View style={[styles.divider, { borderBottomColor: colors.border }]}>
+          <Segmented options={THEME_OPTIONS} value={settings.theme} onChange={(theme) => update({ theme })} />
+        </View>
+        <ToggleRow
+          label="Pure black (OLED)"
+          detail="A black background whenever the app is dark."
+          value={settings.pureBlack}
+          onChange={(pureBlack) => update({ pureBlack })}
+        />
+        <AccentPicker value={settings.accent} onChange={(accent) => update({ accent })} />
+        <ToggleRow
+          label="Show logos and photos"
+          detail="Off shows abbreviations and initials instead."
+          value={settings.showLogos}
+          onChange={(showLogos) => update({ showLogos })}
+          last
+        />
+      </Section>
+
+      <Section title="Watching">
+        <ToggleRow
+          label="Spoiler shield"
+          detail="Hides scores until you tap Show, for games you watch on delay."
+          value={settings.spoilerShield}
+          onChange={(spoilerShield) => update({ spoilerShield })}
+        />
+        <View style={[styles.row, styles.divider, { borderBottomColor: colors.border }]}>
           <View style={styles.rowText}>
-            <Text style={[styles.label, { color: colors.text }]}>{favoritesSummary(settings.favoriteTeams)}</Text>
-            <Text style={[styles.detail, { color: colors.muted }]}>
-              Their games show first on Scores. Choose reminders and live scores for each team.
-            </Text>
+            <Text style={[styles.label, { color: colors.text }]}>TV channels for</Text>
+            <Text style={[styles.detail, { color: colors.muted }]}>Auto uses your phone's region.</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-        </Pressable>
+          <View style={styles.picker}>
+            <Segmented
+              options={TV_REGION_OPTIONS}
+              value={settings.tvRegion}
+              onChange={(tvRegion) => update({ tvRegion })}
+            />
+          </View>
+        </View>
+        <ToggleRow
+          label="Haptic feedback"
+          detail="A light tap on pull to refresh and day swipes."
+          value={settings.haptics}
+          onChange={(haptics) => update({ haptics })}
+          last
+        />
       </Section>
 
       <Section title="About">
@@ -231,42 +220,27 @@ export default function SettingsScreen() {
         </View>
         <ToggleRow
           label="Check for updates automatically"
-          detail="Once a day at most, from GitHub. Nothing downloads until you tap Update."
+          detail="Once a day at most. Nothing downloads until you tap Update."
           value={settings.checkForUpdates}
           onChange={(checkForUpdates) => update({ checkForUpdates })}
         />
-        <LinkRow label="GitHub repository" detail="peakears/hat-trick" url={REPO_URL} />
         <ReleaseNotesModal visible={notesOpen} onClose={() => setNotesOpen(false)} />
-        <Pressable
+        <NavRow
+          label="Run setup again"
+          detail="Leagues, favourite teams, theme and reminders."
           onPress={() => router.push({ pathname: "/welcome", params: { again: "1" } })}
-          accessibilityRole="button"
-          style={[styles.row, styles.divider, { borderBottomColor: colors.border }]}
-        >
-          <View style={styles.rowText}>
-            <Text style={[styles.label, { color: colors.text }]}>Run setup again</Text>
-            <Text style={[styles.detail, { color: colors.muted }]}>
-              Favourite teams, theme and reminders. Your choices stay picked.
-            </Text>
-          </View>
-        </Pressable>
-        <Pressable
+        />
+        <NavRow
+          label="Diagnostics"
+          detail="Problems loading data. Stays on your phone unless you share it."
           onPress={() => router.push("/diagnostics")}
-          accessibilityRole="button"
-          style={[styles.row, styles.divider, { borderBottomColor: colors.border }]}
-        >
-          <View style={styles.rowText}>
-            <Text style={[styles.label, { color: colors.text }]}>Diagnostics</Text>
-            <Text style={[styles.detail, { color: colors.muted }]}>
-              Problems loading data. Stays on your phone unless you share it.
-            </Text>
-          </View>
-        </Pressable>
+        />
         <LinkRow
           label="Report a problem"
-          detail="Opens a GitHub issue with your app version. To attach the diagnostics log, report from Diagnostics."
+          detail="Opens a GitHub issue. To attach the diagnostics log, report from Diagnostics."
           url={reportProblemUrl({ version: APP_VERSION, platform: Platform.OS, osVersion: Platform.Version })}
-          last
         />
+        <LinkRow label="GitHub repository" detail="peakears/hat-trick" url={REPO_URL} last />
       </Section>
 
       <Text style={[styles.footer, { color: colors.muted }]}>
@@ -289,6 +263,42 @@ function updateDetail(status: UpdateStatus, checking: boolean): string {
     case "unknown":
       return "Not checked yet.";
   }
+}
+
+/** A row that opens another page: a label, an optional value beside it and a line under it, then a chevron. */
+function NavRow({
+  label,
+  value,
+  detail,
+  onPress,
+  last = false,
+}: {
+  label: string;
+  value?: string;
+  detail?: string;
+  onPress: () => void;
+  last?: boolean;
+}) {
+  const colors = useColors();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={value ? `${label}: ${value}` : label}
+      style={[styles.row, !last && styles.divider, !last && { borderBottomColor: colors.border }]}
+    >
+      <View style={styles.rowText}>
+        <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
+        {detail ? <Text style={[styles.detail, { color: colors.muted }]}>{detail}</Text> : null}
+      </View>
+      {value ? (
+        <Text numberOfLines={1} style={[styles.value, { color: colors.muted }]}>
+          {value}
+        </Text>
+      ) : null}
+      <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+    </Pressable>
+  );
 }
 
 /** A row that opens a web page in the browser. */
@@ -314,6 +324,7 @@ function LinkRow({
         <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
         {detail ? <Text style={[styles.detail, { color: colors.muted }]}>{detail}</Text> : null}
       </View>
+      <Ionicons name="open-outline" size={16} color={colors.muted} />
     </Pressable>
   );
 }
@@ -324,7 +335,11 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, gap: 2 },
   label: { fontSize: 16 },
   detail: { fontSize: 13 },
-  leadPicker: { flex: 1 },
+  picker: { flex: 1 },
+  // A setting that belongs to the switch above it, indented under it.
+  subRow: { paddingLeft: 30 },
+  subSetting: { paddingLeft: 16 },
+  value: { fontSize: 15, maxWidth: "40%" },
   divider: { borderBottomWidth: DIVIDER },
   linkText: { fontWeight: "600" },
   statusText: { flexShrink: 1 },
