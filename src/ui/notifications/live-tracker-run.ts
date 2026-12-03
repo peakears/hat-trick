@@ -6,6 +6,7 @@
 // the wait between checks and the wake lock are native (live-wait.ts, background-wait-native.ts, #137), as JS timers
 // stop once the app leaves the front.
 import { loadSettings, type Settings } from "../settings/settings";
+import { inQuietHours } from "./quiet-hours";
 import { scoresToday } from "../common/format";
 import {
   followKey,
@@ -125,7 +126,8 @@ async function runLoop(): Promise<void> {
         if (!detail) continue; // offline for now: keep following, try again next check
         const update = followUpdate(previous, detail, {
           hidden: settings.spoilerShield,
-          goalAlerts: settings.goalAlerts,
+          // Held back in quiet hours; the ongoing notification still updates.
+          goalAlerts: settings.goalAlerts && !inQuietHours(new Date(now), settings),
           now,
           rule: data.liveAlerts(game.league),
         });

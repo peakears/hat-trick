@@ -29,6 +29,9 @@ describe("parseSettings", () => {
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
@@ -39,6 +42,15 @@ describe("parseSettings", () => {
       leagueOrder: [],
       hiddenLeagues: [],
       teamAlerts: {},
+    });
+  });
+
+  it("has quiet hours off, 11 pm to 7 am, by default, and drops a time that is not a minute of the day", () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({ quietHours: false, quietStart: 23 * 60, quietEnd: 7 * 60 });
+    expect(parseSettings(JSON.stringify({ quietHours: true, quietStart: 1320, quietEnd: 1440 }))).toMatchObject({
+      quietHours: true,
+      quietStart: 1320,
+      quietEnd: 7 * 60,
     });
   });
 
@@ -76,6 +88,9 @@ describe("parseSettings", () => {
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
@@ -99,6 +114,9 @@ describe("parseSettings", () => {
       reminderLeadMinutes: 30,
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
@@ -130,6 +148,9 @@ describe("parseSettings", () => {
     expect(parseSettings(JSON.stringify({ liveScores: "yes", goalAlerts: 0 }))).toMatchObject({
       liveScores: false,
       goalAlerts: true,
+      quietHours: false,
+      quietStart: 1380,
+      quietEnd: 420,
     });
   });
 
@@ -181,6 +202,9 @@ describe("loadSettings / saveSettings", () => {
       reminderLeadMinutes: 15,
       liveScores: true,
       goalAlerts: false,
+      quietHours: true,
+      quietStart: 1320,
+      quietEnd: 390,
       checkForUpdates: false,
       tvRegion: "CA",
       spoilerShield: true,
