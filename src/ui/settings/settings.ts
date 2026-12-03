@@ -5,6 +5,7 @@ import type { KeyValueStore } from "../../data";
 import { TV_REGIONS, type TvRegionPreference } from "../game/broadcasts";
 import { ACCENTS, type AccentId } from "../theme/palette";
 import { STANDINGS_VIEWS, type StandingsView } from "../standings/standings";
+import { TIME_FORMATS, type TimeFormat } from "../common/format";
 import { SPOILER_SCOPES, type SpoilerScope } from "../spoilers/spoilers";
 
 /**
@@ -26,6 +27,8 @@ export interface Settings {
   /** The colour of links, buttons and highlights. */
   accent: AccentId;
   showLogos: boolean;
+  /** How clock times are written: the phone's 24-hour setting ("auto"), or always 12- or 24-hour. */
+  timeFormat: TimeFormat;
   /** A light tap when a pull to refresh is let go and when a swipe changes the day on Scores. */
   haptics: boolean;
   /** Does nothing, and has no switch in Settings, unless betting info (issue #7) is built. */
@@ -73,6 +76,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pureBlack: false,
   accent: "blue",
   showLogos: true,
+  timeFormat: "auto",
   haptics: true,
   showBetting: false,
   favoriteTeams: [],
@@ -105,6 +109,7 @@ const schema = z.object({
   pureBlack: z.boolean().catch(DEFAULT_SETTINGS.pureBlack),
   accent: z.enum(ACCENTS).catch(DEFAULT_SETTINGS.accent),
   showLogos: z.boolean().catch(DEFAULT_SETTINGS.showLogos),
+  timeFormat: z.enum(TIME_FORMATS).catch(DEFAULT_SETTINGS.timeFormat),
   haptics: z.boolean().catch(DEFAULT_SETTINGS.haptics),
   showBetting: z.boolean().catch(DEFAULT_SETTINGS.showBetting),
   // `league:team` keys. Bare ids from a version before favourites had a league are the NHL's; duplicates are dropped.

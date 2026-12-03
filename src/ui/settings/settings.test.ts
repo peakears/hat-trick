@@ -22,6 +22,7 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
       haptics: true,
       showBetting: false,
       favoriteTeams: [],
@@ -82,6 +83,7 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
       haptics: true,
       showBetting: false,
       favoriteTeams: [],
@@ -109,6 +111,7 @@ describe("parseSettings", () => {
       pureBlack: false,
       accent: "blue",
       showLogos: true,
+      timeFormat: "auto",
       haptics: true,
       showBetting: true,
       favoriteTeams: [],
@@ -178,6 +181,9 @@ describe("parseSettings", () => {
     expect(DEFAULT_SETTINGS.spoilerShield).toBe(false);
     expect(parseSettings(JSON.stringify({ spoilerShield: true })).spoilerShield).toBe(true);
     expect(parseSettings(JSON.stringify({ spoilerShield: "yes" })).spoilerShield).toBe(false);
+    expect(DEFAULT_SETTINGS.timeFormat).toBe("auto");
+    expect(parseSettings(JSON.stringify({ timeFormat: "24h" })).timeFormat).toBe("24h");
+    expect(parseSettings(JSON.stringify({ timeFormat: "military" })).timeFormat).toBe("auto");
     expect(DEFAULT_SETTINGS.spoilerScope).toBe("all");
     expect(parseSettings(JSON.stringify({ spoilerScope: "favorites" })).spoilerScope).toBe("favorites");
     expect(parseSettings(JSON.stringify({ spoilerScope: "mine" })).spoilerScope).toBe("all");
@@ -201,6 +207,7 @@ describe("loadSettings / saveSettings", () => {
       pureBlack: true,
       accent: "purple",
       showLogos: false,
+      timeFormat: "24h",
       haptics: false,
       showBetting: true,
       favoriteTeams: ["nhl:TOR", "nba:BOS"],
