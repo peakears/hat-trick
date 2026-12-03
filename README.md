@@ -2,9 +2,21 @@
 
 A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL, and more leagues later.
 
-Everything runs on your device: the app talks to public sports APIs directly, with no backend server to host.
+<!-- TODO: why the app exists and who it is for (waiting on the maintainer's words) -->
 
-> **Status: released.** The NHL app works on Android phones. Download the latest APK from [Releases](https://github.com/peakears/hat-trick/releases) (see [Install](#install)). New features are on the [Roadmap](#roadmap).
+Everything runs on your device: the app talks to public sports APIs directly, with no backend server to host. No account, no ads, no tracking.
+
+> **Status: released.** Hat Trick works on Android phones with the NHL, the NBA and the NFL. Download the latest APK from [Releases](https://github.com/peakears/hat-trick/releases) (see [Install](#install)). New features are on the [Roadmap](#roadmap).
+
+<!-- TODO: screenshots row (docs/screenshots/), once the logo question is settled -->
+
+### Highlights
+
+- **Scores, standings, stat leaders, and game, team and player pages** for every league, with live games refreshing on their own.
+- **Live scores in your notifications** for your favourite teams, even with the app closed, plus a reminder before each of their games.
+- **Spoiler shield** that hides scores until you tap Show, for games you watch on delay.
+- **TV channels** for each game, for Canada or the US.
+- **Works offline** with the last data it fetched, and **your look**: light, dark or pure black, with an accent colour.
 
 ## Features
 
@@ -82,6 +94,7 @@ league adapters -> domain model -> on-device cache -> app UI
 - `src/domain.ts`: league-agnostic types and the `LeagueAdapter` contract
 - `src/registry.ts`: looks up an adapter by league id
 - `src/adapters/nhl/`: the NHL adapter
+- `src/adapters/nba/` and `src/adapters/nfl/`: the NBA and NFL adapters, which share ESPN's client in `src/adapters/espn/`
 - `src/data/`: on-device cache; refreshes live games every 20 seconds, keeps finished games for days, and serves the last known data when offline
 - `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
 - `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings, Leaders and Settings tabs, and the game page
