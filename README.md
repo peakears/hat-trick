@@ -2,42 +2,41 @@
 
 A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL, and more leagues later.
 
-<!-- TODO: why the app exists and who it is for (waiting on the maintainer's words) -->
-
-Everything runs on your device: the app talks to public sports APIs directly, with no backend server to host. No account, no ads, no tracking.
+Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host. No account, no ads, no tracking.
 
 > **Status: released.** Hat Trick works on Android phones with the NHL, the NBA and the NFL. Download the latest APK from [Releases](https://github.com/peakears/hat-trick/releases) (see [Install](#install)). New features are on the [Roadmap](#roadmap).
 
 <!-- TODO: screenshots row (docs/screenshots/), once the logo question is settled -->
 
-### Highlights
+## Why Hat Trick?
 
-- **Scores, standings, stat leaders, and game, team and player pages** for every league, with live games refreshing on their own.
-- **Live scores in your notifications** for your favourite teams, even with the app closed, plus a reminder before each of their games.
-- **Spoiler shield** that hides scores until you tap Show, for games you watch on delay.
-- **TV channels** for each game, for Canada or the US.
-- **Works offline** with the last data it fetched, and **your look**: light, dark or pure black, with an accent colour.
+I love sports, and I'm a developer learning to build software with agentic AI tools. The scores apps I use do the job, but they come with tracking, ads and little say over how they look or work. Hat Trick is my take on the same idea without those: a scores app that is free, open source and yours to set up the way you like. It has been a lot of fun to build something real from free public APIs, with no backend of its own.
 
 ## Features
 
-- **First-run setup:** on a fresh install, a few skippable steps pick which leagues you follow (more than one shows them together on Scores; the others are hidden from the tabs, as in **Settings > Your teams > Leagues**), your favourite teams in each (by division, with a switch between leagues), game start reminders and live scores (and which of your teams each covers), the spoiler shield and the TV channel country, and last the theme and accent colour (the screen recolours as you pick). Updating from an earlier version skips it. Run it again any time from **Settings > About > Run setup again**.
-- **Scores** for any date, with live game clocks. A live game's card also shows each period's score and the game's top performer so far ("Top performer · J. Brunson NY · 31 PTS", or goals and assists in hockey), hidden by the spoiler shield. When a team scores in a live game, its score pops and glows for a moment (on Scores, the game page and the team page's next game card; just a glow with Android's "Remove animations" on). Games are grouped under Live, Upcoming and Final headers. Upcoming games show each team's season record. A week strip at the top shows the seven days around the one you are on (today's date in the accent colour): tap a day to go to it, swipe left or right to step a day (with a light tap you feel), or tap the calendar to jump to any date; tap the heading to return to today. Pull down to refresh on any screen (a light tap when you let go); a pull within 30 seconds of the last update is ignored, to save requests.
-- **Favourite teams**, in any league: pick teams in each league you follow in first-run setup, or star any team on its team page. Their games show first on Scores (under **Your teams**, from every league in the All view) with the team name in the accent colour, and Standings marks them. Updating keeps the teams you starred before.
-- **Game start reminders** (optional): a notification 10 to 60 minutes before your favourite teams' games in every league, in the sport's own words ("Puck drop in 30 minutes", "Tip-off in 30 minutes"), even with the app closed. Switch them off for any one team under **Settings > Your teams > Favourite teams**. None fire during quiet hours.
-- **Live scores** (optional, Android): an ongoing notification with your favourite teams' live score and clock in every league, kept up to date about every 30 seconds even after you close the app, plus scoring alerts: each goal (with the scorer) in hockey; in basketball, which scores too often for that, a change of lead from the 4th quarter on and the start of overtime; in football, each touchdown (with its extra point or two-point conversion), field goal and safety, and the start of overtime; and the final. It starts when you open the app, or tap a game start reminder, near game time, and stops at the final or when you tap Stop. With the spoiler shield on it shows no scores and sends no scoring alerts. During quiet hours the score keeps updating but no scoring alerts are sent. Switch it off for any one team under **Settings > Your teams > Favourite teams**.
-- **Special games:** a small tag names games the league marks as special, such as the Winter Classic, the Stadium Series or the Original 6 Series, on Scores, the game page and team pages.
-- **TV channels:** each game shows where to watch it, for your country (Canada or US, from your phone's region, or set it in Settings). National channels are bold, and the Scores list shows the first three for games that have not finished. The game page has the full list, in one line under the score with the arena and city. Games with no listing for your country show nothing.
-- **Spoiler shield** (optional, off by default): hides scores, goals, three stars, penalties, box scores and the play-by-play until you tap Show, for watching games on delay. It covers every game, or only your favourite teams' games (Settings > Watching). Reveal one game or all games. Standings and leaders are not hidden. Nothing is saved, so every app launch starts hidden.
-- **Game page:** score, each team's season record and shots on goal, where it is played (arena and city) and every TV channel, in two compact lines at the bottom of the score card, the three stars once a game is over (with player photos, and saves or goals, assists and ice time), a goal-by-goal summary (scorer, with "(2)" on their 2nd goal of the game and a Hat trick tag on the 3rd, which goal of the season it was, assists, power-play and empty-net tags, running score, and a play button for the goal's video), a **Videos** card once a game is over (the 3-minute recap and the condensed game; each video opens on nhl.com in a browser tab over the app, and Back returns to Hat Trick), a penalty summary once a game is over (who took it and drew it, the infraction, its length, each team's penalty minutes, and the power-play goal it led to; a long list shows the first five, with the rest behind Show more), a Box score page with player stats for both teams, and a **Play-by-play** card: a tab for each period, with that period's latest plays while the game is on (it follows the game into the next period) or its first plays once it is over, and **See all plays** for the full page, where every goal, shot, hit, faceoff, penalty and stoppage is listed by period (one period or all, every play or just goals and penalties). Goals show power-play, short-handed and empty-net tags and the score after them. For every league with game pages, a table of each period's score; for the NBA and the NFL, each team's top performer, the teams' stats side by side (shooting, rebounds and assists; yards, downs and time of possession) and the attendance once it is reported; for the NFL, every touchdown and field goal with the score after it. All hidden by the spoiler shield except the attendance.
-- **Standings** by division (under Eastern and Western Conference headings), by conference, as the wild card race (each division's top three, then the wild card teams with a line under the last playoff spot), or for the whole league; the app remembers the view you picked. Tap a team (here or on a game page) for its team page: a card for its next game (opponent, puck drop and TV channels; a countdown on game day; the live score, clock and shots while it is on, hidden by the spoiler shield; tap it for the game page), record, points, streak, goal difference, last 10, home and road records, its division rank, its home arena, its recent and upcoming games (three of each, one compact line per game, with up to five behind "Show more"; each opens the game), and season stats for every skater and goalie.
-- **Player pages:** tap a player in the three stars, Leaders, a box score or a team's season stats. Shows their photo, team, number and position, this season's stats, their last five games (each opens the game), a bio (age, birthplace, height and weight, shoots or catches, draft), career totals and every season, regular season or playoffs, with an option to include junior, minor and international leagues.
-- **Stat leaders** for skaters (points, goals, assists, power-play goals, faceoff %, penalty minutes) and goalies (wins, save percentage, goals against average, shutouts): the top five in each, with **Show more** for the top 20. A **Player spotlight** button at the top lists the players the NHL is featuring right now; each opens their player page. Each board's leader is shown large, with their photo and how far ahead they are; everyone else has a bar sized against the leader.
-- **Settings:** five sections. **Your teams**: a **Leagues** page (which leagues the Scores, Standings and Leaders tabs show, and their order in the league row; favourite teams in a hidden league still get their reminders and live scores) and the **Favourite teams** page (each team by league with its logo, its own Game start reminders and Live scores switches, and Remove). **Notifications**: game start reminders (and how long before), live scores (with or without scoring alerts), and quiet hours (a nightly window, 11 pm to 7 am unless you change it, with no reminders or scoring alerts). **Appearance**: light, dark or system theme, a pure black (OLED) option for dark, an accent colour (blue, teal, green, orange, purple or pink), team logos and player photos on or off (off shows abbreviations and initials), and 12- or 24-hour time (Auto follows your phone's setting; notifications follow it too). **Watching**: spoiler shield (for every game, or only your favourite teams' games), TV channel country, haptic feedback (a short vibration; on by default). **About**: the version and update checks, **Run setup again**, **Diagnostics** (problems the app had loading data, such as fields it did not understand or requests that failed, to share in a problem report), Report a problem and the GitHub repository.
-- **Update notice:** a banner when a newer release is available, checked at most once a day (switchable). Tap **Update** in the banner (or in **Settings > About**) and the app downloads the new APK into its own private cache, checks its size and checksum, and opens Android's installer; you tap Install. You can cancel the download, and one that stops for 30 seconds is given up. The file is deleted afterwards, so nothing piles up in your Downloads folder. If that fails, **Open in browser** is the fallback. **Settings > About** shows the version with the release notes beside it (**What's new** when an update is waiting), and a "Report a problem" link that opens a GitHub issue with your app version filled in.
-- **Works offline** with the last data it fetched. Live games refresh about every 20 seconds while the app is open.
-- **NBA:** scores, standings (by division, conference or league, with win percentage and games behind; the Conference view lists each conference by seed, with the playoff, play-in and out bands marked) stat leaders (points, rebounds, assists, steals, blocks and 3-pointers per game), game pages (score, arena and a box score with starters and bench) team pages (record, win percentage, games back, home, road and last 10, recent and upcoming games, and the roster's season stats) and player pages (bio, draft, this season's averages, last five games, career, and every season, regular season and playoffs). Switch leagues with the row of league buttons at the top of Scores, Standings and Leaders; the app remembers your pick. On Scores each button shows how many games that league has on the day, with a red dot when one is live, and **All** (the default) lists every league's games for the day: your teams first, then each league under its own heading.
-- **NFL:** scores (each quarter's score and the down and distance while live: "CHI ball · 2nd & 8 at DET 22", with the red zone marked), standings (by division, conference or league, with ties and win percentage; the Conference view lists each conference by seed, with the seven playoff spots marked; points for and against and the difference, in columns that scroll sideways beside the team), stat leaders (Offence: passing, rushing and receiving yards and touchdowns, passer rating and receptions; Defence: sacks, tackles and interceptions), game pages (the score by quarter, the down and distance while live, stadium and attendance, each team's top performer by yards, team stats side by side, from total yards to time of possession, every score with the score after it, and a box score with passing, rushing, receiving, defence, kicking and return tables), team pages (record with ties, win percentage, streak, point difference, home and road, recent and upcoming games, the stadium, and season tables for passing, rushing, receiving, defence, kicking and punting) and player pages (bio and draft, this season's headline stats, last five games, career, and every season, regular season and playoffs, in the player's own stats: passing for a quarterback, tackles and interceptions on defence, field goals for a kicker).
-- No account, no ads, no tracking: the app talks only to the NHL's public API, ESPN's public API (for the NBA and the NFL, only while you look at their data) and GitHub (the update notice, and the update itself when you tap Update). The diagnostics log stays on your phone unless you share it.
+Every league (NHL, NBA and NFL):
+
+- **Scores** for any day, with live clocks, each period's score and the top performer so far
+- **Game pages** with the score by period and a box score
+- **Standings** by division, conference or league, with playoff spots marked
+- **Stat leaders** in each league's own categories
+- **Team pages** with the next game, record, recent results and season stats
+- **Player pages** with this season, the last five games and career stats
+- **All leagues on one Scores screen**, or one at a time
+- **Favourite teams**, shown first on Scores and marked in Standings
+- **Game start reminders** before your teams' games, even with the app closed
+- **Live scores in a notification** while your teams play, with scoring alerts
+- **Spoiler shield** that hides scores until you tap Show, for games you watch on delay
+- **Quiet hours** with no reminders or alerts overnight
+- **Your look:** light, dark or pure black, six accent colours, logos on or off, 12- or 24-hour time
+- **Works offline** with the last data it fetched
+- **Update notice** that downloads and installs new releases for you
+
+By league:
+
+- **NHL:** three stars, goal-by-goal and penalty summaries, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NBA:** play-in bands in the standings, and starters and bench in the box score
+- **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
 
 ## Install
 
@@ -81,7 +80,7 @@ npx expo run:android --variant release
 
 This builds the native project into `android/` (not committed) and installs the app. The release build is signed with a debug key, which is fine for your own devices. Android will not install it over an APK from the releases page (different key), so uninstall that first.
 
-The NHL needs no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
+The NHL, the NBA and the NFL need no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
 
 ## How it works
 
@@ -106,7 +105,7 @@ Adding a league means writing a new adapter that implements `LeagueAdapter` and 
 ### Tech stack
 
 - **App:** [Expo](https://expo.dev/) and React Native, written in TypeScript, with [Expo Router](https://docs.expo.dev/router/introduction/) for screens. Scores are set in [Barlow Semi Condensed](https://github.com/jpt/barlow) (SIL Open Font License), bundled with the app.
-- **Data:** [zod](https://zod.dev/) validates the responses of the unofficial NHL API, AsyncStorage holds the on-device cache and settings, and expo-image draws team logos and player photos.
+- **Data:** [zod](https://zod.dev/) validates the responses of the unofficial NHL and ESPN APIs, AsyncStorage holds the on-device cache and settings, and expo-image draws team logos and player photos.
 - **Tests and tooling:** [vitest](https://vitest.dev/) (tests run on recorded API responses, never the live API), Prettier, and commitlint with husky for Conventional Commits.
 - **Releases:** GitHub Actions builds the APKs, and release-please keeps the release PR and changelog.
 
@@ -150,7 +149,7 @@ Each league is an adapter: a folder that turns one data source into the app's ow
 - **Reachable from the phone itself:** the app has no server, so every request goes straight from the device to the source.
 - **No key, if possible.** If the source needs one, users enter their own in Settings and it is stored with `expo-secure-store`. Never commit a key, and the app must still work for every other league without one.
 - **Enough for the three required screens:** a day's scores, standings and stat leaders. Game, team and player pages are optional.
-- Add the source's hosts to the privacy line in [Features](#features) and [How it works](#how-it-works), and to the network rule in `CLAUDE.md`.
+- Add the source's hosts to the privacy line in [Install](#install) and [How it works](#how-it-works), and to the network rule in `CLAUDE.md`.
 
 #### 2. Record fixtures
 
