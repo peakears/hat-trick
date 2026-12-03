@@ -157,7 +157,14 @@ These are the places a league differs. Each is a field the adapter fills, never 
 
 ## Release signing (maintainers)
 
-Releases are built by CI (`.github/workflows/android-apk.yml`) and signed with one release key. Android only installs an update over an APK signed with the same key, so create it once and keep a backup somewhere safe: if it is lost, every user has to uninstall to update.
+**Contributors never need this, and it is already set up.** Releases are built and signed by CI (`.github/workflows/android-apk.yml`) with one release key, stored in the repository's secrets. Pull requests and test APKs use a debug key and need no secrets.
+
+This section is only for restoring those secrets, for example if they are deleted from the repository. Android installs an update only over an APK signed with the same key, so:
+
+- **If you have the backed-up keystore:** run only the `base64` line below on it, then add the four secrets again. Users notice nothing.
+- **If the keystore itself is lost:** a new key is the only way, and every user then has to uninstall the app and install it again (losing their settings) to get updates. Avoid this by keeping a backup of the keystore and its password somewhere safe.
+
+The `keytool` line creates a new key (only when the old one is lost); the `base64` line turns a keystore into the text the first secret holds:
 
 ```sh
 keytool -genkeypair -v -keystore hat-trick-release.keystore -alias hat-trick \
@@ -165,11 +172,11 @@ keytool -genkeypair -v -keystore hat-trick-release.keystore -alias hat-trick \
 base64 -w0 hat-trick-release.keystore   # macOS: base64 -i hat-trick-release.keystore
 ```
 
-Then add four repository secrets (Settings > Secrets and variables > Actions):
+Add four repository secrets (Settings > Secrets and variables > Actions):
 
 | Secret                      | Value                                                                               |
 | --------------------------- | ----------------------------------------------------------------------------------- |
-| `ANDROID_KEYSTORE_BASE64`   | the base64 output above                                                             |
+| `ANDROID_KEYSTORE_BASE64`   | the keystore, base64-encoded                                                        |
 | `ANDROID_KEYSTORE_PASSWORD` | the keystore password                                                               |
 | `ANDROID_KEY_ALIAS`         | `hat-trick`                                                                         |
 | `ANDROID_KEY_PASSWORD`      | the key password (the same as the keystore password unless you set a different one) |
