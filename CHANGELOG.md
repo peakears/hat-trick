@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.13.0](https://github.com/peakears/hat-trick/compare/v1.12.0...v1.13.0) (2026-12-03)
+
+
+### Features
+
+* **app:** a light haptic tap on pull to refresh and day swipes, with a switch in Settings ([#169](https://github.com/peakears/hat-trick/issues/169)) ([da6d0f6](https://github.com/peakears/hat-trick/commit/da6d0f6da3819a53913aee676486663910840206))
+* **app:** add the NFL: scores, standings, leaders, and game, team and player pages ([#170](https://github.com/peakears/hat-trick/issues/170)) ([6d8bbb5](https://github.com/peakears/hat-trick/commit/6d8bbb50cc4250be729c620a0d9607c4f53e22bc))
+* **app:** show the game page's period table, with totals, on live Scores cards ([#168](https://github.com/peakears/hat-trick/issues/168)) ([585d68a](https://github.com/peakears/hat-trick/commit/585d68a421eb32ff7e2320ad5925db190e7ed0fd))
+* **notifications:** quiet hours, with no reminders or scoring alerts at night ([#176](https://github.com/peakears/hat-trick/issues/176)) ([54cfb04](https://github.com/peakears/hat-trick/commit/54cfb04b7fc8ffb44135489718491ecac0c04972))
+* **settings:** 12- or 24-hour time, with Auto following the phone ([#178](https://github.com/peakears/hat-trick/issues/178)) ([29928e6](https://github.com/peakears/hat-trick/commit/29928e62963eb0ae8eaa5065b31f09fce0ced683))
+* **settings:** choose which leagues the tabs show, and their order ([#175](https://github.com/peakears/hat-trick/issues/175)) ([386a732](https://github.com/peakears/hat-trick/commit/386a7321f98ebb97907376b1dc381bdc17429895))
+* **settings:** group settings into five sections, favourite teams first ([#174](https://github.com/peakears/hat-trick/issues/174)) ([3ac7d90](https://github.com/peakears/hat-trick/commit/3ac7d905096a564dc8c04e1d08b5a1917a2e1243))
+* **spoilers:** shield only your favourite teams' games, if you choose ([#177](https://github.com/peakears/hat-trick/issues/177)) ([ef2d5a8](https://github.com/peakears/hat-trick/commit/ef2d5a8c014569b43e1ca6943d6263af23aa9fa1))
+
 ## [1.12.0](https://github.com/peakears/hat-trick/compare/v1.11.0...v1.12.0) (2026-11-24)
 
 
