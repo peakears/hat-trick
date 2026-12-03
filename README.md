@@ -59,7 +59,7 @@ No account, no ads, no analytics and no tracking. Your settings, favourite teams
 The app connects to only three places:
 
 - **The NHL's public API** and image server, for NHL data, logos and photos.
-- **ESPN's public API** and image server, for NBA and NFL data, logos and photos, and only while you look at those leagues.
+- **ESPN's public API** and image server, for NBA and NFL data, logos and photos, and only when you use those leagues (open them, or follow one of their teams).
 - **GitHub**, at most once a day, to see whether a newer release exists (you can turn this off in Settings). An update is downloaded only when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
 
 Game start reminders are local notifications scheduled on the phone, and live scores are checked by the app itself. Your TV channel country comes from the phone's region setting, with no location permission. Videos are not played in the app: tapping one opens nhl.com's own page in a browser tab.
