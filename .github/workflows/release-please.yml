@@ -21,16 +21,28 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-      sha: ${{ steps.release.outputs.sha }}
+      release_created: ${{ steps.release.outputs.release_created || steps.retry.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name || steps.retry.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha || steps.retry.outputs.sha }}
     steps:
+      # GitHub's API sometimes times out ("Connect Timeout Error"). release-please is idempotent, so a
+      # failed first try is run once more after a pause; only the second failure fails the job.
       - uses: googleapis/release-please-action@v5
         id: release
+        continue-on-error: true
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           # Only create releases here. The release PR is handled by the release-pr job below.
+          skip-github-pull-request: true
+      - if: steps.release.outcome == 'failure'
+        run: sleep 30
+      - uses: googleapis/release-please-action@v5
+        id: retry
+        if: steps.release.outcome == 'failure'
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
           skip-github-pull-request: true
 
   apk:
@@ -80,7 +92,18 @@ jobs:
     if: ${{ !cancelled() && needs.release-please.result == 'success' && needs.apk.result != 'failure' && needs.publish.result != 'failure' }}
     runs-on: ubuntu-latest
     steps:
+      # Retried once, as in the release-please job above.
       - uses: googleapis/release-please-action@v5
+        id: pr
+        continue-on-error: true
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-release: true
+      - if: steps.pr.outcome == 'failure'
+        run: sleep 30
+      - uses: googleapis/release-please-action@v5
+        if: steps.pr.outcome == 'failure'
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json

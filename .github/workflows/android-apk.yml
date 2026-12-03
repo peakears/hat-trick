@@ -80,6 +80,19 @@ jobs:
           # PR builds reuse downloaded dependencies instead of starting cold every time.
           cache-read-only: false
 
+      # Gradle downloads its settings plugins (e.g. the JDK toolchain resolver) from the plugin portal while
+      # configuring, and a timeout there fails the build. Configure once with retries, so a network blip
+      # costs a retry, not the whole job. A real build error is not retried: it fails in the step below.
+      - name: Download Gradle plugins (with retries)
+        working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew help --no-daemon -q && exit 0
+            echo "::warning::Gradle could not configure the project (attempt $attempt of 3), retrying in 30 s"
+            sleep 30
+          done
+          exit 1
+
       - name: Build, signed with the release key
         if: inputs.release-signing
         working-directory: android
