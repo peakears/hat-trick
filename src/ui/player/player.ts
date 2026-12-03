@@ -122,3 +122,11 @@ export function seasonLineLabel(row: PlayerSeasonLine): { label: string; detail?
 export function tournamentLineLabel(line: PlayerTournamentLine): { label: string; detail: string } {
   return { label: line.name, detail: shortDate(line.date) };
 }
+
+/**
+ * How wide each stat tile is, so rows come out even: three a row for 3, 6 or 9 stats (golf's six season numbers, with
+ * earnings in the millions), else four.
+ */
+export function tileWidth(count: number): "25%" | "33.333%" {
+  return count % 4 !== 0 && count % 3 === 0 ? "33.333%" : "25%";
+}

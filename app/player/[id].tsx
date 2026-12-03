@@ -19,6 +19,7 @@ import {
   hasOtherLeagues,
   playerSubtitle,
   seasonLineLabel,
+  tileWidth,
   tournamentLineLabel,
 } from "../../src/ui/player/player";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
@@ -36,11 +37,25 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 function Tiles({ items }: { items: StatItem[] }) {
   const colors = useColors();
   if (items.length === 0) return null;
+  const width = tileWidth(items.length);
   return (
     <View style={styles.tiles}>
       {items.map((item) => (
-        <View key={item.label} style={styles.tile} accessible accessibilityLabel={`${item.value} ${item.label}`}>
-          <Text style={[styles.tileValue, tabular, { color: colors.text }]}>{item.value}</Text>
+        <View
+          key={item.label}
+          style={[styles.tile, { width }]}
+          accessible
+          accessibilityLabel={`${item.value} ${item.label}`}
+        >
+          {/* One line: a long value ("$30,937,524") shrinks rather than wrapping mid-number. */}
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            style={[styles.tileValue, tabular, { color: colors.text }]}
+          >
+            {item.value}
+          </Text>
           <Text style={[styles.tileLabel, { color: colors.muted }]}>{item.label}</Text>
         </View>
       ))}
@@ -141,6 +156,7 @@ export default function PlayerScreen() {
         {d.recentTournaments && d.recentTournaments.rows.length > 0 && (
           <>
             <SectionTitle>Recent tournaments</SectionTitle>
+            <View style={styles.gridGap} />
             <StatGrid
               title="Tournament"
               columns={d.recentTournaments.columns}
@@ -178,6 +194,7 @@ export default function PlayerScreen() {
         {d.lastGames.games.length > 0 && (
           <>
             <SectionTitle>Last games</SectionTitle>
+            <View style={styles.gridGap} />
             <StatGrid
               title="Game"
               columns={d.lastGames.columns}
@@ -253,15 +270,18 @@ export default function PlayerScreen() {
                 {playoffs ? "No playoff games." : "No seasons to show."}
               </Text>
             ) : (
-              <StatGrid
-                title="Season"
-                columns={d.seasons.columns}
-                rows={seasons.map((s, i) => ({
-                  key: `${s.season}-${s.league}-${s.team}-${i}`,
-                  ...seasonLineLabel(s),
-                  values: s.values,
-                }))}
-              />
+              <>
+                <View style={styles.gridGap} />
+                <StatGrid
+                  title="Season"
+                  columns={d.seasons.columns}
+                  rows={seasons.map((s, i) => ({
+                    key: `${s.season}-${s.league}-${s.team}-${i}`,
+                    ...seasonLineLabel(s),
+                    values: s.values,
+                  }))}
+                />
+              </>
             )}
           </>
         )}
@@ -283,10 +303,12 @@ const styles = StyleSheet.create({
   teamName: { flexShrink: 1, fontSize: 14, fontWeight: "600" },
   sectionTitle: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", marginHorizontal: 16, marginTop: 14 },
   tiles: { flexDirection: "row", flexWrap: "wrap", rowGap: 12 },
-  tile: { width: "25%", alignItems: "center" },
+  tile: { alignItems: "center", paddingHorizontal: 4 },
   tileValue: { fontSize: 18, fontWeight: "700" },
   tileLabel: { fontSize: 11, fontWeight: "600", marginTop: 2 },
   list: { paddingVertical: 4 },
+  // A table's own card has no top margin: this matches the gap the other cards leave under a section title.
+  gridGap: { height: 8 },
   bioRow: { flexDirection: "row", paddingVertical: 10, gap: 12 },
   bioLabel: { width: 82, fontSize: 13, fontWeight: "600" },
   bioValue: { flex: 1, fontSize: 14 },

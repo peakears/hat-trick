@@ -12,6 +12,7 @@ import {
   playerSubtitle,
   seasonLineLabel,
   shortDate,
+  tileWidth,
   tournamentLineLabel,
   weightLabel,
 } from "./player";
@@ -92,6 +93,10 @@ describe("player bio", () => {
     expect(
       tournamentLineLabel({ tournamentId: "1", name: "Hero World Challenge", date: "2026-12-03", values: {} }),
     ).toEqual({ label: "Hero World Challenge", detail: "Dec 3" });
+  });
+
+  it("lays out stat tiles in even rows", () => {
+    expect([4, 6, 8, 3, 5, 12].map(tileWidth)).toEqual(["25%", "33.333%", "25%", "33.333%", "25%", "25%"]);
   });
 
   it("sums up team, number and position", () => {
