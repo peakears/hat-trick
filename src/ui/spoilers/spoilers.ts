@@ -52,15 +52,19 @@ export function isGameHidden(
 
 /**
  * Whether a tournament's leaderboard is hidden: once it has started, until revealed (by `tournamentRevealKey`). A
- * shield that covers only favourite teams never hides one, as a tournament has no teams.
+ * shield that covers only favourites (`favoritePlayersOnly`: the favourite players' `league:id` keys) hides one only
+ * when a favourite player is in its field.
  */
 export function isTournamentHidden(
-  tournament: Pick<Tournament, "id" | "status">,
+  tournament: Pick<Tournament, "id" | "status" | "league" | "leaderboard">,
   enabled: boolean,
   reveals: Reveals,
-  favoritesOnly?: readonly string[],
+  favoritePlayersOnly?: readonly string[],
 ): boolean {
-  if (favoritesOnly) return false;
+  if (favoritePlayersOnly) {
+    const keys = new Set(favoritePlayersOnly);
+    if (!tournament.leaderboard.some((e) => keys.has(`${tournament.league}:${e.player.id}`))) return false;
+  }
   const started = tournament.status === "live" || tournament.status === "final";
   return enabled && started && !reveals.all && !reveals.games.includes(tournamentRevealKey(tournament.id));
 }

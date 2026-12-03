@@ -1,7 +1,10 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { LeaderboardEntry, Tournament } from "../../domain";
 import { tournamentRoute } from "../common/routes";
+import { favoritePlayerIds } from "../player/favorite-players";
+import { useSettings } from "../settings/settings-context";
 import { useSpoilers } from "../spoilers/spoiler-context";
 import { scoreFont } from "../theme/fonts";
 import { leagueTint } from "../theme/palette";
@@ -19,7 +22,8 @@ import { RevealButton } from "./ShieldUi";
 
 /**
  * A tournament on Scores, in place of game cards (golf): its name, round and course, and the top of the leaderboard
- * (the first tee times before it starts). Opens the full leaderboard. `showLeague` names the league above it.
+ * (the first tee times before it starts), then your favourite players in it. Opens the full leaderboard. `showLeague`
+ * names the league above it.
  */
 export function TournamentCard({ tournament, showLeague = false }: { tournament: Tournament; showLeague?: boolean }) {
   const colors = useColors();
@@ -28,7 +32,11 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
   const spoilers = useSpoilers();
   const hidden = spoilers.isTournamentHidden(tournament);
   const live = tournament.status === "live";
-  const entries = cardEntries(tournament);
+  const { settings } = useSettings();
+  const favoriteIds = favoritePlayerIds(tournament.league, settings.favoritePlayers);
+  const { top, favorites } = cardEntries(tournament, undefined, favoriteIds);
+  const entries = [...top, ...favorites];
+  const favorite = new Set(favoriteIds);
   const status = tournamentStatusLabel(tournament);
   const sub = [status, tournament.course].filter(Boolean).join(" · ");
 
@@ -36,9 +44,13 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
     <View key={e.player.id} style={styles.row}>
       <Text style={[styles.position, tabular, { color: colors.muted }]}>{positionLabel(e)}</Text>
       <Flag player={e.player} />
-      <Text numberOfLines={1} style={[styles.name, { color: colors.text }]}>
+      <Text
+        numberOfLines={1}
+        style={[styles.name, favorite.has(e.player.id) && styles.favorite, { color: colors.text }]}
+      >
         {e.player.name}
       </Text>
+      {favorite.has(e.player.id) && <Ionicons name="star" size={12} color={colors.accent} />}
       {e.toPar !== undefined && (
         <Text style={[styles.toPar, scoreFont, { color: e.toPar < 0 ? colors.live : colors.text }]}>
           {toParLabel(e.toPar)}
@@ -97,7 +109,11 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
                 <Text style={[styles.progress, styles.caption, { color: colors.muted }]}>THRU</Text>
               </View>
             )}
-            {entries.map(row)}
+            {top.map(row)}
+            {favorites.length > 0 && (
+              <Text style={[styles.caption, styles.favoritesCaption, { color: colors.muted }]}>YOUR PLAYERS</Text>
+            )}
+            {favorites.map(row)}
           </>
         ) : (
           <Text style={[styles.sub, { color: colors.muted }]}>The field has not been posted yet.</Text>
@@ -120,6 +136,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   position: { width: 30, fontSize: 13, fontWeight: "600" },
   name: { flex: 1, fontSize: 15 },
+  favorite: { fontWeight: "700" },
+  favoritesCaption: { marginTop: 4 },
   toPar: { minWidth: 34, fontSize: 17, textAlign: "right" },
   progress: { width: 70, fontSize: 13, textAlign: "right" },
   hidden: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 4 },

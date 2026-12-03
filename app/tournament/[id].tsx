@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from "expo-router";
 import { useState } from "react";
 import { Pressable, SectionList, StyleSheet, Text, View } from "react-native";
@@ -12,6 +13,8 @@ import { useSportsData } from "../../src/ui/data/sports-data-context";
 import { playerRoute } from "../../src/ui/common/routes";
 import { usePageLeague } from "../../src/ui/data/use-page-league";
 import { usePolled } from "../../src/ui/data/use-polled";
+import { favoritePlayerIds } from "../../src/ui/player/favorite-players";
+import { useSettings } from "../../src/ui/settings/settings-context";
 import { useSpoilers } from "../../src/ui/spoilers/spoiler-context";
 import { scoreFont } from "../../src/ui/theme/fonts";
 import { DIVIDER, tabular, useColors } from "../../src/ui/theme/theme";
@@ -46,6 +49,8 @@ export default function TournamentScreen() {
   const hasScorecards = sports.supports(league, "scorecard");
   const hasPlayers = sports.supports(league, "player");
   const router = useRouter();
+  const { settings } = useSettings();
+  const favorite = new Set(favoritePlayerIds(league, settings.favoritePlayers));
 
   if (tournament.loading) return <ListSkeleton rows={12} />;
   if (!tournament.data) {
@@ -85,9 +90,15 @@ export default function TournamentScreen() {
         >
           <Text style={[styles.position, tabular, { color: colors.muted }]}>{positionLabel(e)}</Text>
           <Flag player={e.player} />
-          <Text numberOfLines={1} style={[styles.name, { color: colors.text }]}>
+          <Text
+            numberOfLines={1}
+            style={[styles.name, favorite.has(e.player.id) && styles.favorite, { color: colors.text }]}
+          >
             {e.player.name}
           </Text>
+          {favorite.has(e.player.id) && (
+            <Ionicons name="star" size={12} color={colors.accent} accessibilityLabel="Favourite" />
+          )}
           <Text style={[styles.toPar, scoreFont, { color: (e.toPar ?? 0) < 0 ? colors.live : colors.text }]}>
             {e.toPar === undefined ? "" : toParLabel(e.toPar)}
           </Text>
@@ -225,6 +236,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 10 },
   position: { width: 32, fontSize: 13, fontWeight: "600" },
   name: { flex: 1, fontSize: 15 },
+  favorite: { fontWeight: "700" },
   toPar: { width: 40, fontSize: 17, textAlign: "right" },
   today: { width: 34, fontSize: 13, textAlign: "right" },
   progress: { width: 70, fontSize: 13, textAlign: "right" },

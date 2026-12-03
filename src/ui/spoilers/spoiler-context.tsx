@@ -12,6 +12,7 @@ import {
   type Reveals,
   type ShieldedGame,
 } from "./spoilers";
+import { playerKey } from "../player/favorite-players";
 
 interface SpoilerContextValue {
   /** The Settings switch. */
@@ -25,7 +26,7 @@ interface SpoilerContextValue {
   reveal: (gameId: string) => void;
   revealAll: () => void;
   /** True while this tournament's leaderboard (positions, scores) should be hidden. */
-  isTournamentHidden: (tournament: Pick<Tournament, "id" | "status">) => boolean;
+  isTournamentHidden: (tournament: Pick<Tournament, "id" | "status" | "league" | "leaderboard">) => boolean;
   revealTournament: (tournamentId: string) => void;
 }
 
@@ -37,6 +38,10 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
   const enabled = settings.spoilerShield;
   // Only the favourites' games, when the shield covers just them; undefined covers every game.
   const only = settings.spoilerScope === "favorites" ? settings.favoriteTeams : undefined;
+  const onlyPlayers = useMemo(
+    () => (settings.spoilerScope === "favorites" ? settings.favoritePlayers.map(playerKey) : undefined),
+    [settings.spoilerScope, settings.favoritePlayers],
+  );
   const [reveals, setReveals] = useState<Reveals>(NO_REVEALS);
 
   // Turning the shield on (again) starts from everything hidden.
@@ -49,8 +54,9 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
     [enabled, reveals, only],
   );
   const tournamentHidden = useCallback(
-    (t: Pick<Tournament, "id" | "status">) => isTournamentHidden(t, enabled, reveals, only),
-    [enabled, reveals, only],
+    (t: Pick<Tournament, "id" | "status" | "league" | "leaderboard">) =>
+      isTournamentHidden(t, enabled, reveals, onlyPlayers),
+    [enabled, reveals, onlyPlayers],
   );
   const statusLabel = useCallback(
     (game: Game) => statusLabelFor(game, isGameHidden(game, enabled, reveals, only)),

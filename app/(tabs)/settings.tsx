@@ -25,6 +25,7 @@ import { useSportsData } from "../../src/ui/data/sports-data-context";
 import { shownLeagues } from "../../src/ui/leagues/followed";
 import type { UpdateStatus } from "../../src/ui/updates/updates";
 import { useColors, DIVIDER } from "../../src/ui/theme/theme";
+import { favoritePlayersLabel, type FavoritePlayer } from "../../src/ui/player/favorite-players";
 import { favoritesLabel } from "../../src/ui/team/favorites";
 import { APP_VERSION, useUpdate } from "../../src/ui/updates/update-context";
 
@@ -36,14 +37,18 @@ const TIME_FORMAT_OPTIONS: { value: TimeFormat; label: string }[] = [
 
 const SPOILER_SCOPE_OPTIONS: { value: SpoilerScope; label: string }[] = [
   { value: "all", label: "All games" },
-  { value: "favorites", label: "Favourite teams" },
+  { value: "favorites", label: "Favourites" },
 ];
 
 const LEAD_OPTIONS = REMINDER_LEADS.map((n) => ({ value: String(n), label: `${n} min` }));
 
-/** The Favourite teams row: "TOR, MTL" (by league with more than one league), or "None yet". */
-function favoritesSummary(favorites: readonly string[]): string {
-  return favorites.length > 0 ? favoritesLabel(favorites) : "None yet";
+/** The Favourites row: "TOR, MTL" (by league with more than one league), then players' surnames, or "None yet". */
+function favoritesSummary(favorites: readonly string[], players: readonly FavoritePlayer[]): string {
+  const parts = [
+    favorites.length > 0 ? favoritesLabel(favorites) : "",
+    players.length > 0 ? favoritePlayersLabel(players) : "",
+  ];
+  return parts.filter(Boolean).join(" · ") || "None yet";
 }
 
 export default function SettingsScreen() {
@@ -56,12 +61,18 @@ export default function SettingsScreen() {
   const { setReminders, setLiveScores, permissionDenied } = useReminderToggle();
   const [notesOpen, setNotesOpen] = useState(false);
 
+  const hasFavorites = settings.favoriteTeams.length > 0 || settings.favoritePlayers.length > 0;
+  const playersNote = settings.favoritePlayers.length > 0 ? " and your players' tee times" : "";
   // Live scores also need the notification permission; the service only exists in the installed Android app.
   const liveAvailable = liveTrackingAvailable();
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
-      <Section title="Your teams">
+      <Section
+        title={
+          sports.leagues().some((l) => sports.supports(l, "tournaments")) ? "Your teams and players" : "Your teams"
+        }
+      >
         {sports.leagues().length > 1 && (
           <NavRow
             label="Leagues"
@@ -73,8 +84,8 @@ export default function SettingsScreen() {
           />
         )}
         <NavRow
-          label="Favourite teams"
-          value={favoritesSummary(settings.favoriteTeams)}
+          label="Favourites"
+          value={favoritesSummary(settings.favoriteTeams, settings.favoritePlayers)}
           detail="Shown first on Scores. Reminders and live scores follow them."
           onPress={() => router.push("/favorites")}
           last
@@ -87,9 +98,9 @@ export default function SettingsScreen() {
           detail={
             permissionDenied
               ? "Notifications are blocked. Allow them for Hat Trick in your phone's settings, then try again."
-              : settings.favoriteTeams.length === 0
+              : !hasFavorites
                 ? "Before your favourite teams' games. Pick a team first."
-                : "Before your favourite teams' games."
+                : `Before your favourite teams' games${playersNote}.`
           }
           value={settings.remindersEnabled}
           onChange={setReminders}
@@ -111,9 +122,11 @@ export default function SettingsScreen() {
           detail={
             !liveAvailable
               ? "Available in the installed Android app (not in Expo Go)."
-              : settings.favoriteTeams.length === 0
+              : !hasFavorites
                 ? "Your favourite teams' games in a notification, even with the app closed. Pick a team first."
-                : "Your favourite teams' games in a notification, even with the app closed."
+                : settings.favoritePlayers.length > 0
+                  ? "Your favourite teams' games and players' rounds in a notification, even with the app closed."
+                  : "Your favourite teams' games in a notification, even with the app closed."
           }
           value={liveAvailable && settings.liveScores}
           onChange={setLiveScores}
@@ -184,7 +197,7 @@ export default function SettingsScreen() {
         <ToggleRow
           label="Spoiler shield"
           detail={
-            settings.spoilerShield && settings.spoilerScope === "favorites" && settings.favoriteTeams.length === 0
+            settings.spoilerShield && settings.spoilerScope === "favorites" && !hasFavorites
               ? "Hides nothing until you pick a favourite team."
               : "Hides scores until you tap Show, for games you watch on delay."
           }

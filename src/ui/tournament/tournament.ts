@@ -85,16 +85,27 @@ export const CARD_PLAYERS = 5;
 
 /**
  * The players on a Scores card: the top of the leaderboard while it is on or over; before the start, the first to
- * tee off (by tee time).
+ * tee off (by tee time). Favourite players (`favoriteIds`, the league's) not among them follow, in the same order,
+ * even when out of the event.
  */
-export function cardEntries(t: Tournament, count = CARD_PLAYERS): LeaderboardEntry[] {
-  if (t.status === "scheduled") {
-    return t.leaderboard
-      .filter((e) => e.teeTime !== undefined)
-      .sort((a, b) => Date.parse(a.teeTime!) - Date.parse(b.teeTime!) || a.player.name.localeCompare(b.player.name))
-      .slice(0, count);
-  }
-  return t.leaderboard.filter((e) => !isOut(e)).slice(0, count);
+export function cardEntries(
+  t: Tournament,
+  count = CARD_PLAYERS,
+  favoriteIds: readonly string[] = [],
+): { top: LeaderboardEntry[]; favorites: LeaderboardEntry[] } {
+  const favorite = new Set(favoriteIds);
+  const ordered =
+    t.status === "scheduled"
+      ? t.leaderboard
+          .filter((e) => e.teeTime !== undefined)
+          .sort((a, b) => Date.parse(a.teeTime!) - Date.parse(b.teeTime!) || a.player.name.localeCompare(b.player.name))
+      : t.leaderboard;
+  const top = (t.status === "scheduled" ? ordered : ordered.filter((e) => !isOut(e))).slice(0, count);
+  const shown = new Set(top.map((e) => e.player.id));
+  const favorites = (t.status === "scheduled" ? ordered : t.leaderboard).filter(
+    (e) => favorite.has(e.player.id) && !shown.has(e.player.id),
+  );
+  return { top, favorites };
 }
 
 /** "1 live · 1 upcoming": the All view's summary beside a league of tournaments. */

@@ -92,7 +92,7 @@ describe("cardEntries", () => {
         entry({ name: "C" }),
       ],
     });
-    expect(cardEntries(t, 2).map((e) => e.player.name)).toEqual(["A", "C"]);
+    expect(cardEntries(t, 2).top.map((e) => e.player.name)).toEqual(["A", "C"]);
     expect(isOut({ state: "cut" })).toBe(true);
   });
 
@@ -105,7 +105,22 @@ describe("cardEntries", () => {
         entry({ name: "None", state: "scheduled" }),
       ],
     });
-    expect(cardEntries(t).map((e) => e.player.name)).toEqual(["Early", "Late"]);
+    expect(cardEntries(t).top.map((e) => e.player.name)).toEqual(["Early", "Late"]);
+    expect(cardEntries(t, 1, ["Late", "None"]).favorites.map((e) => e.player.name)).toEqual(["Late"]);
+  });
+
+  it("adds favourite players below the top, even when out, and not twice", () => {
+    const t = tournament({
+      leaderboard: [
+        entry({ name: "A", position: "1" }),
+        entry({ name: "B", position: "2" }),
+        entry({ name: "C", position: "3" }),
+        entry({ name: "D", state: "cut" }),
+      ],
+    });
+    const card = cardEntries(t, 2, ["D", "A", "C"]);
+    expect(card.top.map((e) => e.player.name)).toEqual(["A", "B"]);
+    expect(card.favorites.map((e) => e.player.name)).toEqual(["C", "D"]);
   });
 });
 

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
 import type { StatItem } from "../../src/domain";
+import { FavoritePlayerStar } from "../../src/ui/components/FavoriteStar";
 import { Flag } from "../../src/ui/components/Flag";
 import { PlayerHeadshot } from "../../src/ui/components/PlayerHeadshot";
 import { Segmented } from "../../src/ui/components/Segmented";
@@ -91,9 +92,13 @@ export default function PlayerScreen() {
         <View style={[styles.card, styles.header, { backgroundColor: colors.card }]}>
           <PlayerHeadshot player={d.player} size={88} />
           <View style={styles.headerText}>
-            <Text style={[styles.name, { color: colors.text }]} numberOfLines={2} accessibilityRole="header">
-              {d.player.name}
-            </Text>
+            <View style={styles.nameRow}>
+              <Text style={[styles.name, { color: colors.text }]} numberOfLines={2} accessibilityRole="header">
+                {d.player.name}
+              </Text>
+              {/* A sport of players (golf) follows players, as team sports follow teams. */}
+              {sports.supports(league, "tournaments") && <FavoritePlayerStar player={d.player} />}
+            </View>
             <View style={styles.subtitleRow}>
               {!team && d.player.flagUrl && <Flag player={d.player} />}
               <Text style={[styles.subtitle, { color: colors.muted }]}>{playerSubtitle(d)}</Text>
@@ -270,7 +275,8 @@ const styles = StyleSheet.create({
   card: { marginHorizontal: 12, marginTop: 8, marginBottom: 4, borderRadius: 12, padding: 14 },
   header: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 12 },
   headerText: { flex: 1, gap: 4 },
-  name: { fontSize: 22, fontWeight: "800" },
+  name: { flexShrink: 1, fontSize: 22, fontWeight: "800" },
+  nameRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   subtitle: { flexShrink: 1, fontSize: 13 },
   subtitleRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   teamLink: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 },
