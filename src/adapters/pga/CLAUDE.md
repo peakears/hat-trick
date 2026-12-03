@@ -18,7 +18,8 @@ Golf is the first league that is not two teams playing a game: a tournament has 
 - `site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/<event>/playersummary?player=<id>`: one player's card, 4 to 16 KB. `profile` (`headshot` is a plain URL here), `rounds[]` (every round of the event: `period`, `value` strokes, `displayValue` to par, `teeTime`, `linescores[]` one per hole played: `period` the hole number, `value` strokes, `par`, `scoreType.name` "BIRDIE", "TRIPLE_BOGEY"; the result is worked out from strokes and par instead). A round not started has `value` 0, "-" and no holes. 404 for a player not in the event (the error body names the core API's competitor URL).
 - `site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=N&sort=general.<stat>:<asc|desc>`: season stats, the FedEx Cup and every leader board. One group, `general`, with `names` amount, cupPoints, tournamentsPlayed, roundsPlayed, cutsMade, topTenFinishes, wins, scoringAverage, yardsPerDrive, driveAccuracyPct, greensInRegPct (both 0-100), strokesPerHole, sandSaves (always 0), savePct, birdiesPerRound; `values` (numbers, null for none) and `totals` (as shown: "$30,937,524"). 221 players; pages of `limit` (`pagination`). Sorting works on any stat (scoring average with `:asc`). Between seasons it is the season just played (`requestedSeason` 2026 on 2026-12-03; 2027 starts January 21).
 - 404 or 500: `golf/pga/summary`, `golf/pga/leaderboard` (without the event path), `golf/pga/schedule`, `golf/pga/calendar`, `golf/pga/rankings` (no world ranking on ESPN), `athletes/<id>/stats`, `athletes/<id>/results`. `apis/v2/sports/golf/pga/standings` answers with empty `children`.
-- Not used yet: `common/v3/sports/golf/pga/athletes/<id>` (bio: birth date and place, height, weight, turned pro, hand) and `.../athletes/<id>/overview` (season summary, recent tournaments with positions, season ranks; 189 KB), for a player page.
+- `site.web.api.espn.com/apis/common/v3/sports/golf/pga/athletes/<id>?region=us&lang=en` (player page, 2 to 3 KB once trimmed, 55 KB raw): `athlete` with `displayDOB` (**month first only with `region=us`**: without it "21/6/1996" came back), `displayBirthPlace` (padded with spaces: "Dallas, Texas "), `displayHeight` (`6' 3"`), `displayWeight` ("200 lbs"; absent for MacIntyre), `turnedPro`, `college.name`, `hand.abbreviation` ("L", "R"), `flag`, `status.type` ("active"), and `statsSummary.statistics` (scoring average, earnings, FedEx Cup points, each with `rankDisplayValue` "1st"); `season.year`.
+- `.../athletes/<id>/overview?region=us&lang=en` (the page's extra, 130 to 200 KB raw, most of it news): `statistics` (`labels` EVENTS, CUTS, TOP10, WINS, AVG, EARNINGS; `splits` "PGA Tour" and "Majors", values as strings), `recentTournaments` (one per tour played this season, `slug` "pga" or "eur", each with up to five `eventsStats`, newest first: `competitions[0].competitors[0]` is the player, `status` as on a leaderboard (STATUS_CUT with `shortDetail` "WD" for MacIntyre's St. Jude), `stats` by name: `scoreToPar`, `amount` ("--" unpaid), `cupPoints`), `seasonRankings.categories` (amount, birdiesPerRound, holesPerEagle, yardsPerDrive, puttsGirAvg, driveAccuracyPct, greensHit, sandSaves (always 0), totalDrives, each with `rankDisplayValue`), and `nextTournament` (the current event with its course's every hole; trimmed from the fixtures, not read).
 
 ## Fixtures
 
@@ -39,6 +40,11 @@ curl -s "$P/401850982/playersummary?player=10140" -o playersummary-401850982-101
 curl -s "$P/401850980/playersummary?player=10057" -o playersummary-401850980-10057-final.json # Ramey, the winner
 curl -s "$P/401850980/playersummary?player=10048" -o playersummary-401850980-10048-cut.json   # missed the cut
 curl -s "$P/401850980/playersummary?player=6017" -o playersummary-401850980-6017-wd.json      # C.T. Pan, WD in round 2
+A="$W/apis/common/v3/sports/golf/pga/athletes"; Q="region=us&lang=en"
+for id in 9478 11378; do  # Scottie Scheffler; Robert MacIntyre (no weight, a WD in his recent events)
+  curl -s "$A/$id?$Q" -o athlete-$id.json
+  curl -s "$A/$id/overview?$Q" -o athlete-$id-overview.json
+done
 S="$W/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=50&sort=general"
 for s in cupPoints:desc scoringAverage:asc yardsPerDrive:desc driveAccuracyPct:desc greensInRegPct:desc birdiesPerRound:desc amount:desc; do
   curl -s "$S.$s" -o "stats-${s%%:*}.json"
@@ -59,6 +65,8 @@ for path in sys.argv[1:]:
     data = json.load(open(path))
     json.dump(trim(data), open(path, "w"), separators=(",", ":"), ensure_ascii=False)
 ```
+
+The athlete files were trimmed with `"videos", "playerSwitcher", "quicklinks", "nextTournament", "courses"` added to `DROP`. Add them only for those: a leaderboard's `courses` is read.
 
 A tournament before its start is Q-School (401909147, December 10) in the tests: the Hero's pre-round leaderboard stands in for it, renamed and moved (`fixtureFor` in `pga.test.ts`).
 
