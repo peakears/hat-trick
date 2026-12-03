@@ -1,6 +1,6 @@
-import type { Game, LeagueId } from "../../domain";
+import type { Game, LeagueId, Tournament } from "../../domain";
 import { favoritesFor, involvesFavorite } from "../team/favorites";
-import { gameStatusLabel } from "../common/format";
+import { gameStatusLabel, timeLabel } from "../common/format";
 
 /**
  * Game start reminders: which local notifications should exist, and how to get from what is
@@ -14,8 +14,11 @@ export const REMINDER_ID_PREFIX = "puckdrop:";
 export interface Reminder {
   /** One reminder per game (reminderId), so a changed start time replaces the old one. */
   id: string;
+  /** The game it opens; for a tee time, the tournament (and `tournamentId` is set). */
   gameId: string;
   league: LeagueId;
+  /** A tee time reminder (golf): a tap opens this tournament's leaderboard rather than a game. */
+  tournamentId?: string;
   /** When the notification fires, epoch milliseconds. */
   fireAt: number;
   title: string;
@@ -68,6 +71,53 @@ export function planReminders(
     });
   }
   return [...byGame.values()].sort((a, b) => a.fireAt - b.fireAt || a.id.localeCompare(b.id));
+}
+
+/**
+ * One player's next tee time in a tournament: `puckdrop:<league>:tee:<tournament>:<player>`. A player has one next tee
+ * time at a time, so the next round's replaces the last (which has fired by then).
+ */
+export function teeTimeReminderId(league: LeagueId, tournamentId: string, playerId: string): string {
+  return `${REMINDER_ID_PREFIX}${league}:tee:${tournamentId}:${playerId}`;
+}
+
+/**
+ * Tee time reminders (golf): one for each favourite player's next tee time that is still ahead, in each tournament.
+ * The leaderboard only knows the next round's tee times, so a round's reminder appears once they are posted.
+ * `favorites` are the players' `league:id` keys; a tournament seen on two days counts once.
+ */
+export function planTeeTimeReminders(
+  tournaments: readonly Tournament[],
+  favorites: readonly string[],
+  leadMinutes: number,
+  now: number,
+): Reminder[] {
+  const wanted = new Set(favorites);
+  const byId = new Map<string, Reminder>();
+  for (const t of tournaments) {
+    if (t.status === "final" || t.status === "postponed") continue;
+    for (const e of t.leaderboard) {
+      if (!wanted.has(`${t.league}:${e.player.id}`) || !e.teeTime) continue;
+      // A tee time is for a round still to start: a player on the course or out of the event has none ahead.
+      if (e.state !== "scheduled" && e.state !== "finished") continue;
+      const start = Date.parse(e.teeTime);
+      if (Number.isNaN(start) || start <= now) continue;
+      const fireAt = start - leadMinutes * 60_000;
+      if (fireAt <= now) continue;
+      const round = e.rounds.filter((r) => r !== null).length + 1;
+      const id = teeTimeReminderId(t.league, t.id, e.player.id);
+      byId.set(id, {
+        id,
+        gameId: t.id,
+        tournamentId: t.id,
+        league: t.league,
+        fireAt,
+        title: `${e.player.name}: tee time in ${leadMinutes} minutes`,
+        body: `${t.name}, round ${round}, ${timeLabel(e.teeTime)}${e.startHole === 10 ? " on the 10th tee" : ""}`,
+      });
+    }
+  }
+  return [...byId.values()].sort((a, b) => a.fireAt - b.fireAt || a.id.localeCompare(b.id));
 }
 
 export interface ReminderChanges {

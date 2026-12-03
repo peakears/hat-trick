@@ -226,6 +226,15 @@ describe("ongoingSummary", () => {
     expect(ongoingSummary([one])).toEqual(one);
   });
 
+  it("counts golfers as players beside games", () => {
+    const summary = ongoingSummary([
+      { gameId: "nhl:1", title: "TOR 2–1 CHI", body: "2nd 12:34" },
+      { gameId: "pga:tournament:401850982", title: "S. Scheffler", body: "T2 · -6 · thru 12" },
+      { gameId: "pga:tournament:401850982", title: "R. MacIntyre", body: "T7 · -2 · thru 9" },
+    ]);
+    expect(summary.title).toBe("Following 1 game and 2 players");
+  });
+
   it("puts several games on a line each, opening the app on tap", () => {
     const summary = ongoingSummary([
       { gameId: "g1", title: "TOR 2–1 CHI", body: "2nd 12:34" },
