@@ -11,7 +11,7 @@ import { UpdateBanner } from "../../src/ui/components/UpdateBanner";
 import { addDays, groupGamesForScores } from "../../src/ui/common/format";
 import { useSettings } from "../../src/ui/settings/settings-context";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
-import { useLeague } from "../../src/ui/data/use-league";
+import { useLeague, useShownLeagues } from "../../src/ui/data/use-league";
 import { favoritesFor } from "../../src/ui/team/favorites";
 import { useColors, useScheme, DIVIDER } from "../../src/ui/theme/theme";
 import type { Game, LeagueId } from "../../src/domain";
@@ -43,8 +43,8 @@ export default function ScoresScreen() {
   // Swiping or tapping through days quickly only loads the day you stop on, not every one passed.
   const settledDate = useDebounced(date, DAY_SETTLE_MS);
   const switching = settledDate !== date;
-  const leagues = sports.leagues();
-  // Every league's day: the All view lists them, and the league row counts each one's games. Special event tags come
+  const leagues = useShownLeagues();
+  // Every shown league's day: the All view lists them, and the league row counts each one's games. Special event tags come
   // from a separate week lookup (the scores do not carry them); best effort, so if it fails the cards have no tag.
   const days = useLeagueDays(leagues, settledDate, eventWeekStart(settledDate));
   const allView = showLeagueRow(leagues) && settings.scoresAllLeagues;

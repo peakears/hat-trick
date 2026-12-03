@@ -34,6 +34,7 @@ import {
   toggleFollowedLeague,
   type OnboardingStep,
 } from "../src/ui/settings/onboarding";
+import { orderedLeagues } from "../src/ui/leagues/followed";
 import { useLeague } from "../src/ui/data/use-league";
 import { liveTrackingAvailable } from "../src/ui/notifications/live-tracker-native";
 import { leagueTint } from "../src/ui/theme/palette";
@@ -207,7 +208,7 @@ function LeaguesStep() {
   const sports = useSportsData();
   const league = useLeague();
   const { settings, update } = useSettings();
-  const available = sports.leagues();
+  const available = orderedLeagues(sports.leagues(), settings.leagueOrder);
   const followed = followedLeagues(settings, league, available);
   return (
     <>

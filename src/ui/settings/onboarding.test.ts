@@ -132,17 +132,38 @@ describe("leagues", () => {
   });
 
   it("shows every league as followed while Scores shows All, else the one it shows", () => {
-    expect(followedLeagues({ scoresAllLeagues: true }, "nhl", both)).toEqual(both);
-    expect(followedLeagues({ scoresAllLeagues: false }, "nba", both)).toEqual(["nba"]);
+    const choice = { leagueOrder: [], hiddenLeagues: [] };
+    expect(followedLeagues({ scoresAllLeagues: true, ...choice }, "nhl", both)).toEqual(both);
+    expect(followedLeagues({ scoresAllLeagues: false, ...choice }, "nba", both)).toEqual(["nba"]);
+    // Leagues hidden in Settings › Leagues are not followed, and the order is the user's.
+    expect(
+      followedLeagues({ scoresAllLeagues: true, leagueOrder: ["nfl"], hiddenLeagues: ["nba"] }, "nhl", [
+        ...both,
+        "nfl",
+      ]),
+    ).toEqual(["nfl", "nhl"]);
   });
 
   it("turns All on with more than one league, off with one, and never leaves none", () => {
     // Following the NHL alone, tap the NBA: both, so All.
-    expect(toggleFollowedLeague(["nhl"], "nba", both, "nhl")).toEqual({ league: "nhl", scoresAllLeagues: true });
+    expect(toggleFollowedLeague(["nhl"], "nba", both, "nhl")).toEqual({
+      league: "nhl",
+      scoresAllLeagues: true,
+      hiddenLeagues: [],
+    });
     // Following both, drop the NHL: the NBA alone, and the tabs move to it.
-    expect(toggleFollowedLeague(both, "nhl", both, "nhl")).toEqual({ league: "nba", scoresAllLeagues: false });
+    // The NHL is hidden from the tabs too.
+    expect(toggleFollowedLeague(both, "nhl", both, "nhl")).toEqual({
+      league: "nba",
+      scoresAllLeagues: false,
+      hiddenLeagues: ["nhl"],
+    });
     // The last one cannot be turned off.
-    expect(toggleFollowedLeague(["nba"], "nba", both, "nba")).toEqual({ league: "nba", scoresAllLeagues: false });
+    expect(toggleFollowedLeague(["nba"], "nba", both, "nba")).toEqual({
+      league: "nba",
+      scoresAllLeagues: false,
+      hiddenLeagues: ["nhl"],
+    });
   });
 
   it("explains the live scores switch: the installed app, the permission, a favourite first", () => {

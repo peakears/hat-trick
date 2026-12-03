@@ -18,6 +18,8 @@ import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../../src/ui/common/li
 import { liveTrackingAvailable } from "../../src/ui/notifications/live-tracker-native";
 import { REMINDER_LEADS, type ReminderLead } from "../../src/ui/settings/settings";
 import { useSettings } from "../../src/ui/settings/settings-context";
+import { useSportsData } from "../../src/ui/data/sports-data-context";
+import { shownLeagues } from "../../src/ui/leagues/followed";
 import type { UpdateStatus } from "../../src/ui/updates/updates";
 import { useColors, DIVIDER } from "../../src/ui/theme/theme";
 import { favoritesLabel } from "../../src/ui/team/favorites";
@@ -34,6 +36,7 @@ export default function SettingsScreen() {
   const colors = useColors();
   const router = useRouter();
   const { settings, update } = useSettings();
+  const sports = useSportsData();
   const { status, checking, checkNow, install, installNow, cancelInstall, openInBrowser, canInstallInApp } =
     useUpdate();
   const { setReminders, setLiveScores, permissionDenied } = useReminderToggle();
@@ -45,6 +48,16 @@ export default function SettingsScreen() {
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
       <Section title="Your teams">
+        {sports.leagues().length > 1 && (
+          <NavRow
+            label="Leagues"
+            value={shownLeagues(sports.leagues(), settings)
+              .map((l) => l.toUpperCase())
+              .join(", ")}
+            detail="Which leagues the tabs show, and their order."
+            onPress={() => router.push("/leagues")}
+          />
+        )}
         <NavRow
           label="Favourite teams"
           value={favoritesSummary(settings.favoriteTeams)}
