@@ -35,6 +35,7 @@ describe("parseSettings", () => {
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: false,
       league: "nhl",
@@ -94,6 +95,7 @@ describe("parseSettings", () => {
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: true,
       league: "nhl",
@@ -120,6 +122,7 @@ describe("parseSettings", () => {
       checkForUpdates: true,
       tvRegion: "auto",
       spoilerShield: false,
+      spoilerScope: "all",
       standingsView: "division",
       onboardingComplete: true,
       league: "nhl",
@@ -175,6 +178,9 @@ describe("parseSettings", () => {
     expect(DEFAULT_SETTINGS.spoilerShield).toBe(false);
     expect(parseSettings(JSON.stringify({ spoilerShield: true })).spoilerShield).toBe(true);
     expect(parseSettings(JSON.stringify({ spoilerShield: "yes" })).spoilerShield).toBe(false);
+    expect(DEFAULT_SETTINGS.spoilerScope).toBe("all");
+    expect(parseSettings(JSON.stringify({ spoilerScope: "favorites" })).spoilerScope).toBe("favorites");
+    expect(parseSettings(JSON.stringify({ spoilerScope: "mine" })).spoilerScope).toBe("all");
   });
 
   it("defaults the standings view to Division and keeps a stored one", () => {
@@ -208,6 +214,7 @@ describe("loadSettings / saveSettings", () => {
       checkForUpdates: false,
       tvRegion: "CA",
       spoilerShield: true,
+      spoilerScope: "favorites",
       standingsView: "conference",
       onboardingComplete: true,
       league: "nba",

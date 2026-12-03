@@ -20,12 +20,18 @@ import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../../src/ui/common/li
 import { liveTrackingAvailable } from "../../src/ui/notifications/live-tracker-native";
 import { REMINDER_LEADS, type ReminderLead } from "../../src/ui/settings/settings";
 import { useSettings } from "../../src/ui/settings/settings-context";
+import type { SpoilerScope } from "../../src/ui/spoilers/spoilers";
 import { useSportsData } from "../../src/ui/data/sports-data-context";
 import { shownLeagues } from "../../src/ui/leagues/followed";
 import type { UpdateStatus } from "../../src/ui/updates/updates";
 import { useColors, DIVIDER } from "../../src/ui/theme/theme";
 import { favoritesLabel } from "../../src/ui/team/favorites";
 import { APP_VERSION, useUpdate } from "../../src/ui/updates/update-context";
+
+const SPOILER_SCOPE_OPTIONS: { value: SpoilerScope; label: string }[] = [
+  { value: "all", label: "All games" },
+  { value: "favorites", label: "Favourite teams" },
+];
 
 const LEAD_OPTIONS = REMINDER_LEADS.map((n) => ({ value: String(n), label: `${n} min` }));
 
@@ -159,10 +165,26 @@ export default function SettingsScreen() {
       <Section title="Watching">
         <ToggleRow
           label="Spoiler shield"
-          detail="Hides scores until you tap Show, for games you watch on delay."
+          detail={
+            settings.spoilerShield && settings.spoilerScope === "favorites" && settings.favoriteTeams.length === 0
+              ? "Hides nothing until you pick a favourite team."
+              : "Hides scores until you tap Show, for games you watch on delay."
+          }
           value={settings.spoilerShield}
           onChange={(spoilerShield) => update({ spoilerShield })}
         />
+        {settings.spoilerShield && (
+          <View style={[styles.row, styles.subRow, styles.divider, { borderBottomColor: colors.border }]}>
+            <Text style={[styles.label, { color: colors.text }]}>For</Text>
+            <View style={styles.picker}>
+              <Segmented
+                options={SPOILER_SCOPE_OPTIONS}
+                value={settings.spoilerScope}
+                onChange={(spoilerScope) => update({ spoilerScope })}
+              />
+            </View>
+          </View>
+        )}
         <View style={[styles.row, styles.divider, { borderBottomColor: colors.border }]}>
           <View style={styles.rowText}>
             <Text style={[styles.label, { color: colors.text }]}>TV channels for</Text>
