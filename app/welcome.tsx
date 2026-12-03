@@ -262,7 +262,11 @@ function TeamsStep() {
   const sports = useSportsData();
   const current = useLeague();
   const { settings } = useSettings();
-  const followed = followedLeagues(settings, current, sports.leagues());
+  // Only leagues with teams: golf's players are not picked here.
+  const followedAll = followedLeagues(settings, current, sports.leagues());
+  const withTeams = followedAll.filter((l) => !sports.supports(l, "tournaments"));
+  const followed = withTeams.length > 0 ? withTeams : followedAll;
+  const noTeams = withTeams.length === 0;
   const [picked, setPicked] = useState(followed[0]);
   const league = followed.includes(picked) ? picked : followed[0];
   const standings = usePolled(`${league}:standings`, (o) => sports.getStandings(league, o));
@@ -289,7 +293,13 @@ function TeamsStep() {
           onChange={setPicked}
         />
       )}
-      {standings.loading ? (
+      {noTeams ? (
+        <View style={styles.padded}>
+          <Text style={[styles.subtitle, { color: colors.text }]}>
+            {followedAll.map((l) => l.toUpperCase()).join(" and ")} has no teams to pick. Skip this step.
+          </Text>
+        </View>
+      ) : standings.loading ? (
         <TeamGridSkeleton />
       ) : groups.length === 0 ? (
         <View style={[styles.padded, styles.errorBox]}>

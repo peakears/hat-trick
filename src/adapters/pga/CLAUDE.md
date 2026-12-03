@@ -1,0 +1,69 @@
+# PGA Tour adapter
+
+Facts about ESPN's golf data that the code depends on. Loaded only when working in this folder; the root CLAUDE.md has the rules (validation policy, fixtures first, CACHE_VERSION). The client, errors and validation are the shared `src/adapters/espn/` layer, as for the NBA and NFL.
+
+ESPN's golf API: unofficial and undocumented, no key, and **reachable from Claude sessions**, so fixtures are recorded here with curl. The core API (`sports.core.api.espn.com`) is blocked by the cloud network, and nothing here needs it.
+
+Golf is the first league that is not two teams playing a game: a tournament has a field of players. The adapter answers `getScores` with no games and has the `tournaments` feature (`getTournaments`, `getTournament`) and `scorecard` instead; standings are a points list of players (`Standings.points`, the FedEx Cup) with no `groups`; leader entries have no `team` (the player's `flagUrl` and `country` stand in).
+
+## Which endpoint has what
+
+- `site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=<year>0101`: **only for the season calendar**, `leagues[0].calendar[]` (`id`, `label`, `startDate`, `endDate`: "2026-12-03T08:00Z" to "2026-12-06T08:00Z", the date part is the day, both inclusive). January 1 has no event, so the answer is about 12 KB. A day of a tournament returns every player's every hole (`?dates=20261115`: 120 players, 700 KB), and a whole year (`?dates=2026`) is 31 MB: never ask for either. 49 events in 2026 (The Sentry, January 8, to Q-School, December 10 to 13), including unofficial ones (the Hero World Challenge, no FedEx points). The 2027 calendar has 37 events so far. Kept in memory for 6 hours (`CALENDAR_TTL_MS`); events overlap in an opposite-field week, so a day can have two.
+- `site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard?league=pga&event=<id>`: the leaderboard, **no holes**. 36 KB for 20 players, 230 KB for 120. Without `event` it is the current one. `events[0]`: `name`, `date` and `endDate` (midnight ET of the first and last day), `displayPurse`, `status.type.state`, `tournament` (`numberOfRounds`, `cutRound` (0: no cut), `cutScore`, `cutCount`, `major`), `courses[]` (`name`, `shotsToPar` par, `host`, the holes' pars and yards, not read), `defendingChampion.athlete`. `competitions[0].status` (`period`, the round on, 0 before the start; `type.detail` "Round 1 - In Progress", "Final", "December 3 - 6" before). `competitors[]`:
+  - **The list is in no order.** `sortOrder` is the leaderboard's (1 first; missed cuts, then withdrawals, last).
+  - `status`: `period` (the player's round), `teeTime` and `startHole` (1 or 10) for the next or current round, `thru` (0 before the start, 18 when done), `position.displayName` ("T3", "-" before the start and once out), `type`: `STATUS_SCHEDULED` (pre), `STATUS_IN_PROGRESS` (in), `STATUS_FINISH` (post, "F"), and **`STATUS_CUT` for both a missed cut and a withdrawal**, told apart by `shortDetail` ("CUT", "WD") and `description` ("Missed Cut", "Withdrawn"). Not seen yet: a disqualification ("DQ" assumed), a playoff, a suspended round.
+  - **`score.displayValue` is not the total to par**: live, the leader at -2 read "E", and a withdrawn player's read -2 at -1. The `statistics` entry `scoreToPar` is, matching the sum of the rounds for every player in the fixtures ("-" before the start). `score.value` is strokes so far.
+  - `linescores[]`, one per round: `value` strokes, `displayValue` to par ("-4"), `teeTime`; a round in progress counts the holes played (7 after 2), a round not played has no value or "-". A withdrawal's last round is partial (C.T. Pan, 25 strokes over 6 holes), so the round a withdrawn player was on is not counted unless `thru` is 18.
+  - `statistics`: `scoreToPar`, `officialAmount` (prize money once final, "--" before), `cupPoints`. `movement`: places gained this round. `athlete`: `displayName`, `headshot.href`, `flag` (`href`, `alt` the country).
+- `site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/<event>/playersummary?player=<id>`: one player's card, 4 to 16 KB. `profile` (`headshot` is a plain URL here), `rounds[]` (every round of the event: `period`, `value` strokes, `displayValue` to par, `teeTime`, `linescores[]` one per hole played: `period` the hole number, `value` strokes, `par`, `scoreType.name` "BIRDIE", "TRIPLE_BOGEY"; the result is worked out from strokes and par instead). A round not started has `value` 0, "-" and no holes. 404 for a player not in the event (the error body names the core API's competitor URL).
+- `site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=N&sort=general.<stat>:<asc|desc>`: season stats, the FedEx Cup and every leader board. One group, `general`, with `names` amount, cupPoints, tournamentsPlayed, roundsPlayed, cutsMade, topTenFinishes, wins, scoringAverage, yardsPerDrive, driveAccuracyPct, greensInRegPct (both 0-100), strokesPerHole, sandSaves (always 0), savePct, birdiesPerRound; `values` (numbers, null for none) and `totals` (as shown: "$30,937,524"). 221 players; pages of `limit` (`pagination`). Sorting works on any stat (scoring average with `:asc`). Between seasons it is the season just played (`requestedSeason` 2026 on 2026-12-03; 2027 starts January 21).
+- 404 or 500: `golf/pga/summary`, `golf/pga/leaderboard` (without the event path), `golf/pga/schedule`, `golf/pga/calendar`, `golf/pga/rankings` (no world ranking on ESPN), `athletes/<id>/stats`, `athletes/<id>/results`. `apis/v2/sports/golf/pga/standings` answers with empty `children`.
+- Not used yet: `common/v3/sports/golf/pga/athletes/<id>` (bio: birth date and place, height, weight, turned pro, hand) and `.../athletes/<id>/overview` (season summary, recent tournaments with positions, season ranks; 189 KB), for a player page.
+
+## Fixtures
+
+Recorded 2026-12-03, trimmed with the script below (drops `links`, `uid`, `guid`, `$ref`, `news`, `logos`, broadcasts and highlights; written compactly) and the stat boards cut to 25 players (the FedEx Cup to 50):
+
+```sh
+cd src/adapters/pga/__fixtures__
+W=https://site.web.api.espn.com; A=https://site.api.espn.com/apis/site/v2/sports/golf/pga
+curl -s "$A/scoreboard?dates=20260101" -o scoreboard-20260101.json                           # the 2026 calendar
+# Hero World Challenge (20 players, no cut): before the first tee time; then 16:35 UTC, the first groups on holes 2-3
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-pre.json
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-live.json
+# Austin Championship, final (2026-11-12 to 15): 120 players, cut at -4 after round 2, 5 withdrawals
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850980" -o leaderboard-401850980-final.json
+P="$W/apis/site/v2/sports/golf/pga/leaderboard"
+curl -s "$P/401850982/playersummary?player=11378" -o playersummary-401850982-11378-live.json  # MacIntyre, thru 2
+curl -s "$P/401850982/playersummary?player=10140" -o playersummary-401850982-10140-pre.json   # Schauffele, not started
+curl -s "$P/401850980/playersummary?player=10057" -o playersummary-401850980-10057-final.json # Ramey, the winner
+curl -s "$P/401850980/playersummary?player=10048" -o playersummary-401850980-10048-cut.json   # missed the cut
+curl -s "$P/401850980/playersummary?player=6017" -o playersummary-401850980-6017-wd.json      # C.T. Pan, WD in round 2
+S="$W/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=50&sort=general"
+for s in cupPoints:desc scoringAverage:asc yardsPerDrive:desc driveAccuracyPct:desc greensInRegPct:desc birdiesPerRound:desc amount:desc; do
+  curl -s "$S.$s" -o "stats-${s%%:*}.json"
+done
+```
+
+Trim script (run from outside the folder, with `python3 -I trim.py *.json`):
+
+```python
+import json, sys
+DROP = {"links", "uid", "guid", "$ref", "news", "logos", "highlights", "broadcasts", "geoBroadcasts", "glossary",
+        "hasStream", "isPlayoff", "onWatchESPN", "featured", "event", "headlines"}
+def trim(v):
+    if isinstance(v, dict): return {k: trim(x) for k, x in v.items() if k not in DROP}
+    if isinstance(v, list): return [trim(x) for x in v]
+    return v
+for path in sys.argv[1:]:
+    data = json.load(open(path))
+    json.dump(trim(data), open(path, "w"), separators=(",", ":"), ensure_ascii=False)
+```
+
+A tournament before its start is Q-School (401909147, December 10) in the tests: the Hero's pre-round leaderboard stands in for it, renamed and moved (`fixtureFor` in `pga.test.ts`).
+
+## Still to see
+
+- Live later in a tournament: round 2 onwards (players between rounds, `today` and tee times for the next round), the cut being made, a playoff, a suspended round (weather), a disqualification.
+- An opposite-field week (two events on one day) and a major (`major: true`).
+- A full-field leaderboard live (size while 150 players are on the course).

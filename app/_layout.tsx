@@ -54,6 +54,7 @@ function ThemedStack() {
         <Stack.Screen name="game/[id]/plays" options={{ title: "Play-by-play" }} />
         <Stack.Screen name="team/[id]" options={{ title: "Team" }} />
         <Stack.Screen name="player/[id]" options={{ title: "Player" }} />
+        <Stack.Screen name="tournament/[id]" options={{ title: "Leaderboard" }} />
         <Stack.Screen name="spotlight" options={{ title: "Player spotlight" }} />
         <Stack.Screen name="diagnostics" options={{ title: "Diagnostics" }} />
         <Stack.Screen name="favorites" options={{ title: "Favourite teams" }} />

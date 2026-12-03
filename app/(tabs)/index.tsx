@@ -3,6 +3,7 @@ import { SectionList, StyleSheet, Text, View } from "react-native";
 import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
 import { WeekStrip } from "../../src/ui/components/WeekStrip";
 import { GameCard } from "../../src/ui/components/GameCard";
+import { TournamentCard } from "../../src/ui/components/TournamentCard";
 import { LeagueBar } from "../../src/ui/components/LeagueBar";
 import { Empty, ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ScoresSkeleton } from "../../src/ui/components/Skeleton";
@@ -14,7 +15,7 @@ import { useSportsData } from "../../src/ui/data/sports-data-context";
 import { useLeague, useShownLeagues } from "../../src/ui/data/use-league";
 import { favoritesFor } from "../../src/ui/team/favorites";
 import { useColors, useScheme, DIVIDER } from "../../src/ui/theme/theme";
-import type { Game, LeagueId } from "../../src/domain";
+import type { Game, LeagueId, Tournament } from "../../src/domain";
 import { showLeagueRow, dayCount } from "../../src/ui/leagues/league-row";
 import { allLeaguesSections } from "../../src/ui/scores/all-leagues";
 import { useLeagueDays, type LeagueDayPolled } from "../../src/ui/scores/use-league-days";
@@ -52,6 +53,8 @@ export default function ScoresScreen() {
   // that loaded, or an offline one).
   const day = days.find((d) => d.league === league) ?? days[0];
   const shownDays = allView ? days : [day];
+  // What decides whether a league's day loaded: its games, or its tournaments for a league of them (golf).
+  const main = (d: LeagueDayPolled) => (d.hasTournaments ? d.tournaments : d.scores);
   const haptic = useHaptic();
   // One light tap per swipe that changes the day (none while dragging, none for the week strip's taps).
   const swipe = useDaySwipe((step) => {
@@ -63,9 +66,15 @@ export default function ScoresScreen() {
   const sections: ListSection[] | undefined = (() => {
     const withEvents = (d: LeagueDayPolled) => d.scores.data && withSpecialEvents(d.scores.data, d.events.data);
     if (allView) {
-      if (days.every((d) => d.scores.loading)) return undefined;
+      if (days.every((d) => main(d).loading)) return undefined;
       return allLeaguesSections(
-        days.map((d) => ({ league: d.league, games: withEvents(d), failed: d.scores.error !== undefined })),
+        days.map((d) => ({
+          league: d.league,
+          games: withEvents(d),
+          failed: main(d).error !== undefined,
+          hasTournaments: d.hasTournaments,
+          tournaments: d.hasTournaments ? d.tournaments.data : undefined,
+        })),
         settings.favoriteTeams,
       ).map((s) => ({ ...s, mixed: s.key === "favorites" }));
     }
@@ -75,12 +84,20 @@ export default function ScoresScreen() {
     return games && groupGamesForScores(games, favoritesFor(day.league, settings.favoriteTeams));
   })();
   const games = sections?.flatMap((s) => s.data);
-  const loading = switching || (allView ? sections === undefined : day.scores.loading);
-  const failedAll = shownDays.every((d) => !d.scores.data && d.scores.error);
-  const offline = shownDays.find((d) => d.scores.meta?.error)?.scores.meta;
-  const footer = shownDays.find((d) => d.scores.meta)?.scores.meta;
-  const refresh = () => shownDays.forEach((d) => d.scores.refresh());
-  const counts = Object.fromEntries(days.map((d) => [d.league, dayCount(d.scores.data)]));
+  // The single league's tournaments, drawn above its (empty) list of games.
+  const tournaments: Tournament[] = !allView && day.hasTournaments ? (day.tournaments.data ?? []) : [];
+  const loading = switching || (allView ? sections === undefined : main(day).loading);
+  const failedAll = shownDays.every((d) => !main(d).data && main(d).error);
+  const offline = shownDays.find((d) => main(d).meta?.error);
+  const footer = shownDays.find((d) => main(d).meta);
+  const refresh = () =>
+    shownDays.forEach((d) => {
+      d.scores.refresh();
+      if (d.hasTournaments) d.tournaments.refresh();
+    });
+  const counts = Object.fromEntries(
+    days.map((d) => [d.league, dayCount(d.scores.data, d.hasTournaments ? d.tournaments.data : undefined)]),
+  );
 
   return (
     <View style={styles.screen} {...swipe.panHandlers}>
@@ -88,14 +105,14 @@ export default function ScoresScreen() {
       <WeekStrip date={date} today={today} onPick={go} onToday={() => setPicked(null)} />
       <UpdateBanner />
       <ShieldBanner games={games} />
-      <OfflineBanner meta={offline} />
+      <OfflineBanner meta={offline && main(offline).meta} />
 
       {loading ? (
         <ScoresSkeleton />
       ) : failedAll ? (
         <ErrorView
           title="Couldn't load scores"
-          error={shownDays.find((d) => d.scores.error)?.scores.error ?? new Error("Unknown error")}
+          error={shownDays.map((d) => main(d).error).find((e) => e) ?? new Error("Unknown error")}
           onRetry={refresh}
         />
       ) : (
@@ -120,14 +137,37 @@ export default function ScoresScreen() {
               </Text>
             )
           }
-          renderSectionFooter={({ section }) =>
-            section.note ? <Text style={[styles.note, { color: colors.muted }]}>{section.note}</Text> : null
-          }
+          renderSectionFooter={({ section }) => (
+            <>
+              {section.tournaments?.map((t) => (
+                <TournamentCard key={`${t.league}:${t.id}`} tournament={t} />
+              ))}
+              {section.note ? <Text style={[styles.note, { color: colors.muted }]}>{section.note}</Text> : null}
+            </>
+          )}
           stickySectionHeadersEnabled={false}
           contentContainerStyle={styles.list}
-          refreshControl={<PullToRefresh refreshing={shownDays.some((d) => d.scores.refreshing)} onRefresh={refresh} />}
-          ListEmptyComponent={<Empty message="No games on this date." />}
-          ListFooterComponent={<UpdatedAt meta={footer} />}
+          refreshControl={
+            <PullToRefresh
+              refreshing={shownDays.some((d) => d.scores.refreshing || d.tournaments.refreshing)}
+              onRefresh={refresh}
+            />
+          }
+          ListHeaderComponent={
+            tournaments.length > 0 ? (
+              <>
+                {tournaments.map((t) => (
+                  <TournamentCard key={t.id} tournament={t} />
+                ))}
+              </>
+            ) : undefined
+          }
+          ListEmptyComponent={
+            tournaments.length > 0 ? undefined : (
+              <Empty message={day.hasTournaments && !allView ? "No tournament this week." : "No games on this date."} />
+            )
+          }
+          ListFooterComponent={<UpdatedAt meta={footer && main(footer).meta} />}
         />
       )}
     </View>
@@ -140,6 +180,8 @@ type ListSection = {
   title: string;
   data: Game[];
   league?: LeagueId;
+  /** A league of tournaments' cards (All view), under its heading. */
+  tournaments?: Tournament[];
   summary?: string;
   note?: string;
   /** Games from more than one league: each card names its league. */

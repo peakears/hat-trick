@@ -1,9 +1,10 @@
 // The Scores tab's "All" view (pure): every league's games for the day in one list. Your teams' games come first,
 // from every league, then each league under its own heading. Each league is loaded on its own, so one that fails
 // shows a note under its heading while the others still show their games.
-import type { Game, LeagueId } from "../../domain";
+import type { Game, LeagueId, Tournament } from "../../domain";
 import { sortGamesForScores } from "../common/format";
 import { favoritesFor, involvesFavorite } from "../team/favorites";
+import { tournamentsSummary } from "../tournament/tournament";
 
 /** One league's day as the Scores tab loaded it. */
 export interface LeagueDay {
@@ -11,6 +12,13 @@ export interface LeagueDay {
   /** Undefined until loaded, or when the request failed with nothing cached. */
   games?: Game[];
   failed: boolean;
+  /**
+   * For a league of tournaments (golf), which has no games: the day's tournaments, undefined until loaded or when
+   * the request failed with nothing cached. Absent for a league of games.
+   */
+  tournaments?: Tournament[];
+  /** The league plays tournaments, not games: its section lists `tournaments`. */
+  hasTournaments?: boolean;
 }
 
 export interface AllLeaguesSection {
@@ -23,6 +31,8 @@ export interface AllLeaguesSection {
   /** Shown under a league's heading when it has no games to list. */
   note?: string;
   data: Game[];
+  /** A league of tournaments' cards, shown under its heading in place of games. */
+  tournaments?: Tournament[];
 }
 
 /** "2 live · 1 upcoming · 3 final"; statuses with no games are left out. Empty for no games. */
@@ -53,6 +63,25 @@ export function allLeaguesSections(days: readonly LeagueDay[], favorites: readon
   const yours = sortGamesForScores(all.filter(isFavoriteGame));
   if (yours.length > 0) sections.push({ key: "favorites", title: "Your teams", data: yours });
   for (const day of days) {
+    if (day.hasTournaments) {
+      const tournaments = day.tournaments ?? [];
+      sections.push({
+        key: `league:${day.league}`,
+        title: day.league.toUpperCase(),
+        league: day.league,
+        summary: tournamentsSummary(tournaments) || undefined,
+        note: !day.tournaments
+          ? day.failed
+            ? `Couldn't load ${day.league.toUpperCase()} scores. Pull down to try again.`
+            : undefined
+          : tournaments.length === 0
+            ? "No tournament this week."
+            : undefined,
+        data: [],
+        tournaments,
+      });
+      continue;
+    }
     const games = day.games ?? [];
     const rest = sortGamesForScores(games.filter((g) => !isFavoriteGame(g)));
     // Every game of the day is up in "Your teams": a heading here would have nothing under it.

@@ -1,0 +1,390 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { runLeagueAdapterContract } from "../../contract/league-adapter.contract";
+import type { AdapterWarning } from "../../domain";
+import { EspnApiError, EspnResponseError, PgaAdapter } from ".";
+import { LEADER_CATEGORIES } from "./constants";
+import { eventsOn, holeResult, parseToPar, toParText } from "./mappers";
+
+// Recorded from ESPN on 2026-12-03, trimmed of fields the adapter does not read (see CLAUDE.md): the Hero World
+// Challenge (401850982, 20 players, no cut) before round 1 and about an hour into it, and the Austin Championship
+// (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals.
+const FIXTURES: [RegExp, string][] = [
+  [/\/scoreboard\?dates=20260101$/, "scoreboard-20260101.json"], // the 2026 season's calendar, no event
+  [/\/leaderboard\?league=pga&event=401850982$/, "leaderboard-401850982-live.json"],
+  [/\/leaderboard\?league=pga&event=401850980$/, "leaderboard-401850980-final.json"],
+  [/\/401850982\/playersummary\?player=11378$/, "playersummary-401850982-11378-live.json"], // MacIntyre, thru 2
+  [/\/401850982\/playersummary\?player=10140$/, "playersummary-401850982-10140-pre.json"], // Schauffele, not started
+  [/\/401850980\/playersummary\?player=10057$/, "playersummary-401850980-10057-final.json"], // Ramey, the winner
+  [/\/401850980\/playersummary\?player=10048$/, "playersummary-401850980-10048-cut.json"], // missed the cut
+  [/\/401850980\/playersummary\?player=6017$/, "playersummary-401850980-6017-wd.json"], // C.T. Pan, withdrew in R2
+  [/sort=general\.cupPoints:desc/, "stats-cupPoints.json"],
+  ...LEADER_CATEGORIES.map(({ category }): [RegExp, string] => [
+    new RegExp(`sort=general\\.${category}:`),
+    `stats-${category}.json`,
+  ]),
+];
+
+/** Q-School (401909147, December 10 to 13) is in the calendar but was not recorded: the Hero's leaderboard from
+ * before round 1 stands in for it, as a tournament that has not started. */
+const PRE_EVENT = "401909147";
+
+function loadFixture(file: string): any {
+  return JSON.parse(readFileSync(new URL(`./__fixtures__/${file}`, import.meta.url), "utf8"));
+}
+
+function fixtureFor(url: string): any {
+  if (url.endsWith(`event=${PRE_EVENT}`)) {
+    const body = loadFixture("leaderboard-401850982-pre.json");
+    Object.assign(body.events[0], {
+      id: PRE_EVENT,
+      name: "PGA TOUR Q-School presented by Korn Ferry",
+      date: "2026-12-10T05:00Z",
+      endDate: "2026-12-13T05:00Z",
+    });
+    return body;
+  }
+  const hit = FIXTURES.find(([pattern]) => pattern.test(url));
+  if (!hit) throw new Error(`No fixture for ${url}`);
+  const body = loadFixture(hit[1]);
+  const limit = Number(new URL(url).searchParams.get("limit"));
+  if (/\/byathlete\?/.test(url) && limit > 0) body.athletes = body.athletes.slice(0, limit);
+  return body;
+}
+
+/** An adapter served from fixtures. `edit` lets a test change a response to simulate API drift. */
+function fixtureAdapter(edit?: (url: string, body: any) => void, now = "2026-12-03T17:00:00Z") {
+  const warnings: AdapterWarning[] = [];
+  const urls: string[] = [];
+  const adapter = new PgaAdapter({
+    fetch: async (input) => {
+      const url = String(input);
+      urls.push(url);
+      const body = fixtureFor(url);
+      edit?.(url, body);
+      return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    },
+    onWarning: (w) => warnings.push(w),
+    now: () => new Date(now),
+  });
+  return { adapter, warnings, urls };
+}
+
+runLeagueAdapterContract({
+  name: "PGA",
+  league: "pga",
+  makeAdapter: () => fixtureAdapter().adapter,
+  makeFailingAdapter: () =>
+    new PgaAdapter({
+      fetch: async () => {
+        throw new TypeError("Network request failed");
+      },
+    }),
+  inputs: {
+    // Golf has no games: every day's scores are empty.
+    scoreDates: ["2026-12-03"],
+    leaderQueries: [{}, { category: "scoringAverage", limit: 3 }, { category: "greensInRegPct" }],
+    gameIds: [],
+    teamIds: [],
+    playerIds: [],
+    playGameIds: [],
+    specialEventDates: [],
+    tournamentDates: ["2026-12-03", "2026-11-15", "2026-12-10", "2026-12-01"],
+    scorecards: [
+      { tournamentId: "401850982", playerId: "11378" },
+      { tournamentId: "401850982", playerId: "10140" },
+      { tournamentId: "401850980", playerId: "10057" },
+      { tournamentId: "401850980", playerId: "10048" },
+      { tournamentId: "401850980", playerId: "6017" },
+    ],
+  },
+});
+
+describe("PGA adapter", () => {
+  it("parses every recorded response with no warnings", async () => {
+    const { adapter, warnings } = fixtureAdapter();
+    await adapter.getTournaments("2026-12-03");
+    await adapter.getTournaments("2026-11-15");
+    await adapter.getTournaments("2026-12-10");
+    await adapter.getStandings();
+    await adapter.getLeaders();
+    await adapter.getScorecard("401850980", "10057");
+    await adapter.getScorecard("401850980", "6017");
+    await adapter.getScorecard("401850982", "10140");
+    expect(warnings).toEqual([]);
+  });
+
+  it("names the league and has tournaments and scorecards, and none of the team sports' pages", () => {
+    const adapter = new PgaAdapter();
+    expect(adapter).toMatchObject({ league: "pga", name: "PGA Tour", gameStartTerm: "Tee time" });
+    expect("liveAlerts" in adapter).toBe(false);
+    for (const method of ["getGameDetail", "getPlays", "getTeam", "getPlayer", "getSpotlight", "getSpecialEvents"]) {
+      expect(method in adapter, method).toBe(false);
+    }
+  });
+
+  it("builds the expected endpoint URLs", async () => {
+    const { adapter, urls } = fixtureAdapter();
+    await adapter.getTournaments("2026-12-03");
+    await adapter.getScorecard("401850982", "11378");
+    await adapter.getStandings();
+    await adapter.getLeaders({ category: "scoringAverage", limit: 5 });
+    expect(urls).toEqual([
+      "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=20260101",
+      "https://site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982",
+      "https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/401850982/playersummary?player=11378",
+      "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=100&sort=general.cupPoints:desc",
+      "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=5&sort=general.scoringAverage:asc",
+    ]);
+  });
+
+  it("has no games: Scores shows tournaments", async () => {
+    const { adapter, urls } = fixtureAdapter();
+    expect(await adapter.getScores()).toEqual([]);
+    expect(urls).toEqual([]);
+  });
+
+  describe("tournaments", () => {
+    it("finds a day's tournaments in the calendar, and none in an off week", async () => {
+      const calendar = loadFixture("scoreboard-20260101.json");
+      expect(eventsOn(calendar, "2026-12-03")).toEqual(["401850982"]);
+      expect(eventsOn(calendar, "2026-12-06")).toEqual(["401850982"]);
+      expect(eventsOn(calendar, "2026-12-07")).toEqual([]);
+      const { adapter } = fixtureAdapter();
+      expect(await adapter.getTournaments("2026-12-01")).toEqual([]);
+    });
+
+    it("asks for the calendar once while it is kept, and again after a failure", async () => {
+      let fail = true;
+      const { adapter, urls } = fixtureAdapter((url) => {
+        if (url.includes("dates=") && fail) {
+          fail = false;
+          throw new TypeError("Network request failed");
+        }
+      });
+      await expect(adapter.getTournaments("2026-12-03")).rejects.toThrow();
+      await adapter.getTournaments("2026-12-03");
+      await adapter.getTournaments("2026-12-04");
+      expect(urls.filter((u) => u.includes("dates=")).length).toBe(2);
+    });
+
+    it("maps a tournament during round 1", async () => {
+      const [hero] = await fixtureAdapter().adapter.getTournaments("2026-12-03");
+      expect(hero).toMatchObject({
+        id: "401850982",
+        league: "pga",
+        name: "Hero World Challenge",
+        startDate: "2026-12-03",
+        endDate: "2026-12-06",
+        status: "live",
+        currentRound: 1,
+        rounds: 4,
+        detail: "Round 1 - In Progress",
+        course: "Albany GC",
+        par: 72,
+        purse: "$5,000,000",
+        defendingChampion: "Hideki Matsuyama",
+      });
+      // No cut at the Hero.
+      expect(hero.cut).toBeUndefined();
+      expect(hero.leaderboard).toHaveLength(20);
+      // In the leaderboard's order (sortOrder), not the response's.
+      expect(hero.leaderboard[0]).toMatchObject({
+        player: { id: "4921329", name: "Michael Brennan", country: "USA" },
+        position: "1",
+        state: "playing",
+        toPar: -2,
+        today: "-2",
+        thru: 3,
+        teeTime: "2026-12-03T16:02Z",
+        startHole: 1,
+        rounds: [null, null, null, null],
+        strokes: 10,
+      });
+      expect(hero.leaderboard[0].player.flagUrl).toMatch(/countries\/500\/usa\.png$/);
+      expect(hero.leaderboard[2]).toMatchObject({ position: "T3", toPar: 0, today: "E" });
+      // Not yet started: a tee time, no score, no position.
+      const waiting = hero.leaderboard.find((e) => e.player.name === "Xander Schauffele")!;
+      expect(waiting).toMatchObject({ state: "scheduled", teeTime: "2026-12-03T17:19Z", startHole: 1 });
+      for (const field of ["toPar", "today", "thru", "position", "strokes"] as const) {
+        expect(waiting[field], field).toBeUndefined();
+      }
+    });
+
+    it("maps a tournament before it starts", async () => {
+      const [pre] = await fixtureAdapter().adapter.getTournaments("2026-12-10");
+      expect(pre).toMatchObject({ id: PRE_EVENT, status: "scheduled", startDate: "2026-12-10" });
+      expect(pre.currentRound).toBeUndefined();
+      expect(pre.leaderboard.every((e) => e.state === "scheduled" && e.toPar === undefined && e.teeTime)).toBe(true);
+    });
+
+    it("maps a final, with the cut, the winner's rounds and prize money, and those out of it last", async () => {
+      const [austin] = await fixtureAdapter().adapter.getTournaments("2026-11-15");
+      expect(austin).toMatchObject({
+        name: "Austin Championship pres. by Compliance Solutions",
+        status: "final",
+        currentRound: 4,
+        detail: "Final",
+        purse: "$6,000,000",
+        cut: { round: 2, score: "-4", count: 67 },
+      });
+      expect(austin.leaderboard).toHaveLength(120);
+      expect(austin.leaderboard[0]).toMatchObject({
+        player: { name: "Chad Ramey" },
+        position: "1",
+        state: "finished",
+        toPar: -20,
+        strokes: 268,
+        earnings: "$1,080,000",
+        rounds: [
+          { strokes: 68, toPar: "-4" },
+          { strokes: 68, toPar: "-4" },
+          { strokes: 67, toPar: "-5" },
+          { strokes: 65, toPar: "-7" },
+        ],
+      });
+      // A finished player shows no tee time.
+      expect(austin.leaderboard[0].teeTime).toBeUndefined();
+      const states = austin.leaderboard.map((e) => e.state);
+      expect(states.filter((s) => s === "finished")).toHaveLength(65);
+      expect(states.filter((s) => s === "cut")).toHaveLength(50);
+      expect(states.filter((s) => s === "withdrawn")).toHaveLength(5);
+      // Pan withdrew six holes into round 2: that round is not counted, the total to par is.
+      const pan = austin.leaderboard.find((e) => e.player.name === "C.T. Pan")!;
+      expect(pan).toMatchObject({
+        state: "withdrawn",
+        toPar: -1,
+        rounds: [{ strokes: 70, toPar: "-2" }, null, null, null],
+      });
+      expect(pan.position).toBeUndefined();
+      // Power withdrew before teeing off: no score at all.
+      const power = austin.leaderboard.find((e) => e.player.name === "Séamus Power")!;
+      expect(power).toMatchObject({ state: "withdrawn", rounds: [null, null, null, null] });
+      expect(power.toPar).toBeUndefined();
+    });
+
+    it("drops a broken player, not the leaderboard", async () => {
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.includes("event=401850982")) delete body.events[0].competitions[0].competitors[0].athlete.id;
+      });
+      const hero = await adapter.getTournament("401850982");
+      expect(hero.leaderboard).toHaveLength(19);
+      expect(warnings.map((w) => w.message).join()).toMatch(/competitors\[0\] dropped/);
+    });
+
+    it("fails on a leaderboard with no event", async () => {
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (url.includes("event=401850982")) body.events = [];
+      });
+      await expect(adapter.getTournament("401850982")).rejects.toBeInstanceOf(EspnResponseError);
+    });
+  });
+
+  describe("scorecards", () => {
+    it("maps every hole of the winner's last round, against par", async () => {
+      const card = await fixtureAdapter().adapter.getScorecard("401850980", "10057");
+      expect(card.player).toMatchObject({ id: "10057", name: "Chad Ramey" });
+      expect(card.rounds.map((r) => r.toPar)).toEqual(["-4", "-4", "-5", "-7"]);
+      const last = card.rounds[3];
+      expect(last.strokes).toBe(65);
+      expect(last.holes).toHaveLength(18);
+      expect(last.holes.slice(0, 3)).toEqual([
+        { hole: 1, par: 4, strokes: 3, result: "birdie" },
+        { hole: 2, par: 4, strokes: 4, result: "par" },
+        { hole: 3, par: 3, strokes: 3, result: "par" },
+      ]);
+      expect(last.holes.reduce((sum, h) => sum + h.strokes, 0)).toBe(65);
+    });
+
+    it("keeps a round in progress to the holes played, and a round not started empty", async () => {
+      const live = await fixtureAdapter().adapter.getScorecard("401850982", "11378");
+      expect(live.rounds[0]).toMatchObject({ round: 1, strokes: 7, toPar: "E" });
+      expect(live.rounds[0].holes.map((h) => h.hole)).toEqual([1, 2]);
+      expect(live.rounds[1]).toMatchObject({ round: 2, holes: [] });
+      const pre = await fixtureAdapter().adapter.getScorecard("401850982", "10140");
+      expect(pre.rounds[0]).toMatchObject({ round: 1, holes: [], teeTime: "2026-12-03T17:19Z" });
+      expect(pre.rounds[0].strokes).toBeUndefined();
+      const wd = await fixtureAdapter().adapter.getScorecard("401850980", "6017");
+      expect(wd.rounds.map((r) => r.holes.length)).toEqual([18, 6, 0]);
+    });
+
+    it("names each hole's result from strokes and par", () => {
+      expect([1, 2, 3, 4, 5, 6, 7].map((s) => holeResult(s, 4))).toEqual([
+        "albatross",
+        "eagle",
+        "birdie",
+        "par",
+        "bogey",
+        "doubleBogey",
+        "worse",
+      ]);
+    });
+  });
+
+  describe("FedEx Cup", () => {
+    it("is the Standings: players by points, the top 70 marked for the playoffs", async () => {
+      const standings = await fixtureAdapter().adapter.getStandings();
+      expect(standings.groups).toEqual([]);
+      const points = standings.points!;
+      expect(points).toMatchObject({
+        title: "FedEx Cup",
+        season: "2026",
+        bands: [{ label: "Playoffs", through: 70 }, { label: "Out" }],
+      });
+      // The fixture holds 50 of the 221 players (the first page).
+      expect(points.rows).toHaveLength(50);
+      expect(points.rows[0]).toEqual({
+        rank: 1,
+        player: expect.objectContaining({ id: "9478", name: "Scottie Scheffler", country: "USA" }),
+        points: 4986,
+        events: 20,
+        wins: 3,
+        topTens: 13,
+        earnings: "$30,937,524",
+      });
+      expect(standings.updatedAt).toBe("2026-12-03T17:00:00.000Z");
+    });
+  });
+
+  describe("leaders", () => {
+    it("asks for every board, lowest scoring average first", async () => {
+      const boards = await fixtureAdapter().adapter.getLeaders();
+      expect(boards.map((b) => b.category)).toEqual(LEADER_CATEGORIES.map((c) => c.category));
+      const average = boards[0];
+      expect(average).toMatchObject({ label: "Scoring average", decimals: 2 });
+      expect(average.entries.slice(0, 2).map((e) => [e.player.name, e.value])).toEqual([
+        ["Ben James", 67.77],
+        ["Scottie Scheffler", 67.86],
+      ]);
+      expect(average.entries[0].team).toBeUndefined();
+      expect(average.entries[0].player.flagUrl).toBeDefined();
+    });
+
+    it("sends percentages as fractions", async () => {
+      const [gir] = await fixtureAdapter().adapter.getLeaders({ category: "greensInRegPct", limit: 1 });
+      expect(gir).toMatchObject({ format: "percent", entries: [{ rank: 1, value: expect.closeTo(0.747, 3) }] });
+    });
+
+    it("rejects an unknown category", async () => {
+      await expect(fixtureAdapter().adapter.getLeaders({ category: "putts" })).rejects.toThrow(/Unknown PGA/);
+    });
+  });
+
+  it("reads to par in words", () => {
+    expect(["-12", "+3", "E", "-", "", undefined].map(parseToPar)).toEqual([
+      -12,
+      3,
+      0,
+      undefined,
+      undefined,
+      undefined,
+    ]);
+    expect([-4, 0, 2].map(toParText)).toEqual(["-4", "E", "+2"]);
+  });
+
+  it("reports a failed request as an EspnApiError", async () => {
+    const adapter = new PgaAdapter({ fetch: async () => new Response("", { status: 503 }) });
+    await expect(adapter.getStandings()).rejects.toBeInstanceOf(EspnApiError);
+    await expect(adapter.getStandings()).rejects.toThrow("PGA API returned 503");
+  });
+});

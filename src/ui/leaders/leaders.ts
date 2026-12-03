@@ -1,4 +1,5 @@
 // Pure helpers for the Leaders tab (no React Native imports; tested in leaders.test.ts).
+import type { LeaderFormat } from "../../domain";
 
 /** How many players each category asks the league for: the most "Show more" reveals. */
 export const LEADERS_MAX = 20;
@@ -36,11 +37,12 @@ export function spotlightDetail(entry: {
 /** A leader's value as shown: "64.0%" for a percent board, otherwise as `statValue` shows it. */
 export function leaderValue(
   value: number,
-  format: "percent" | undefined,
+  format: LeaderFormat | undefined,
   statValue: (v: number) => string,
   decimals?: number,
 ): string {
   if (format === "percent") return `${(value * 100).toFixed(1)}%`;
+  if (format === "money") return moneyLabel(value);
   if (decimals !== undefined) return value.toFixed(decimals);
   return statValue(value);
 }
@@ -70,7 +72,7 @@ export function leaderBarShare(value: number, entries: readonly { value: number 
  */
 export function leadLine(
   entries: readonly { value: number }[],
-  format: "percent" | undefined,
+  format: LeaderFormat | undefined,
   statValue: (v: number) => string,
   decimals?: number,
 ): string | undefined {
@@ -80,4 +82,18 @@ export function leadLine(
   const shown = leaderValue(gap, format, statValue, decimals);
   if (gap === 0 || Number(shown.replace("%", "")) === 0) return "Tied for first";
   return `Leads by ${shown}`;
+}
+
+/** 30937524 -> "$30,937,524": whole dollars, with thousands separated (not left to the phone's locale). */
+export function moneyLabel(value: number): string {
+  const whole = String(Math.round(Math.abs(value))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${value < 0 ? "-" : ""}$${whole}`;
+}
+
+/**
+ * What stands beside a leader's name: the team's abbreviation, or for a sport without teams (golf) the player's
+ * country.
+ */
+export function leaderAffiliation(entry: { team?: { abbrev: string }; player: { country?: string } }): string {
+  return entry.team?.abbrev ?? entry.player.country ?? "";
 }

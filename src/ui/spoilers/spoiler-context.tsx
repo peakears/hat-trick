@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Game } from "../../domain";
+import type { Game, Tournament } from "../../domain";
 import { useSettings } from "../settings/settings-context";
 import {
   NO_REVEALS,
   isGameHidden,
+  isTournamentHidden,
   revealAllGames,
   revealGame,
   statusLabelFor,
+  tournamentRevealKey,
   type Reveals,
   type ShieldedGame,
 } from "./spoilers";
@@ -22,6 +24,9 @@ interface SpoilerContextValue {
   allRevealed: boolean;
   reveal: (gameId: string) => void;
   revealAll: () => void;
+  /** True while this tournament's leaderboard (positions, scores) should be hidden. */
+  isTournamentHidden: (tournament: Pick<Tournament, "id" | "status">) => boolean;
+  revealTournament: (tournamentId: string) => void;
 }
 
 const SpoilerContext = createContext<SpoilerContextValue | null>(null);
@@ -43,6 +48,10 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
     (game: ShieldedGame) => isGameHidden(game, enabled, reveals, only),
     [enabled, reveals, only],
   );
+  const tournamentHidden = useCallback(
+    (t: Pick<Tournament, "id" | "status">) => isTournamentHidden(t, enabled, reveals, only),
+    [enabled, reveals, only],
+  );
   const statusLabel = useCallback(
     (game: Game) => statusLabelFor(game, isGameHidden(game, enabled, reveals, only)),
     [enabled, reveals, only],
@@ -56,8 +65,10 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
       allRevealed: reveals.all,
       reveal: (gameId) => setReveals((r) => revealGame(r, gameId)),
       revealAll: () => setReveals((r) => revealAllGames(r)),
+      isTournamentHidden: tournamentHidden,
+      revealTournament: (id) => setReveals((r) => revealGame(r, tournamentRevealKey(id))),
     }),
-    [enabled, reveals, isHidden, statusLabel],
+    [enabled, reveals, isHidden, statusLabel, tournamentHidden],
   );
   return <SpoilerContext.Provider value={value}>{children}</SpoilerContext.Provider>;
 }

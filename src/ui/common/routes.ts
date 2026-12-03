@@ -24,6 +24,11 @@ export function teamRoute(team: { id: string; league: LeagueId }) {
   return { pathname: "/team/[id]", params: { id: team.id, league: team.league } } as const;
 }
 
+/** A tournament's page: its leaderboard, with each player's scorecard. */
+export function tournamentRoute(tournament: { id: string; league: LeagueId }) {
+  return { pathname: "/tournament/[id]", params: { id: tournament.id, league: tournament.league } } as const;
+}
+
 export function playerRoute(player: { id: string; league: LeagueId }) {
   return { pathname: "/player/[id]", params: { id: player.id, league: player.league } } as const;
 }

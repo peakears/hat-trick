@@ -1,0 +1,281 @@
+// ESPN golf responses -> domain types. Pure: no requests here.
+import type {
+  EntryState,
+  GameStatus,
+  HoleResult,
+  HoleScore,
+  LeaderBoard,
+  LeaderEntry,
+  LeaderboardEntry,
+  Player,
+  PointsRow,
+  RoundScore,
+  Scorecard,
+  Standings,
+  Tournament,
+} from "../../domain";
+import { compact } from "../espn/compact";
+import { DEFAULT_ROUNDS, LEAGUE, POINTS_BANDS } from "./constants";
+import type { RawCalendar, RawCompetitor, RawLeaderboard, RawPlayerSummary, RawStats } from "./raw-types";
+
+/** The day part of an ESPN time ("2026-12-03T05:00Z" -> "2026-12-03"). */
+const day = (time: string) => time.slice(0, 10);
+
+/** "-12" -> -12, "+3" -> 3, "E" -> 0; anything else (the "-" before a start) -> undefined. */
+export function parseToPar(text: string | undefined): number | undefined {
+  if (text === undefined) return undefined;
+  const t = text.trim();
+  if (t === "E") return 0;
+  if (!/^[+-]\d+$/.test(t)) return undefined;
+  return Number(t);
+}
+
+/** The event ids on `date` (YYYY-MM-DD), in the calendar's order: usually one, two with an opposite-field event. */
+export function eventsOn(raw: RawCalendar, date: string): string[] {
+  const calendar = raw.leagues[0].calendar ?? [];
+  return calendar.filter((e) => day(e.startDate) <= date && date <= day(e.endDate)).map((e) => e.id);
+}
+
+function eventStatus(type: { name: string; state: "pre" | "in" | "post" }): GameStatus {
+  if (/POSTPONED|CANCELED|CANCELLED/.test(type.name)) return "postponed";
+  return type.state === "pre" ? "scheduled" : type.state === "in" ? "live" : "final";
+}
+
+function entryState(c: RawCompetitor): EntryState {
+  const { type } = c.status;
+  const text = `${type.shortDetail ?? ""} ${type.description ?? ""} ${type.name}`.toUpperCase();
+  if (/\bWD\b|WITHDRAWN/.test(text)) return "withdrawn";
+  if (/\bDQ\b|DISQUALIFIED/.test(text)) return "disqualified";
+  if (/CUT/.test(text)) return "cut";
+  return type.state === "pre" ? "scheduled" : type.state === "in" ? "playing" : "finished";
+}
+
+function athlete(a: {
+  id: string;
+  displayName: string;
+  headshot?: { href: string };
+  flag?: { href: string; alt?: string };
+}): Player {
+  return {
+    id: a.id,
+    league: LEAGUE,
+    name: a.displayName,
+    headshotUrl: a.headshot?.href,
+    country: a.flag?.alt,
+    flagUrl: a.flag?.href,
+  };
+}
+
+const OUT: readonly EntryState[] = ["cut", "withdrawn", "disqualified"];
+
+function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
+  const state = entryState(c);
+  const period = c.status.period;
+  const position = c.status.position?.displayName;
+  const stat = (name: string) => c.statistics?.find((s) => s.name === name)?.displayValue;
+  // The total to par is the `scoreToPar` stat: `score.displayValue` is not (live, the leader at -2 read "E").
+  const toPar = parseToPar(stat("scoreToPar"));
+  const started = toPar !== undefined && c.score.value !== undefined && c.score.value > 0;
+  const byRound = new Map(c.linescores?.map((l) => [l.period, l]) ?? []);
+  // The round a player is on, or withdrew during, is unfinished until 18 holes are done.
+  const unfinished = (round: number) =>
+    round === period && ["playing", "withdrawn", "disqualified"].includes(state) && c.status.thru !== 18;
+  // A round counts once it is over, and not one with no score ("-").
+  const slots = Array.from({ length: rounds }, (_, i): RoundScore | null => {
+    const round = byRound.get(i + 1);
+    const roundToPar = round?.displayValue;
+    if (round?.value === undefined || parseToPar(roundToPar) === undefined || round.value <= 0) return null;
+    if (unfinished(i + 1)) return null;
+    return { strokes: round.value, toPar: roundToPar! };
+  });
+  const current = period === undefined ? undefined : byRound.get(period);
+  const earnings = stat("officialAmount");
+  const onCourse = state === "playing" || state === "scheduled";
+  return compact({
+    player: athlete(c.athlete),
+    position: position && position !== "-" ? position : undefined,
+    state,
+    toPar: started ? toPar : undefined,
+    today:
+      (state === "playing" || state === "finished") && parseToPar(current?.displayValue) !== undefined
+        ? current!.displayValue
+        : undefined,
+    thru: state === "playing" || (state === "finished" && c.status.thru) ? c.status.thru : undefined,
+    teeTime: onCourse ? c.status.teeTime : undefined,
+    startHole: onCourse ? c.status.startHole : undefined,
+    rounds: slots,
+    strokes: started && c.score.value ? c.score.value : undefined,
+    movement: c.movement ? c.movement : undefined,
+    earnings: earnings && earnings.startsWith("$") ? earnings : undefined,
+  });
+}
+
+/** The leaderboard in its order: players still in the event first, then those cut and withdrawn. */
+export function mapTournament(raw: RawLeaderboard): Tournament {
+  const event = raw.events[0];
+  const competition = event.competitions[0];
+  const status = eventStatus(event.status.type);
+  const t = event.tournament;
+  const rounds = t?.numberOfRounds || DEFAULT_ROUNDS;
+  const period = competition.status.period;
+  const currentRound = status !== "scheduled" && period && period > 0 ? Math.min(period, rounds) : undefined;
+  const competitors = [...(competition.competitors ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
+  const entries = competitors.map((c) => mapEntry(c, rounds));
+  const leaderboard = [
+    ...entries.filter((e) => !OUT.includes(e.state)),
+    ...entries.filter((e) => OUT.includes(e.state)),
+  ];
+  const course = event.courses?.find((c) => c.host) ?? event.courses?.[0];
+  // The cut is shown once it is made: after its round.
+  const cutMade =
+    t?.cutRound !== undefined &&
+    t.cutRound > 0 &&
+    (status === "final" || (currentRound !== undefined && currentRound > t.cutRound));
+  return compact({
+    id: event.id,
+    league: LEAGUE,
+    name: event.name,
+    startDate: day(event.date),
+    endDate: day(event.endDate),
+    status,
+    currentRound,
+    rounds,
+    detail: competition.status.type.detail ?? event.status.type.detail,
+    course: course?.name,
+    par: course?.shotsToPar,
+    purse: event.displayPurse,
+    major: t?.major || undefined,
+    cut: cutMade
+      ? {
+          round: t!.cutRound!,
+          score: t!.cutScore === undefined ? undefined : toParText(t!.cutScore),
+          count: t!.cutCount || undefined,
+        }
+      : undefined,
+    defendingChampion: event.defendingChampion?.athlete.displayName || undefined,
+    leaderboard,
+  });
+}
+
+/** -4 -> "-4", 0 -> "E", 2 -> "+2". */
+export function toParText(n: number): string {
+  return n === 0 ? "E" : n > 0 ? `+${n}` : String(n);
+}
+
+export function holeResult(strokes: number, par: number): HoleResult {
+  const diff = strokes - par;
+  if (diff <= -3) return "albatross";
+  if (diff === -2) return "eagle";
+  if (diff === -1) return "birdie";
+  if (diff === 0) return "par";
+  if (diff === 1) return "bogey";
+  if (diff === 2) return "doubleBogey";
+  return "worse";
+}
+
+export function mapScorecard(raw: RawPlayerSummary, tournamentId: string): Scorecard {
+  const rounds = (raw.rounds ?? [])
+    .map((r) => {
+      const holes: HoleScore[] = (r.linescores ?? [])
+        .filter((h) => h.value > 0 && h.period >= 1 && h.period <= 18)
+        .map((h) => ({ hole: h.period, par: h.par, strokes: h.value, result: holeResult(h.value, h.par) }))
+        .sort((a, b) => a.hole - b.hole);
+      const started = holes.length > 0;
+      return compact({
+        round: r.period,
+        strokes: started ? r.value : undefined,
+        toPar: started && parseToPar(r.displayValue) !== undefined ? r.displayValue : undefined,
+        teeTime: r.teeTime,
+        holes,
+      });
+    })
+    .sort((a, b) => a.round - b.round);
+  const p = raw.profile;
+  return compact({
+    tournamentId,
+    player: { id: p.id, league: LEAGUE, name: p.displayName, headshotUrl: p.headshot },
+    rounds,
+  });
+}
+
+// ---------- Season stats ----------
+
+/** The value of the "general" stat `name` for each athlete, with the athlete. */
+function statValues(raw: RawStats, name: string) {
+  const general = (c: { name: string }) => c.name === "general";
+  const names = raw.categories.find(general)?.names ?? [];
+  const at = (stat: string) => names.indexOf(stat);
+  return (raw.athletes ?? []).map((a) => {
+    const values = a.categories.find(general)?.values ?? [];
+    const totals = a.categories.find(general)?.totals ?? [];
+    const value = (stat: string) => {
+      const v = at(stat) < 0 ? undefined : values[at(stat)];
+      return v === null || v === undefined || !Number.isFinite(v) ? undefined : v;
+    };
+    const total = (stat: string) => (at(stat) < 0 ? undefined : (totals[at(stat)] ?? undefined));
+    return { athlete: a.athlete, value: value(name), stat: value, total };
+  });
+}
+
+/** Competition ranking over a list already in order: ties share a rank, the next distinct value skips ahead. */
+function rankInOrder<T extends { rank: number }>(rows: T[], valueOf: (row: T) => number): T[] {
+  rows.forEach((r, i) => {
+    r.rank = i > 0 && valueOf(r) === valueOf(rows[i - 1]) ? rows[i - 1].rank : i + 1;
+  });
+  return rows;
+}
+
+/** The FedEx Cup list from the stats sorted by points: the Standings tab shows it in place of groups of teams. */
+export function mapStandings(raw: RawStats, now: Date, limit: number): Standings {
+  const rows: PointsRow[] = [];
+  for (const a of statValues(raw, "cupPoints")) {
+    if (a.value === undefined) continue;
+    rows.push(
+      compact({
+        rank: 0,
+        player: athlete(a.athlete),
+        points: a.value,
+        events: a.stat("tournamentsPlayed"),
+        wins: a.stat("wins"),
+        topTens: a.stat("topTenFinishes"),
+        earnings: a.total("amount")?.startsWith("$") ? a.total("amount") : undefined,
+      }),
+    );
+  }
+  rows.sort((x, y) => y.points - x.points);
+  const shown = rankInOrder(rows.slice(0, limit), (r) => r.points);
+  return compact({
+    league: LEAGUE,
+    groups: [],
+    points: { title: "FedEx Cup", season: raw.requestedSeason?.displayName, rows: shown, bands: POINTS_BANDS },
+    updatedAt: now.toISOString(),
+  });
+}
+
+export function mapLeaderBoard(
+  raw: RawStats,
+  board: {
+    category: string;
+    label: string;
+    decimals?: number;
+    ascending?: boolean;
+    percent?: boolean;
+    money?: boolean;
+  },
+  limit: number,
+): LeaderBoard {
+  const { category, label, decimals, ascending, percent, money } = board;
+  // Rounded as shown, so players who look tied are ranked as tied.
+  const scale = 10 ** ((decimals ?? 1) + (percent ? 2 : 0));
+  const entries: LeaderEntry[] = [];
+  for (const a of statValues(raw, category)) {
+    if (a.value === undefined) continue;
+    const value = percent ? a.value / 100 : a.value;
+    entries.push({ rank: 0, player: athlete(a.athlete), value: Math.round(value * scale) / scale });
+  }
+  entries.sort((x, y) => (ascending ? x.value - y.value : y.value - x.value));
+  const shown = rankInOrder(entries.slice(0, limit), (e) => e.value);
+  const format = percent ? ("percent" as const) : money ? ("money" as const) : undefined;
+  // Money is written whole by its format, so no decimals are sent with it.
+  return compact({ category, label, decimals: money ? undefined : decimals, format, entries: shown });
+}

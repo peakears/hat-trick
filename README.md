@@ -1,6 +1,6 @@
 # Hat Trick
 
-A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL, and more leagues later.
+A clean, open-source sports scores app for Android: the NHL, the NBA, the NFL and the PGA Tour, and more leagues later.
 
 Everything runs on your device: the app talks to public sports APIs directly, with no backend server to host.
 
@@ -25,7 +25,8 @@ Everything runs on your device: the app talks to public sports APIs directly, wi
 - **Works offline** with the last data it fetched. Live games refresh about every 20 seconds while the app is open.
 - **NBA:** scores, standings (by division, conference or league, with win percentage and games behind; the Conference view lists each conference by seed, with the playoff, play-in and out bands marked) stat leaders (points, rebounds, assists, steals, blocks and 3-pointers per game), game pages (score, arena and a box score with starters and bench) team pages (record, win percentage, games back, home, road and last 10, recent and upcoming games, and the roster's season stats) and player pages (bio, draft, this season's averages, last five games, career, and every season, regular season and playoffs). Switch leagues with the row of league buttons at the top of Scores, Standings and Leaders; the app remembers your pick. On Scores each button shows how many games that league has on the day, with a red dot when one is live, and **All** (the default) lists every league's games for the day: your teams first, then each league under its own heading.
 - **NFL:** scores (each quarter's score and the down and distance while live: "CHI ball · 2nd & 8 at DET 22", with the red zone marked), standings (by division, conference or league, with ties and win percentage; the Conference view lists each conference by seed, with the seven playoff spots marked; points for and against and the difference, in columns that scroll sideways beside the team), stat leaders (Offence: passing, rushing and receiving yards and touchdowns, passer rating and receptions; Defence: sacks, tackles and interceptions), game pages (the score by quarter, the down and distance while live, stadium and attendance, each team's top performer by yards, team stats side by side, from total yards to time of possession, every score with the score after it, and a box score with passing, rushing, receiving, defence, kicking and return tables), team pages (record with ties, win percentage, streak, point difference, home and road, recent and upcoming games, the stadium, and season tables for passing, rushing, receiving, defence, kicking and punting) and player pages (bio and draft, this season's headline stats, last five games, career, and every season, regular season and playoffs, in the player's own stats: passing for a quarterback, tackles and interceptions on defence, field goals for a kicker).
-- No account, no ads, no tracking: the app talks only to the NHL's public API, ESPN's public API (for the NBA and the NFL, only while you look at their data) and GitHub (the update notice, and the update itself when you tap Update). The diagnostics log stays on your phone unless you share it.
+- **PGA Tour:** the week's tournament on Scores in place of games (two in a week with an opposite-field event): its round and course and the top five, with each player's score to par and holes played, or the first tee times before it starts ("1:19 PM*", the star for a start on the 10th tee). Tap it for the full leaderboard: the tournament's course and par, purse, the cut once made and last year's winner, then every player with their position, total, today's round and holes played (or tee time), those who missed the cut or withdrew below. Tap a player for their hole-by-hole scorecard, round by round, marked as on a paper card (circled under par, boxed over it). Standings are the **FedEx Cup** (points, events, wins and top 10s, the top 70 marked for the playoffs), and Leaders has scoring average, earnings, birdies per round, driving distance and accuracy, and greens in regulation. The spoiler shield hides a tournament's leaderboard until you tap Show. No favourite players, reminders or live scores for golf yet.
+- No account, no ads, no tracking: the app talks only to the NHL's public API, ESPN's public API (for the NBA, the NFL and the PGA Tour, only while you look at their data) and GitHub (the update notice, and the update itself when you tap Update). The diagnostics log stays on your phone unless you share it.
 
 ## Install
 
@@ -37,7 +38,7 @@ Each [release](https://github.com/peakears/hat-trick/releases) has an APK attach
 
 Android may warn that the app is from an unknown developer, because it is not from the Play Store. That is expected for a sideloaded app.
 
-The app contacts only the NHL's public API (for NHL data), ESPN's public API (for NBA and NFL data, only when you pick those leagues) and GitHub (once a day, to see whether a newer release exists; you can turn this off in Settings). The app only downloads an update when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
+The app contacts only the NHL's public API (for NHL data), ESPN's public API (for NBA, NFL and PGA Tour data, only when you pick those leagues) and GitHub (once a day, to see whether a newer release exists; you can turn this off in Settings). The app only downloads an update when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
 
 Every pull request also gets a test APK, under **Artifacts** on its CI run. For a branch with no pull request, open **Actions**, pick **Test APK (manual)**, click **Run workflow** and choose the branch. Test APKs are signed with a different key than releases, so Android will not install one over a release (or the other way round): uninstall first.
 
@@ -86,7 +87,7 @@ league adapters -> domain model -> on-device cache -> app UI
 - `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
 - `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings, Leaders and Settings tabs, and the game page
 
-Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device. Live scores are checked by the app itself, from the same league APIs, while a followed game is on. The TV country is read from the phone's region setting, with no location permission and no network request. NBA and NFL data come from ESPN's public API, and only while you look at them. The only other network request is the daily update check against GitHub. Videos are not played by the app: tapping one opens nhl.com's own page in a browser tab, only for nhl.com video links.
+Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device. Live scores are checked by the app itself, from the same league APIs, while a followed game is on. The TV country is read from the phone's region setting, with no location permission and no network request. NBA, NFL and PGA Tour data come from ESPN's public API, and only while you look at them. The only other network request is the daily update check against GitHub. Videos are not played by the app: tapping one opens nhl.com's own page in a browser tab, only for nhl.com video links.
 
 Adding a league means writing a new adapter that implements `LeagueAdapter` and passes the shared contract tests in `src/contract/`. Nothing above it changes: see [Adding a league](#adding-a-league) for the steps.
 
@@ -150,7 +151,7 @@ Tests never call the live API. They run on recorded responses (fixtures) in the 
 
 #### 3. Write the adapter
 
-One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's and NFL's do.
+One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's, NFL's and PGA Tour's do.
 
 | File               | What it does                                                                                              |
 | ------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -176,7 +177,7 @@ How strict to be with each field:
 Every adapter must pass [`src/contract/league-adapter.contract.ts`](src/contract/league-adapter.contract.ts). In your test file, call `runLeagueAdapterContract()` with an adapter served from your fixtures, one whose requests always fail, and the dates and ids you recorded.
 
 - **Required:** `getScores`, `getStandings`, `getLeaders`, and a `name` ("National Basketball Association").
-- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`. Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
+- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`, `getTournaments` (with `getTournament`; pass `tournamentDates` covering a tournament before, during and after) and `getScorecard` (pass `scorecards`). Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
 - Start with the three required screens, ship, then add the pages one at a time.
 
 #### 5. Describe the league's differences as data
@@ -189,7 +190,8 @@ These are the places a league differs. Each is a field the adapter fills, never 
 - **Game page:** `teamStats`, `scoringPlays` (each score as a play, for a league whose scores are not goals), `performers` (each team's top performer, for a league without three stars) and `standout` (the top performer on a live Scores card), with their lines worded by the adapter ("31 PTS, 8 REB", "2 G, 1 A").
 - **Box scores and team stats:** `StatTable` columns are the adapter's, so any sport's stats fit.
 - **Positions:** `PlayerDetail.positionName`, in words.
-- If a sport needs something the domain cannot say (golf has no home and away), add a domain type first and bump `CACHE_VERSION` in `src/data/sports-data.ts`.
+- **A sport without teams playing games** (golf): the adapter answers `getScores` with no games and has the `tournaments` feature instead (`getTournaments` for a day, `getTournament` for the leaderboard page; `scorecard` for a player's holes). Scores draws a tournament card in place of game cards, and the Standings tab a points list of players (`Standings.points`, with `bands`) in place of groups of teams. Leader entries leave out `team`; the player's `flagUrl` and `country` stand in. The PGA Tour ([`src/adapters/pga/`](src/adapters/pga)) is the worked example.
+- If a sport needs something the domain cannot say, add a domain type first and bump `CACHE_VERSION` in `src/data/sports-data.ts`.
 
 #### 6. Register it and give it a colour
 
@@ -229,7 +231,7 @@ Never commit the keystore (`*.keystore` is in `.gitignore`). Releases are create
 
 ## Disclaimer
 
-This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, ESPN or any team. NHL, NBA, NFL and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos or other trademarked assets; these images are loaded from the API at runtime.
+This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, the PGA Tour, ESPN or any team. NHL, NBA, NFL, PGA Tour and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos or other trademarked assets; these images are loaded from the API at runtime.
 
 This is a free, non-commercial project for personal use.
 

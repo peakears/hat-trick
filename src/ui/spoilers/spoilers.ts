@@ -1,4 +1,4 @@
-import type { Game } from "../../domain";
+import type { Game, Tournament } from "../../domain";
 import { gameStatusLabel } from "../common/format";
 import { favoritesFor, involvesFavorite } from "../team/favorites";
 
@@ -48,6 +48,26 @@ export function isGameHidden(
 ): boolean {
   if (favoritesOnly && !involvesFavorite(game, favoritesFor(game.league, favoritesOnly))) return false;
   return enabled && hasScore(game) && !reveals.all && !reveals.games.includes(game.id);
+}
+
+/**
+ * Whether a tournament's leaderboard is hidden: once it has started, until revealed (by `tournamentRevealKey`). A
+ * shield that covers only favourite teams never hides one, as a tournament has no teams.
+ */
+export function isTournamentHidden(
+  tournament: Pick<Tournament, "id" | "status">,
+  enabled: boolean,
+  reveals: Reveals,
+  favoritesOnly?: readonly string[],
+): boolean {
+  if (favoritesOnly) return false;
+  const started = tournament.status === "live" || tournament.status === "final";
+  return enabled && started && !reveals.all && !reveals.games.includes(tournamentRevealKey(tournament.id));
+}
+
+/** How a revealed tournament is remembered among the revealed games (ids are only unique within one kind). */
+export function tournamentRevealKey(id: string): string {
+  return `tournament:${id}`;
 }
 
 /**
