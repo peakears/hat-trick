@@ -93,11 +93,13 @@ function shortName(name: string): string {
   return parts.length < 2 ? name : `${parts[0][0]}. ${parts.slice(1).join(" ")}`;
 }
 
-/** "T2 · -10 · thru 12", "Tees off 1:10 PM", "-10 · round done": one favourite now. */
+/** "T2 · -10 · thru 12", "Tees off 1:10 PM", "T3 · -5 · Tees off 12:14 PM" (between rounds): one favourite now. */
 function lineFor(e: LeaderboardEntry, hidden: boolean): string {
   if (e.state === "scheduled" || (e.state === "finished" && e.teeTime)) {
     const tee = e.teeTime ? `Tees off ${timeLabel(e.teeTime)}` : "Not started";
-    return e.state === "finished" && !hidden && e.toPar !== undefined ? `${toParLabel(e.toPar)} · ${tee}` : tee;
+    // Between rounds ESPN marks players scheduled again, with their total so far.
+    if (hidden || e.toPar === undefined) return tee;
+    return [e.position, toParLabel(e.toPar), tee].filter(Boolean).join(" · ");
   }
   const progress = e.thru === undefined ? "" : e.thru >= 18 ? "round done" : `thru ${e.thru}`;
   if (hidden) return progress ? `${progress[0].toUpperCase()}${progress.slice(1)} · score hidden` : "Score hidden";

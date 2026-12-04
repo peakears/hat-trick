@@ -8,13 +8,15 @@ import { eventsOn, holeResult, parseToPar, toParText } from "./mappers";
 
 // Recorded from ESPN on 2026-12-03, trimmed of fields the adapter does not read (see CLAUDE.md): the Hero World
 // Challenge (401850982, 20 players, no cut) before round 1 and about an hour into it, and the Austin Championship
-// (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals.
+// (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals. On 2026-12-04, the Hero between rounds 1
+// and 2 (the first four players on holes 1 and 2, the rest waiting), swapped in by the tests that use it.
 const FIXTURES: [RegExp, string][] = [
   [/\/scoreboard\?dates=20260101$/, "scoreboard-20260101.json"], // the 2026 season's calendar, no event
   [/\/leaderboard\?league=pga&event=401850982$/, "leaderboard-401850982-live.json"],
   [/\/leaderboard\?league=pga&event=401850980$/, "leaderboard-401850980-final.json"],
   [/\/401850982\/playersummary\?player=11378$/, "playersummary-401850982-11378-live.json"], // MacIntyre, thru 2
   [/\/401850982\/playersummary\?player=10140$/, "playersummary-401850982-10140-pre.json"], // Schauffele, not started
+  [/\/401850982\/playersummary\?player=9478$/, "playersummary-401850982-9478-between.json"], // Scheffler, R1 done
   [/\/401850980\/playersummary\?player=10057$/, "playersummary-401850980-10057-final.json"], // Ramey, the winner
   [/\/401850980\/playersummary\?player=10048$/, "playersummary-401850980-10048-cut.json"], // missed the cut
   [/\/401850980\/playersummary\?player=6017$/, "playersummary-401850980-6017-wd.json"], // C.T. Pan, withdrew in R2
@@ -97,6 +99,7 @@ runLeagueAdapterContract({
     scorecards: [
       { tournamentId: "401850982", playerId: "11378" },
       { tournamentId: "401850982", playerId: "10140" },
+      { tournamentId: "401850982", playerId: "9478" },
       { tournamentId: "401850980", playerId: "10057" },
       { tournamentId: "401850980", playerId: "10048" },
       { tournamentId: "401850980", playerId: "6017" },
@@ -115,6 +118,7 @@ describe("PGA adapter", () => {
     await adapter.getScorecard("401850980", "10057");
     await adapter.getScorecard("401850980", "6017");
     await adapter.getScorecard("401850982", "10140");
+    await adapter.getScorecard("401850982", "9478");
     await adapter.getPlayer("9478");
     await adapter.getPlayer("11378");
     expect(warnings).toEqual([]);
@@ -224,6 +228,30 @@ describe("PGA adapter", () => {
       expect(pre.leaderboard.every((e) => e.state === "scheduled" && e.toPar === undefined && e.teeTime)).toBe(true);
     });
 
+    it("maps a tournament between rounds: the first groups out, the rest scheduled again with their total", async () => {
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("event=401850982")) Object.assign(body, loadFixture("leaderboard-401850982-between.json"));
+      });
+      const t = await adapter.getTournament("401850982");
+      expect(warnings).toEqual([]);
+      expect(t).toMatchObject({ status: "live", currentRound: 2 });
+      expect(t.leaderboard).toHaveLength(20);
+      // The first groups are out: 4 players on holes 1 and 2 of round 2, 16 still to tee off.
+      expect(t.leaderboard.filter((e) => e.state === "playing")).toHaveLength(4);
+      expect(t.leaderboard.every((e) => e.teeTime?.startsWith("2026-12-04"))).toBe(true);
+      const woods = t.leaderboard.find((e) => e.player.name === "Tiger Woods")!;
+      expect(woods).toMatchObject({ state: "playing", thru: 2 });
+      expect(woods.today).toBeDefined();
+      expect(woods.rounds[0]).not.toBeNull();
+      expect(woods.rounds[1]).toBeNull();
+      const scheffler = t.leaderboard.find((e) => e.player.id === "9478")!;
+      expect(scheffler).toMatchObject({ position: "T3", toPar: -5, strokes: 67, teeTime: "2026-12-04T17:14Z" });
+      // Round 2 is sent as 0 strokes, "-", before it starts: not a round played.
+      expect(scheffler.rounds).toEqual([{ strokes: 67, toPar: "-5" }, null, null, null]);
+      expect(scheffler.today).toBeUndefined();
+      expect(scheffler.thru).toBeUndefined();
+    });
+
     it("maps a final, with the cut, the winner's rounds and prize money, and those out of it last", async () => {
       const [austin] = await fixtureAdapter().adapter.getTournaments("2026-11-15");
       expect(austin).toMatchObject({
@@ -310,6 +338,10 @@ describe("PGA adapter", () => {
       const pre = await fixtureAdapter().adapter.getScorecard("401850982", "10140");
       expect(pre.rounds[0]).toMatchObject({ round: 1, holes: [], teeTime: "2026-12-03T17:19Z" });
       expect(pre.rounds[0].strokes).toBeUndefined();
+      const between = await fixtureAdapter().adapter.getScorecard("401850982", "9478");
+      expect(between.rounds[0]).toMatchObject({ round: 1, strokes: 67, toPar: "-5" });
+      expect(between.rounds[0].holes).toHaveLength(18);
+      expect(between.rounds[1]).toMatchObject({ round: 2, holes: [], teeTime: "2026-12-04T17:14Z" });
       const wd = await fixtureAdapter().adapter.getScorecard("401850980", "6017");
       expect(wd.rounds.map((r) => r.holes.length)).toEqual([18, 6, 0]);
     });

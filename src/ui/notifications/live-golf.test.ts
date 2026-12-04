@@ -68,6 +68,24 @@ describe("following golfers", () => {
     expect(hidden.lines[0].body).toBe("Thru 12 · score hidden");
   });
 
+  it("shows a favourite's place and score before their next round, as ESPN marks them scheduled again", () => {
+    const tee = new Date(now + 10 * 60_000).toISOString();
+    const between = scheffler({ state: "scheduled", position: "T3", toPar: -5, thru: undefined, teeTime: tee });
+    const before = followTournament(undefined, hero([between]), FAV, options);
+    expect(before.lines[0].body).toMatch(/^T3 · -5 · Tees off \d/);
+    expect(followTournament(undefined, hero([between]), FAV, { ...options, hidden: true }).lines[0].body).toMatch(
+      /^Tees off \d/,
+    );
+    const first = scheffler({
+      state: "scheduled",
+      position: undefined,
+      toPar: undefined,
+      thru: undefined,
+      teeTime: tee,
+    });
+    expect(followTournament(undefined, hero([first]), FAV, options).lines[0].body).toMatch(/^Tees off \d/);
+  });
+
   it("announces a finished round once, then stops following until the next tee time", () => {
     const before = followTournament(undefined, hero([scheffler()]), FAV, options).state;
     const done = scheffler({
