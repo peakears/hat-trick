@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LeaderboardEntry, Tournament } from "../../domain";
-import { followTarget, followTournament, tournamentFollowKey, tournamentsToFollow } from "./live-golf";
+import { FINISH_WAIT_MS, followTarget, followTournament, tournamentFollowKey, tournamentsToFollow } from "./live-golf";
 import { TRACK_LEAD_MS } from "./live-tracker";
 
 const now = Date.parse("2026-12-04T18:00:00Z");
@@ -119,5 +119,61 @@ describe("following golfers", () => {
       },
     ]);
     expect(cut.done).toBe(true);
+  });
+
+  it("waits quietly for the final result once a favourite has finished the last round", () => {
+    const four = [
+      { strokes: 68, toPar: "-4" },
+      { strokes: 66, toPar: "-6" },
+      { strokes: 67, toPar: "-5" },
+      { strokes: 65, toPar: "-7" },
+    ];
+    const playing = scheffler({ thru: 12, rounds: [...four.slice(0, 3), null] });
+    const before = followTournament(undefined, hero([playing]), FAV, options).state;
+    const done = scheffler({ state: "finished", position: "T3", toPar: -18, thru: 18, rounds: four });
+
+    const finished = followTournament(before, hero([done, other]), FAV, options);
+    expect(finished.alerts.map((a) => a.title)).toEqual(["Scottie Scheffler: 65 (-7) in round 4"]);
+    expect(finished).toMatchObject({ done: false, waiting: true });
+    expect(finished.lines).toEqual([
+      {
+        gameId: "pga:tournament:401850982",
+        title: "Scottie Scheffler · Hero World Challenge",
+        body: "T3 · -18 · round done · waiting for the finish",
+      },
+    ]);
+
+    const later = { ...options, now: now + 2 * 60 * 60_000 };
+    const still = followTournament(finished.state, hero([done, other]), FAV, later);
+    expect(still).toMatchObject({ done: false, waiting: true, alerts: [] });
+    expect(still.state.waitingSince).toBe(now);
+
+    const final = followTournament(still.state, hero([done], { status: "final" }), FAV, later);
+    expect(final.alerts).toEqual([
+      {
+        id: "pga:tournament:401850982:9478:final",
+        title: "Scottie Scheffler finishes T3",
+        body: "-18 · Hero World Challenge",
+      },
+    ]);
+    expect(final.done).toBe(true);
+
+    const tooLate = { ...options, now: now + FINISH_WAIT_MS + 60_000 };
+    expect(followTournament(still.state, hero([done, other]), FAV, tooLate)).toMatchObject({ done: true });
+  });
+
+  it("does not wait after an earlier round, after a missed cut, or on a first check", () => {
+    const done = scheffler({ state: "finished", thru: 18, rounds: [{ strokes: 68, toPar: "-4" }, null, null, null] });
+    const before = followTournament(undefined, hero([scheffler()]), FAV, options).state;
+    expect(followTournament(before, hero([done]), FAV, options)).toMatchObject({ done: true, waiting: false });
+    const cut = scheffler({
+      state: "cut",
+      position: undefined,
+      rounds: [{ strokes: 75, toPar: "+3" }, null, null, null],
+    });
+    expect(followTournament(before, hero([cut], { rounds: 1 }), FAV, options).done).toBe(true);
+    const four = Array.from({ length: 4 }, () => ({ strokes: 70, toPar: "-2" }));
+    const finished = scheffler({ state: "finished", thru: 18, rounds: four });
+    expect(followTournament(undefined, hero([finished]), FAV, options).done).toBe(true);
   });
 });

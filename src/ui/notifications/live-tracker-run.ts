@@ -19,7 +19,13 @@ import {
 } from "./live-tracker";
 import { liveTrackingAvailable, postAlert, registerLiveService, showOngoing, stopOngoing } from "./live-tracker-native";
 import type { Game, GameDetail, Tournament } from "../../domain";
-import { followTournament, tournamentFollowKey, tournamentsToFollow, type GolfFollowState } from "./live-golf";
+import {
+  FINISH_POLL_MS,
+  followTournament,
+  tournamentFollowKey,
+  tournamentsToFollow,
+  type GolfFollowState,
+} from "./live-golf";
 import { playerKey } from "../player/favorite-players";
 import type { SportsData } from "../../data";
 import { getServices } from "../data/sports-data-context";
@@ -178,9 +184,14 @@ async function runLoop(): Promise<void> {
         const key = tournamentFollowKey(t);
         if (!stoppedGames.has(key) && !followedTournaments.has(key)) followedTournaments.set(key, undefined);
       }
+      // Every check slows to FINISH_POLL_MS while all that is left is waiting for a tournament's final result.
+      let slow = followed.size === 0;
       for (const [key, previous] of followedTournaments) {
         const t = events.all.find((x) => tournamentFollowKey(x) === key);
-        if (!t) continue; // offline for now
+        if (!t) {
+          slow = false; // offline for now: try again soon
+          continue;
+        }
         const update = followTournament(previous, t, livePlayers(settings), {
           hidden: settings.spoilerShield,
           alerts: settings.goalAlerts && !inQuietHours(new Date(now), settings),
@@ -194,11 +205,14 @@ async function runLoop(): Promise<void> {
         }
         if (update.done) followedTournaments.delete(key);
         else lines.push(...update.lines);
+        if (!update.done && !update.waiting) slow = false;
       }
 
       if (followed.size === 0 && followedTournaments.size === 0) break;
       if (lines.length > 0) await showOngoing(ongoingSummary(lines)).catch(() => {});
-      await waiter.sleep(TRACK_POLL_MS);
+      const wait = slow ? FINISH_POLL_MS : TRACK_POLL_MS;
+      if (slow) keepAwake(wait + KEEP_AWAKE_MS); // the renewal at the top lasts only one short wait
+      await waiter.sleep(wait);
     }
   } finally {
     followed.clear();

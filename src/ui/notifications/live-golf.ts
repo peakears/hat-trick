@@ -1,6 +1,8 @@
 // Pure rules for following favourite players' rounds in the live score notification (golf, #167): which tournaments
 // to follow, the ongoing notification's lines, the alerts (a finished round, a missed cut, the final result), and when
-// to stop. The loop that runs them is live-tracker-run.ts, beside team sports' games. Tested in live-golf.test.ts.
+// to stop. Once favourites have finished the last round, it waits quietly for the tournament to end, so the final
+// result can be announced (FINISH_POLL_MS, at most FINISH_WAIT_MS). The cut is not waited for: it is often hours after
+// an early round ends. The loop that runs them is live-tracker-run.ts, beside team sports' games. Tested in live-golf.test.ts.
 import type { LeaderboardEntry, LeagueId, Tournament } from "../../domain";
 import { toParLabel } from "../tournament/tournament";
 import { timeLabel } from "../common/format";
@@ -41,9 +43,29 @@ export function tournamentsToFollow(tournaments: readonly Tournament[], favorite
   return tournaments.filter((t) => t.status !== "final" && favoritesIn(t, favorites).some((e) => active(e, now)));
 }
 
-/** What the tracker remembers about a followed tournament between checks: each favourite's rounds done and state. */
+/** How often a tournament is checked while only waiting for its final result: nothing there is urgent. */
+export const FINISH_POLL_MS = 5 * 60_000;
+/** How long after the favourites finish the last round the final result is waited for (playoffs, late groups). */
+export const FINISH_WAIT_MS = 3 * 60 * 60_000;
+
+function roundsDone(e: LeaderboardEntry): number {
+  return e.rounds.filter((r) => r !== null).length;
+}
+
+/** Done with the tournament's last round and still in it (not cut or withdrawn): waiting for the others. */
+function finishedLastRound(e: LeaderboardEntry, t: Tournament): boolean {
+  if (e.state !== "finished" && e.state !== "playing") return false;
+  return roundsDone(e) >= t.rounds && (e.state === "finished" || (e.thru ?? 0) >= 18);
+}
+
+/**
+ * What the tracker remembers about a followed tournament between checks: each favourite's rounds done and state, the
+ * tournament's status, and since when it has only been waiting for the final result.
+ */
 export interface GolfFollowState {
   players: Record<string, { rounds: number; state: LeaderboardEntry["state"] }>;
+  status?: Tournament["status"];
+  waitingSince?: number;
 }
 
 export interface GolfFollowOptions {
@@ -61,6 +83,8 @@ export interface GolfFollowUpdate {
   alerts: Alert[];
   /** No favourite is on the course or about to tee off, or the tournament is over: stop following it. */
   done: boolean;
+  /** Only waiting for the final result: the loop may check every FINISH_POLL_MS instead of every 30 s. */
+  waiting: boolean;
 }
 
 /** "S. Scheffler" for the ongoing notification's short lines. */
@@ -92,14 +116,16 @@ export function followTournament(
 ): GolfFollowUpdate {
   const key = tournamentFollowKey(t);
   const entries = favoritesIn(t, favorites);
-  const state: GolfFollowState = { players: {} };
+  const state: GolfFollowState = { players: {}, status: t.status };
   const alerts: Alert[] = [];
+  const justFinal = t.status === "final" && previous !== undefined && previous.status !== "final";
   for (const e of entries) {
-    const rounds = e.rounds.filter((r) => r !== null).length;
+    const rounds = roundsDone(e);
     state.players[e.player.id] = { rounds, state: e.state };
     const before = previous?.players[e.player.id];
     if (!before || !options.alerts || options.hidden) continue;
-    if (t.status === "final" && rounds > before.rounds && e.position) {
+    // The final result replaces the last round's alert when both come in one check.
+    if (justFinal && e.position && finishedLastRound(e, t)) {
       const won = e.position === "1";
       alerts.push({
         id: `${key}:${e.player.id}:final`,
@@ -125,11 +151,23 @@ export function followTournament(
       });
     }
   }
-  const followed = entries.filter((e) => active(e, options.now));
+  const over = t.status === "final" || t.status === "postponed";
+  let followed = entries.filter((e) => active(e, options.now));
+  let waiting = false;
+  if (!over && followed.length === 0) {
+    const finished = entries.filter((e) => finishedLastRound(e, t));
+    const since = previous?.waitingSince ?? options.now;
+    // Only a follow already running waits (the first check has no previous), and not past FINISH_WAIT_MS.
+    if (previous && finished.length > 0 && options.now - since <= FINISH_WAIT_MS) {
+      followed = finished;
+      waiting = true;
+      state.waitingSince = since;
+    }
+  }
   const lines = followed.map((e) => ({
     gameId: key,
     title: entries.length === 1 || followed.length === 1 ? `${e.player.name} · ${t.name}` : shortName(e.player.name),
-    body: lineFor(e, options.hidden),
+    body: waiting ? `${lineFor(e, options.hidden)} · waiting for the finish` : lineFor(e, options.hidden),
   }));
-  return { state, lines, alerts, done: t.status === "final" || t.status === "postponed" || followed.length === 0 };
+  return { state, lines, alerts, done: over || followed.length === 0, waiting };
 }
