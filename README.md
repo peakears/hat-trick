@@ -10,7 +10,12 @@ A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL
 
 Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host.
 
-<!-- TODO: screenshots row (docs/screenshots/), once the logo question is settled -->
+<p align="center">
+  <img src="docs/screenshots/scores.png" width="200" alt="Scores: your teams first, then live NHL games with each period's score, the top performer and the TV channel">
+  <img src="docs/screenshots/game-page.png" width="200" alt="A live NHL game page: the score, clock, shots, arena, TV channel, each period's score and the play-by-play">
+  <img src="docs/screenshots/standings.png" width="200" alt="NBA standings by division, with games played, wins, losses, win percentage, games behind and streak">
+  <img src="docs/screenshots/leaders.png" width="200" alt="NFL stat leaders: passing yards and passing touchdowns, the leader shown large and the rest with bars">
+</p>
 
 ## Why Hat Trick?
 
