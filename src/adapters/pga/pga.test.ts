@@ -10,7 +10,7 @@ import { eventsOn, holeResult, parseToPar, toParText } from "./mappers";
 // Challenge (401850982, 20 players, no cut) before round 1 and about an hour into it, and the Austin Championship
 // (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals. On 2026-12-04, the Hero between rounds 1
 // and 2 (the first four players on holes 1 and 2, the rest waiting); on 2026-12-05, after round 2's play was complete,
-// and the DP World Tour's Australian Open with its cut made; on 2026-12-05 during round 3, with a withdrawal. All four are swapped in by the tests that use them.
+// and the DP World Tour's Australian Open with its cut made; on 2026-12-05 during round 3, with a withdrawal, and later with 7 players done with round 3. All five are swapped in by the tests that use them.
 const FIXTURES: [RegExp, string][] = [
   [/\/scoreboard\?dates=20260101$/, "scoreboard-20260101.json"], // the 2026 season's calendar, no event
   [/\/leaderboard\?league=pga&event=401850982$/, "leaderboard-401850982-live.json"],
@@ -319,6 +319,41 @@ describe("PGA adapter", () => {
       expect(t.leaderboard.filter((e) => e.state === "playing").map((e) => e.thru)).toEqual([2, 2, 2]);
       const card = await adapter.getScorecard("401850982", "4848");
       expect(card.rounds.map((r) => r.holes.length)).toEqual([18, 18, 0]);
+    });
+
+    it("maps a round in progress after round 1: those done with it finished, the rest on the course", async () => {
+      // 2026-12-05 20:30 UTC: 7 players done with round 3 ("F", thru 18, no round 4 tee time yet), 12 on holes 11-16.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("event=401850982")) Object.assign(body, loadFixture("leaderboard-401850982-round3-live.json"));
+        if (url.includes("playersummary?player=11378")) {
+          Object.assign(body, loadFixture("playersummary-401850982-11378-round3.json"));
+        }
+      });
+      const t = await adapter.getTournament("401850982");
+      expect(warnings).toEqual([]);
+      expect(t).toMatchObject({ status: "live", currentRound: 3 });
+      expect(t.leaderboard.filter((e) => e.state === "finished")).toHaveLength(7);
+      const macintyre = t.leaderboard.find((e) => e.player.id === "11378")!;
+      expect(macintyre).toMatchObject({ state: "finished", position: "18", toPar: 3, today: "+1", thru: 18 });
+      expect(macintyre.teeTime).toBeUndefined();
+      expect(macintyre.rounds).toEqual([
+        { strokes: 71, toPar: "-1" },
+        { strokes: 75, toPar: "+3" },
+        { strokes: 73, toPar: "+1" },
+        null,
+      ]);
+      expect(macintyre.strokes).toBe(219);
+      // ESPN's score.value (134) leaves out the round in progress; the rounds' strokes do not.
+      const scheffler = t.leaderboard.find((e) => e.player.id === "9478")!;
+      expect(scheffler).toMatchObject({ state: "playing", toPar: -14, today: "-4", thru: 11, strokes: 175 });
+      expect(scheffler.rounds.slice(2)).toEqual([null, null]);
+      const card = await adapter.getScorecard("401850982", "11378");
+      expect(card.rounds.map((r) => [r.strokes, r.holes.length])).toEqual([
+        [71, 18],
+        [75, 18],
+        [73, 18],
+        [undefined, 0],
+      ]);
     });
 
     it("maps a final, with the cut, the winner's rounds and prize money, and those out of it last", async () => {

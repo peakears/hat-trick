@@ -83,6 +83,15 @@ function athlete(a: {
 
 const OUT: readonly EntryState[] = ["cut", "withdrawn", "disqualified"];
 
+/**
+ * Strokes so far, from the rounds: `score.value` leaves out the round in progress after round 1 (134 for Scheffler,
+ * 41 strokes into round 3 after 67 and 67), as its `displayValue` lags the total to par.
+ */
+function totalStrokes(c: RawCompetitor): number | undefined {
+  const total = (c.linescores ?? []).reduce((sum, l) => sum + (l.value && l.value > 0 ? l.value : 0), 0);
+  return total > 0 ? total : undefined;
+}
+
 function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
   const state = entryState(c);
   const period = c.status.period;
@@ -119,7 +128,7 @@ function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
     teeTime: onCourse ? c.status.teeTime : undefined,
     startHole: onCourse ? c.status.startHole : undefined,
     rounds: slots,
-    strokes: started && c.score.value ? c.score.value : undefined,
+    strokes: started ? totalStrokes(c) : undefined,
     movement: c.movement ? c.movement : undefined,
     earnings: earnings && earnings.startsWith("$") ? earnings : undefined,
   });
