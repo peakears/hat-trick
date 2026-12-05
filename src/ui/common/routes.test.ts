@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxScoreRoute, gameRoute, playerRoute, playsRoute, routeLeague, teamRoute } from "./routes";
+import { boxScoreRoute, gameRoute, playerRoute, playsRoute, routeLeague, teamNewsRoute, teamRoute } from "./routes";
 
 describe("routeLeague", () => {
   it("is the link's league when the app has it", () => {
@@ -29,6 +29,10 @@ describe("routes", () => {
     expect(teamRoute({ id: "DEN", league: "nba" })).toEqual({
       pathname: "/team/[id]",
       params: { id: "DEN", league: "nba" },
+    });
+    expect(teamNewsRoute({ id: "TOR", league: "nhl" })).toEqual({
+      pathname: "/team/[id]/news",
+      params: { id: "TOR", league: "nhl" },
     });
   });
 });

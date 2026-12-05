@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { articleKey, headlineWords, mergeNews, sameStory } from "./merge";
@@ -7,12 +7,16 @@ import { NEWS_SOURCES, newsSourcesFor } from "./sources";
 import type { NewsItem, NewsSource } from "./types";
 import { decodeEntities, element, parseXml, textOf } from "./xml";
 
-// Each feed recorded on 2026-12-04 around 11:30 pm Eastern, article text removed (see sources.ts).
-const FIXTURES: Record<string, string> = Object.fromEntries(NEWS_SOURCES.map((s) => [s.id, `${s.id}-2026-12-04.xml`]));
+// The league outlets' feeds, recorded on 2026-12-04 around 11:30 pm Eastern, article text removed (see sources.ts).
+const LEAGUE_SOURCES = newsSourcesFor("nhl");
 const RECORDED = Date.UTC(2026, 11, 5, 4, 30);
 
+/** The recorded feed for source `id` (`<id>-<recording date>.xml`). */
 function fixture(id: string): string {
-  return readFileSync(join(__dirname, "__fixtures__", FIXTURES[id]!), "utf8");
+  const dir = join(__dirname, "__fixtures__");
+  const file = readdirSync(dir).find((f) => f.startsWith(`${id}-`) && f.endsWith(".xml"));
+  if (!file) throw new Error(`No fixture for ${id}`);
+  return readFileSync(join(dir, file), "utf8");
 }
 
 function source(id: string): NewsSource {
@@ -20,7 +24,7 @@ function source(id: string): NewsSource {
 }
 
 function allItems(now = RECORDED): NewsItem[] {
-  return NEWS_SOURCES.flatMap((s) => parseFeed(fixture(s.id), s, now).items);
+  return LEAGUE_SOURCES.flatMap((s) => parseFeed(fixture(s.id), s, now).items);
 }
 
 describe("parseXml", () => {
@@ -86,7 +90,7 @@ describe("links", () => {
 
 describe("parseFeed", () => {
   it("reads every recorded feed, each link on the outlet's site, nothing older than three days", () => {
-    for (const s of NEWS_SOURCES) {
+    for (const s of LEAGUE_SOURCES) {
       const { items, invalid } = parseFeed(fixture(s.id), s, RECORDED);
       expect(items.length, s.id).toBeGreaterThan(5);
       expect(invalid, s.id).toBe(0);
@@ -207,7 +211,14 @@ describe("mergeNews", () => {
 
 describe("sources", () => {
   it("lists the NHL's outlets and none yet for leagues without", () => {
-    expect(newsSourcesFor("nhl").map((s) => s.id)).toEqual(Object.keys(FIXTURES));
+    expect(newsSourcesFor("nhl").map((s) => s.id)).toEqual([
+      "dailyfaceoff",
+      "yahoo",
+      "sportsnet",
+      "espn",
+      "hockeynews",
+      "hockeywriters",
+    ]);
     expect(newsSourcesFor("nba")).toEqual([]);
     for (const s of NEWS_SOURCES) expect(isArticleUrl(s.url), s.id).toBe(true);
   });

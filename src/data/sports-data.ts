@@ -26,7 +26,7 @@ import type {
 } from "../domain";
 import { adapterSupports } from "../domain";
 import type { NewsProvider } from "../news/reader";
-import type { NewsStory } from "../news/types";
+import type { NewsItem, NewsStory } from "../news/types";
 import type { AdapterRegistry } from "../registry";
 import { FRESHNESS, gameDetailFreshness, gameFreshness, scoresFreshness, teamFreshness } from "./freshness";
 import type { DiagnosticsLog, NewLogEntry } from "./diagnostics";
@@ -249,6 +249,29 @@ export class SportsData {
         league,
         key: `${league}:news`,
         load: (o) => (news ? news.read(league, o) : Promise.resolve([])),
+        freshFor: () => FRESHNESS.news,
+      },
+      options,
+    );
+  }
+
+  /** Whether `teamId` has a feed of its own (a team site); its page shows the league's stories about it either way. */
+  hasTeamNews(league: LeagueId, teamId: string): boolean {
+    return this.news?.hasTeamNews(league, teamId) ?? false;
+  }
+
+  /**
+   * The headlines of some teams' own feeds (src/news/team.ts merges them with the league's stories). One entry per
+   * set of teams, so a team page and Your teams with the same favourite share it; teams without a feed are left out.
+   */
+  getTeamFeeds(league: LeagueId, teamIds: readonly string[], options?: FetchOptions): Promise<Fetched<NewsItem[]>> {
+    const news = this.news;
+    const ids = teamIds.filter((id) => this.hasTeamNews(league, id)).sort();
+    return this.get(
+      {
+        league,
+        key: `${league}:news:teams:${ids.join(",")}`,
+        load: (o) => (news && ids.length > 0 ? news.readTeams(league, ids, o) : Promise.resolve([])),
         freshFor: () => FRESHNESS.news,
       },
       options,
