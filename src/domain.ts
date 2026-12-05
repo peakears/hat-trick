@@ -271,10 +271,25 @@ export interface Play {
   awayScore?: number;
 }
 
+/** Something each team has a count of per period, worded by the adapter: hockey's "Shots on goal". */
+export interface PeriodTally {
+  label: string;
+  /**
+   * Every regulation period, those not played yet with null counts (shown as "-"), then each overtime played, as for
+   * `Game.periods`. A shootout is not a period here.
+   */
+  periods: PeriodScore[];
+  /** The whole game so far. */
+  away: number;
+  home: number;
+}
+
 /** A game's plays, in the order they happened, with the game they belong to (for its state and score). */
 export interface GamePlays {
   game: Game;
   plays: Play[];
+  /** Counts per period worked out from the plays, in display order. Absent when the league has none. */
+  periodTallies?: PeriodTally[];
 }
 
 // ---------- Team page ----------
