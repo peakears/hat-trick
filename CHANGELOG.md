@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.14.0](https://github.com/peakears/hat-trick/compare/v1.13.0...v1.14.0) (2026-12-05)
+
+
+### Features
+
+* **game:** shootout card with each round's shooters, the winner and videos ([#184](https://github.com/peakears/hat-trick/issues/184)) ([95eccb6](https://github.com/peakears/hat-trick/commit/95eccb6498b279cefd30538719521b1abcbaebad))
+* **game:** shots on goal by period on the NHL game page ([#183](https://github.com/peakears/hat-trick/issues/183)) ([2c051d5](https://github.com/peakears/hat-trick/commit/2c051d58cce461ed8baf7b184a85df232328056a)), closes [#58](https://github.com/peakears/hat-trick/issues/58)
+* **settings:** open Settings from a gear in the league bar instead of a tab ([#188](https://github.com/peakears/hat-trick/issues/188)) ([f27f40d](https://github.com/peakears/hat-trick/commit/f27f40db109cc5b09baa4bc4fde35f1e9fa83d9f))
+
 ## [1.13.0](https://github.com/peakears/hat-trick/compare/v1.12.0...v1.13.0) (2026-12-03)
 
 
