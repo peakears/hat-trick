@@ -22,6 +22,23 @@ export function otherOutlets(story: NewsStory): string[] {
   return names;
 }
 
+/** A story at least this many outlets have is a big story: its row shows a photo. */
+export const BIG_STORY_OUTLETS = 3;
+
+/** Whether `story` is carried by `BIG_STORY_OUTLETS` or more outlets. */
+export function isBigStory(story: NewsStory): boolean {
+  return 1 + otherOutlets(story).length >= BIG_STORY_OUTLETS;
+}
+
+/**
+ * The photo a big story's row shows: the lead outlet's, else the first other outlet's that has one (ESPN and Yahoo
+ * send none, so a story they lead borrows another outlet's). Undefined for a smaller story or one with no photo.
+ */
+export function storyImage(story: NewsStory): string | undefined {
+  if (!isBigStory(story)) return undefined;
+  return story.lead.image ?? story.also.find((item) => item.image)?.image;
+}
+
 /** The line under a story several outlets have: "Also ESPN, Daily Faceoff +1". Undefined for a lone outlet. */
 export function alsoLine(story: NewsStory, shown = 2): string | undefined {
   const others = otherOutlets(story);

@@ -1,5 +1,5 @@
 // News: headlines from a curated list of outlets' RSS and Atom feeds (sources.ts), merged on the phone. Not from a
-// league's API, so it sits beside the adapters rather than in one. Headline, outlet and link only: never article text.
+// league's API, so it sits beside the adapters rather than in one. Headline, outlet, link and photo only: never article text.
 import type { LeagueId } from "../domain";
 
 /** One outlet's feed, in the curated list. */
@@ -29,6 +29,11 @@ export interface NewsItem {
   publishedAt: string;
   sourceId: string;
   sourceName: string;
+  /**
+   * The photo the feed gives with the headline, a whole https:// URL on the outlet's image server (best effort: left
+   * out when there is none, it is not https, or the feed says it is too big to load on mobile data).
+   */
+  image?: string;
 }
 
 /** A story: one headline, or the same story from several outlets shown as one row. */
