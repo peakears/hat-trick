@@ -40,6 +40,26 @@
         }
       ],
       [
+        "react-native-android-widget",
+        {
+          "fonts": ["./node_modules/@expo-google-fonts/barlow-semi-condensed/700Bold/BarlowSemiCondensed_700Bold.ttf"],
+          "widgets": [
+            {
+              "name": "TeamScore",
+              "label": "Team score",
+              "description": "A team's live score, next game or last result",
+              "minWidth": "250dp",
+              "minHeight": "40dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal",
+              "widgetFeatures": "reconfigurable",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ],
+      [
         "react-native-notify-kit",
         {
           "android": {

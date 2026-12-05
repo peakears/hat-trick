@@ -21,6 +21,7 @@ import { liveTrackingAvailable, postAlert, registerLiveService, showOngoing, sto
 import type { Game, GameDetail } from "../../domain";
 import type { SportsData } from "../../data";
 import { getServices } from "../data/sports-data-context";
+import { refreshWidgets } from "../widget/widget-native";
 import { leaguesWithFavorites } from "../team/favorites";
 import { favoritesWithAlert } from "./team-alerts";
 import { createWaiter, KEEP_AWAKE_MS } from "./live-wait";
@@ -144,6 +145,8 @@ async function runLoop(): Promise<void> {
         else if (update.ongoing) lines.push({ gameId: key, ...update.ongoing });
       }
 
+      // The home screen widgets read the scores this check just loaded.
+      await refreshWidgets();
       if (followed.size === 0) break;
       if (lines.length > 0) await showOngoing(ongoingSummary(lines)).catch(() => {});
       await waiter.sleep(TRACK_POLL_MS);
