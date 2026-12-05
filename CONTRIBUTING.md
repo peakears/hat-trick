@@ -34,10 +34,47 @@ The NHL, the NBA and the NFL need no API key or signup. Leagues added later may 
 
 ## How it works
 
-Data flows up through layers, and only the bottom layer knows any league's raw API format:
+Data flows up through layers, and only the league adapters know any league's raw API format:
 
-```
-league adapters -> domain model -> on-device cache -> app UI
+```mermaid
+flowchart BT
+    subgraph sources["Public APIs"]
+        direction LR
+        nhlapi["NHL API<br/>api-web.nhle.com"]
+        espnapi["ESPN site API"]
+    end
+
+    subgraph adapters["League adapters · the only code that knows raw API shapes"]
+        direction LR
+        nhl["<b>src/adapters/nhl/</b><br/>fetch → validate (zod) → map"]
+        espn["<b>src/adapters/espn/</b><br/>shared fetch and validation"]
+        nba["<b>src/adapters/nba/</b><br/>map"]
+        nfl["<b>src/adapters/nfl/</b><br/>map"]
+        espn --> nba
+        espn --> nfl
+    end
+
+    domain["<b>src/domain.ts</b><br/>league-agnostic types and the LeagueAdapter contract<br/><i>every adapter passes src/contract/</i>"]
+
+    data["<b>src/data/ · SportsData</b><br/>cache-first reads, freshness, offline fallback,<br/>diagnostics log"]
+    store[("AsyncStorage<br/>cached data")]
+
+    ui["<b>src/ui/</b><br/>usePolled, pure screen logic, components"]
+    app["<b>app/</b><br/>screens (Expo Router)"]
+
+    nhlapi --> nhl
+    espnapi --> espn
+    nhl --> domain
+    nba --> domain
+    nfl --> domain
+    domain --> data
+    data <--> store
+    data --> ui --> app
+
+    classDef ext fill:#1f6feb22,stroke:#1f6feb,stroke-width:1.5px
+    class nhlapi,espnapi ext
+    style adapters fill:#a371f718,stroke:#a371f7,stroke-width:1.5px
+    style sources fill:none,stroke:#1f6feb,stroke-dasharray:4 3
 ```
 
 - `src/domain.ts`: league-agnostic types and the `LeagueAdapter` contract
@@ -86,7 +123,7 @@ Each league is an adapter: a folder that turns one data source into the app's ow
 - **Reachable from the phone itself:** the app has no server, so every request goes straight from the device to the source.
 - **No key, if possible.** If the source needs one, users enter their own in Settings and it is stored with `expo-secure-store`. Never commit a key, and the app must still work for every other league without one.
 - **Enough for the three required screens:** a day's scores, standings and stat leaders. Game, team and player pages are optional.
-- Add the source's hosts to the [Privacy](README.md#privacy) section, and to the network rule in `CLAUDE.md`.
+- Add the source's hosts to the [Privacy](README.md#privacy) section (text and diagram), to the diagram in [How it works](#how-it-works), and to the network rule in `CLAUDE.md`.
 
 ### 2. Record fixtures
 

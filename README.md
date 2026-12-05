@@ -60,6 +60,27 @@ Android may warn that the app is from an unknown developer, because it is not fr
 
 ## Privacy
 
+```mermaid
+flowchart TB
+    subgraph phone["📱 Your phone: everything runs here"]
+        direction LR
+        app["<b>Hat Trick</b><br/>scores, standings, leaders,<br/>game, team and player pages"]
+        cache[("Cache and settings")]
+        notify["Reminders and<br/>live score notification"]
+        cache <--> app --> notify
+    end
+
+    phone -- "scores and stats" --> nhl["<b>NHL public API</b><br/>NHL data, logos, photos"]
+    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA and NFL data,<br/>logos, photos"]
+    phone -. "update check,<br/>once a day at most" .-> gh["<b>GitHub Releases</b><br/>new versions of the app"]
+
+    classDef ext fill:#1f6feb22,stroke:#1f6feb,stroke-width:1.5px
+    classDef box stroke-width:1.5px
+    class nhl,espn,gh ext
+    class app,cache,notify box
+    style phone fill:#2ea04318,stroke:#2ea043,stroke-width:1.5px
+```
+
 No account, no ads, no analytics and no tracking. Your settings, favourite teams, cached scores and the diagnostics log stay on your phone (the log leaves it only if you share it).
 
 The app connects to only three places:
