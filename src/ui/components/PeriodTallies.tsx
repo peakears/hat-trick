@@ -56,13 +56,14 @@ function TallyTable({ tally, game }: { tally: PeriodTally; game: Game }) {
 }
 
 const styles = StyleSheet.create({
+  // The same spacing as the goal and penalty summaries around it.
   card: {
     borderRadius: 12,
     marginHorizontal: 12,
     marginTop: 8,
-    paddingTop: 12,
-    paddingBottom: 6,
+    marginBottom: 4,
+    paddingVertical: 6,
     paddingHorizontal: 12,
   },
-  title: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", paddingBottom: 2 },
+  title: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", paddingVertical: 6 },
 });
