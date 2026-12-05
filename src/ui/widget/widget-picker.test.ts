@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Standings, Team } from "../../domain";
-import { favoriteTeamList, leagueTeams, startLeague } from "./widget-picker";
+import { favoriteTeamList, leagueTeams, startLeague, widgetLeagues } from "./widget-picker";
 
 const team = (league: "nhl" | "nba", id: string, name: string): Team => ({ id, league, name, abbrev: id });
 const row = (t: Team, divisionName: string) => ({ team: t, divisionName, conferenceName: "East" }) as never;
@@ -21,6 +21,12 @@ const nhl: Standings = {
 };
 
 describe("widget picker", () => {
+  it("offers only leagues with team pages, so golf never shows up", () => {
+    const teams = new Set(["nhl", "nfl"]);
+    // "pga" stands for a league without teams.
+    expect(widgetLeagues(["nhl", "pga", "nfl"], (l) => teams.has(l))).toEqual(["nhl", "nfl"]);
+  });
+
   it("lists a league's teams A to Z across its divisions", () => {
     expect(leagueTeams(nhl).map((t) => t.id)).toEqual(["BOS", "NYR", "TOR"]);
     expect(leagueTeams(undefined)).toEqual([]);

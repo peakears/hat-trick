@@ -10,7 +10,7 @@ import { SettingsProvider, useSettings } from "../settings/settings-context";
 import { DIVIDER, useColors } from "../theme/theme";
 import { drawWidget } from "./widget-native";
 import { setWidgetTeam } from "./widget-store";
-import { favoriteTeamList, leagueTeams, startLeague } from "./widget-picker";
+import { favoriteTeamList, leagueTeams, startLeague, widgetLeagues } from "./widget-picker";
 
 /**
  * The team picker Android opens when the widget is added, and again from the widget's long-press menu. Its own
@@ -32,7 +32,7 @@ function Picker({ widgetInfo, renderWidget, setResult }: WidgetConfigurationScre
   const colors = useColors();
   const { settings } = useSettings();
   const { data, store } = getServices();
-  const leagues = data.leagues().filter((l) => data.supports(l, "team"));
+  const leagues = widgetLeagues(data.leagues(), (l, f) => data.supports(l, f));
   const [picked, setPicked] = useState<LeagueId>();
   const [teams, setTeams] = useState<Partial<Record<LeagueId, Team[]>>>({});
   const [failed, setFailed] = useState<LeagueId[]>([]);

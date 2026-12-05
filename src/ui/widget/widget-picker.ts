@@ -3,6 +3,17 @@ import type { LeagueId, Standings, Team } from "../../domain";
 import { teamsByDivision } from "../settings/onboarding";
 import { favoriteLeague, favoritesFor } from "../team/favorites";
 
+/**
+ * The leagues a team widget can follow: those with team pages, as the widget shows a team's games. A league without
+ * teams (golf) never has them, so it is never offered; a widget for it would be a different widget.
+ */
+export function widgetLeagues(
+  leagues: readonly LeagueId[],
+  supports: (league: LeagueId, feature: "team") => boolean,
+): LeagueId[] {
+  return leagues.filter((l) => supports(l, "team"));
+}
+
 /** A league's teams A to Z, from its standings (the Standings tab's cache entry). Empty until they load. */
 export function leagueTeams(standings: Standings | undefined): Team[] {
   return teamsByDivision(standings)
