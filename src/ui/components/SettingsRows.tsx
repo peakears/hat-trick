@@ -8,7 +8,7 @@ import type { ThemePreference } from "../settings/settings";
 import { useSettings } from "../settings/settings-context";
 import { useColors, useScheme, DIVIDER } from "../theme/theme";
 
-/** Controls shared by the Settings tab and first-run setup, so a choice looks the same in both. */
+/** Controls shared by Settings and first-run setup, so a choice looks the same in both. */
 
 export const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
   { value: "system", label: "System" },
