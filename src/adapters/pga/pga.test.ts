@@ -9,7 +9,8 @@ import { eventsOn, holeResult, parseToPar, toParText } from "./mappers";
 // Recorded from ESPN on 2026-12-03, trimmed of fields the adapter does not read (see CLAUDE.md): the Hero World
 // Challenge (401850982, 20 players, no cut) before round 1 and about an hour into it, and the Austin Championship
 // (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals. On 2026-12-04, the Hero between rounds 1
-// and 2 (the first four players on holes 1 and 2, the rest waiting), swapped in by the tests that use it.
+// and 2 (the first four players on holes 1 and 2, the rest waiting); on 2026-12-05, after round 2's play was complete,
+// and the DP World Tour's Australian Open with its cut made. All three are swapped in by the tests that use them.
 const FIXTURES: [RegExp, string][] = [
   [/\/scoreboard\?dates=20260101$/, "scoreboard-20260101.json"], // the 2026 season's calendar, no event
   [/\/leaderboard\?league=pga&event=401850982$/, "leaderboard-401850982-live.json"],
@@ -250,6 +251,49 @@ describe("PGA adapter", () => {
       expect(scheffler.rounds).toEqual([{ strokes: 67, toPar: "-5" }, null, null, null]);
       expect(scheffler.today).toBeUndefined();
       expect(scheffler.thru).toBeUndefined();
+    });
+
+    it("keeps a tournament live overnight once a round's play is complete, players set for the next round", async () => {
+      // ESPN marks the competition "post" (Round 2 - Play Complete) but the event stays in progress.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("event=401850982")) {
+          Object.assign(body, loadFixture("leaderboard-401850982-round2-complete.json"));
+        }
+      });
+      const t = await adapter.getTournament("401850982");
+      expect(warnings).toEqual([]);
+      expect(t).toMatchObject({ status: "live", currentRound: 2, detail: "Round 2 - Play Complete" });
+      expect(t.cut).toBeUndefined(); // the Hero has no cut
+      expect(t.leaderboard.every((e) => e.state === "scheduled" && e.teeTime?.startsWith("2026-12-05"))).toBe(true);
+      expect(t.leaderboard[0]).toMatchObject({
+        player: { name: "Scottie Scheffler" },
+        position: "1",
+        toPar: -10,
+        teeTime: "2026-12-05T17:55Z",
+        rounds: [{ strokes: 67, toPar: "-5" }, { strokes: 67, toPar: "-5" }, null, null],
+      });
+    });
+
+    it("shows the cut as soon as players are marked as having missed it, before the next round starts", async () => {
+      // The DP World Tour's Australian Open on 2026-12-05 (the same API, league=eur): round 2 complete, 72 of 156
+      // made the cut at +2. Trimmed to the top 5, both sides of the cut line and the last two.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("event=401850982")) Object.assign(body, loadFixture("leaderboard-eur-401921632-cut.json"));
+      });
+      const t = await adapter.getTournament("401850982");
+      expect(warnings).toEqual([]);
+      expect(t).toMatchObject({ status: "live", currentRound: 2, cut: { round: 2, score: "+2", count: 72 } });
+      const out = t.leaderboard.filter((e) => e.state === "cut");
+      expect(out).toHaveLength(5);
+      expect(t.leaderboard.slice(-5)).toEqual(out); // below everyone still in it
+      expect(out[0]).toMatchObject({
+        toPar: 3,
+        rounds: [{ strokes: 78, toPar: "+7" }, { strokes: 67, toPar: "-4" }, null, null],
+      });
+      expect(out[0].position).toBeUndefined();
+      expect(out[0].teeTime).toBeUndefined();
+      const lastIn = t.leaderboard[7];
+      expect(lastIn).toMatchObject({ state: "scheduled", position: "T63", toPar: 2 });
     });
 
     it("maps a final, with the cut, the winner's rounds and prize money, and those out of it last", async () => {

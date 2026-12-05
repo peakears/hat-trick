@@ -141,11 +141,14 @@ export function mapTournament(raw: RawLeaderboard): Tournament {
     ...entries.filter((e) => OUT.includes(e.state)),
   ];
   const course = event.courses?.find((c) => c.host) ?? event.courses?.[0];
-  // The cut is shown once it is made: after its round.
+  // The cut is shown once it is made: after its round, or as soon as players are marked as having missed it (the
+  // round stays current overnight, "Round 2 - Play Complete", until the next one starts).
   const cutMade =
     t?.cutRound !== undefined &&
     t.cutRound > 0 &&
-    (status === "final" || (currentRound !== undefined && currentRound > t.cutRound));
+    (status === "final" ||
+      (currentRound !== undefined && currentRound > t.cutRound) ||
+      entries.some((e) => e.state === "cut"));
   return compact({
     id: event.id,
     league: LEAGUE,

@@ -9,7 +9,7 @@ Golf is the first league that is not two teams playing a game: a tournament has 
 ## Which endpoint has what
 
 - `site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=<year>0101`: **only for the season calendar**, `leagues[0].calendar[]` (`id`, `label`, `startDate`, `endDate`: "2026-12-03T08:00Z" to "2026-12-06T08:00Z", the date part is the day, both inclusive). January 1 has no event, so the answer is about 12 KB. A day of a tournament returns every player's every hole (`?dates=20261115`: 120 players, 700 KB), and a whole year (`?dates=2026`) is 31 MB: never ask for either. 49 events in 2026 (The Sentry, January 8, to Q-School, December 10 to 13), including unofficial ones (the Hero World Challenge, no FedEx points). The 2027 calendar has 37 events so far. Kept in memory for 6 hours (`CALENDAR_TTL_MS`); events overlap in an opposite-field week, so a day can have two.
-- `site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard?league=pga&event=<id>`: the leaderboard, **no holes**. 36 KB for 20 players, 230 KB for 120. Without `event` it is the current one. `events[0]`: `name`, `date` and `endDate` (midnight ET of the first and last day), `displayPurse`, `status.type.state`, `tournament` (`numberOfRounds`, `cutRound` (0: no cut), `cutScore`, `cutCount`, `major`), `courses[]` (`name`, `shotsToPar` par, `host`, the holes' pars and yards, not read), `defendingChampion.athlete`. `competitions[0].status` (`period`, the round on, 0 before the start; `type.detail` "Round 1 - In Progress", "Final", "December 3 - 6" before). `competitors[]`:
+- `site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard?league=pga&event=<id>`: the leaderboard, **no holes**. 36 KB for 20 players, 230 KB for 120. Without `event` it is the current one. `events[0]`: `name`, `date` and `endDate` (midnight ET of the first and last day), `displayPurse`, `status.type.state`, `tournament` (`numberOfRounds`, `cutRound` (0: no cut), `cutScore` (to par as a number: 2 for +2), `cutCount` (how many made it), set once the cut is made, `major`), `courses[]` (`name`, `shotsToPar` par, `host`, the holes' pars and yards, not read), `defendingChampion.athlete`. `competitions[0].status` (`period`, the round on, 0 before the start; `type.detail` "Round 1 - In Progress", "Final", "December 3 - 6" before). **Once a round's play is over, the competition's status is `STATUS_PLAY_COMPLETE`, state `post` ("Round 2 - Play Complete") until the next round starts, while the event's stays `in`**: the tournament's status comes from the event, never the competition. By then every player still in it is `STATUS_SCHEDULED` for the next round, with its tee time, and those who missed the cut are `STATUS_CUT`. `competitors[]`:
   - **The list is in no order.** `sortOrder` is the leaderboard's (1 first; missed cuts, then withdrawals, last).
   - `status`: `period` (the player's round), `teeTime` and `startHole` (1 or 10) for the next or current round, `thru` (0 before the start, 18 when done), `position.displayName` ("T3", "-" before the start and once out), `type`: `STATUS_SCHEDULED` (pre; **also between rounds**, with `period` the next round and `score` and `scoreToPar` the total so far), `STATUS_IN_PROGRESS` (in), `STATUS_FINISH` (post, "F"), and **`STATUS_CUT` for both a missed cut and a withdrawal**, told apart by `shortDetail` ("CUT", "WD") and `description` ("Missed Cut", "Withdrawn"). Not seen yet: a disqualification ("DQ" assumed), a playoff, a suspended round.
   - **`score.displayValue` is not the total to par**: live, the leader at -2 read "E", and a withdrawn player's read -2 at -1. The `statistics` entry `scoreToPar` is, matching the sum of the rounds for every player in the fixtures ("-" before the start). `score.value` is strokes so far.
@@ -34,6 +34,11 @@ curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o 
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-live.json
 # 2026-12-04 16:09 UTC: round 2's first four players on holes 1-2, the other 16 waiting (scheduled, with their total)
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-between.json
+# 2026-12-05 02:04 UTC: round 2's play complete, all 20 scheduled for round 3 with its tee times
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-round2-complete.json
+# The DP World Tour's Australian Open at the same time: round 2 complete, 72 of 156 made the cut at +2; trimmed by hand
+# to sortOrder 1-5, 70-75 and the last two, as it is 244 KB
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=eur&event=401921632" -o leaderboard-eur-401921632-cut.json
 # Austin Championship, final (2026-11-12 to 15): 120 players, cut at -4 after round 2, 5 withdrawals
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850980" -o leaderboard-401850980-final.json
 P="$W/apis/site/v2/sports/golf/pga/leaderboard"
@@ -75,6 +80,6 @@ A tournament before its start is Q-School (401909147, December 10) in the tests:
 
 ## Still to see
 
-- Live later in a tournament: round 2 onwards (players between rounds, `today` and tee times for the next round), the cut being made, a playoff, a suspended round (weather), a disqualification.
+- A player who has finished a round while others still play it (`STATUS_FINISH` or already `STATUS_SCHEDULED` for the next?), a PGA Tour cut live (seen only on the DP World Tour), a playoff, a suspended round (weather), a disqualification.
 - An opposite-field week (two events on one day) and a major (`major: true`).
 - A full-field leaderboard live (size while 150 players are on the course).
