@@ -4,7 +4,7 @@
 import type { LeagueId, RequestOptions } from "../domain";
 import { mergeNews } from "./merge";
 import { parseFeed } from "./rss";
-import { NEWS_SOURCES, newsSourcesFor } from "./sources";
+import { NEWS_SOURCES, newsSourcesFor, teamNewsSourcesFor } from "./sources";
 import type { NewsItem, NewsSource, NewsStory } from "./types";
 
 export const NEWS_TIMEOUT_MS = 10_000;
@@ -22,10 +22,13 @@ export class NewsError extends Error {
   }
 }
 
-/** What SportsData needs from news: whether a league has sources, and its stories. */
+/** What SportsData needs from news: which leagues and teams have sources, the league's stories, teams' headlines. */
 export interface NewsProvider {
   hasNews(league: LeagueId): boolean;
+  hasTeamNews(league: LeagueId, teamId: string): boolean;
   read(league: LeagueId, options?: RequestOptions): Promise<NewsStory[]>;
+  /** The headlines of the teams' own feeds, unmerged (team.ts merges them with the league's stories). */
+  readTeams(league: LeagueId, teamIds: readonly string[], options?: RequestOptions): Promise<NewsItem[]>;
 }
 
 export interface NewsReaderOptions {
@@ -52,8 +55,21 @@ export class NewsReader implements NewsProvider {
     return newsSourcesFor(league, this.sources).length > 0;
   }
 
+  hasTeamNews(league: LeagueId, teamId: string): boolean {
+    return teamNewsSourcesFor(league, [teamId], this.sources).length > 0;
+  }
+
   async read(league: LeagueId, options: RequestOptions = {}): Promise<NewsStory[]> {
-    const sources = newsSourcesFor(league, this.sources);
+    const items = await this.items(newsSourcesFor(league, this.sources), options);
+    return mergeNews(items, this.now()).slice(0, NEWS_MAX_STORIES);
+  }
+
+  async readTeams(league: LeagueId, teamIds: readonly string[], options: RequestOptions = {}): Promise<NewsItem[]> {
+    return this.items(teamNewsSourcesFor(league, teamIds, this.sources), options);
+  }
+
+  /** Every source's headlines; a failed source is left out with a warning, and all failing is an error. */
+  private async items(sources: readonly NewsSource[], options: RequestOptions): Promise<NewsItem[]> {
     if (sources.length === 0) return [];
     const warn = options.onWarning ?? ((w) => console.warn(`[news] ${w.message} (${w.url})`));
     const now = this.now();
@@ -87,7 +103,7 @@ export class NewsReader implements NewsProvider {
     if (failures.length === sources.length) {
       throw new NewsError(`No news feed could be read (${failures.join("; ")})`, sources[0]?.url);
     }
-    return mergeNews(items, now).slice(0, NEWS_MAX_STORIES);
+    return items;
   }
 
   /** The feed's text. AbortSignal.timeout is missing in React Native (Hermes), so a controller and timer instead. */

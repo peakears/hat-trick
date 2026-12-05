@@ -1,10 +1,10 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DiagnosticsLog, MemoryStore, SportsData } from "../data";
 import { AdapterRegistry } from "../registry";
 import { NewsError, NewsReader } from "./reader";
-import { NEWS_SOURCES } from "./sources";
+import { NEWS_SOURCES, newsSourcesFor } from "./sources";
 
 // The fixtures were recorded on 2026-12-04 around 11:30 pm Eastern (see news.test.ts).
 const RECORDED = Date.UTC(2026, 11, 5, 4, 30);
@@ -32,7 +32,7 @@ describe("NewsReader", () => {
     const reader = new NewsReader({ fetch: fakeFetch(), now: () => RECORDED });
     const stories = await reader.read("nhl", { onWarning: () => {} });
     expect(stories.length).toBeGreaterThan(50);
-    expect(new Set(stories.map((s) => s.lead.sourceId)).size).toBe(NEWS_SOURCES.length);
+    expect(new Set(stories.map((s) => s.lead.sourceId)).size).toBe(newsSourcesFor("nhl").length);
     expect(reader.hasNews("nhl")).toBe(true);
     expect(reader.hasNews("nba")).toBe(false);
     expect(await reader.read("nba")).toEqual([]);
@@ -57,7 +57,7 @@ describe("NewsReader", () => {
   });
 
   it("fails only when every feed fails", async () => {
-    const all = Object.fromEntries(NEWS_SOURCES.map((s) => [s.id, 500 as const]));
+    const all = Object.fromEntries(newsSourcesFor("nhl").map((s) => [s.id, 500 as const]));
     const reader = new NewsReader({ fetch: fakeFetch(all), now: () => RECORDED });
     await expect(reader.read("nhl", { onWarning: () => {} })).rejects.toBeInstanceOf(NewsError);
   });
@@ -92,7 +92,7 @@ describe("SportsData news", () => {
       ["warning", "nhl:news", "ESPN left out: returned 503"],
     ]);
 
-    fail = Object.fromEntries(NEWS_SOURCES.map((s) => [s.id, 500]));
+    fail = Object.fromEntries(newsSourcesFor("nhl").map((s) => [s.id, 500]));
     now += 31 * 60 * 1000;
     const offline = await data.getNews("nhl");
     expect(offline.data).toEqual(first.data);
