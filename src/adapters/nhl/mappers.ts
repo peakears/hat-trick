@@ -14,6 +14,7 @@ import type {
   GameVideo,
   Goal,
   PeriodScore,
+  PeriodTally,
   GoalStrength,
   LeaderBoard,
   SpecialEvents,
@@ -33,6 +34,8 @@ import type {
   TeamDetail,
   Penalty,
   PenaltyKind,
+  Shootout,
+  ShootoutAttempt,
   Venue,
 } from "../../domain";
 import { periodsMatchingScore, withUpcomingPeriods } from "../periods";
@@ -411,6 +414,33 @@ function shortName(raw: { firstName: { default: string }; lastName: { default: s
   if (!raw) return undefined;
   const first = raw.firstName.default.trim();
   return first ? `${first.charAt(0)}. ${raw.lastName.default}` : raw.lastName.default;
+}
+
+/**
+ * A shootout's attempts in shooting order (`sequence`), from the landing. Undefined for a game with no shootout, or
+ * one whose list is empty. A result other than "goal" or "save" (a miss wide or off the post, not seen yet) is a miss.
+ */
+export function mapShootout(raw: RawLanding["summary"]): Shootout | undefined {
+  const events = raw?.shootout?.events;
+  if (!events || events.length === 0) return undefined;
+  const attempts = [...events]
+    .sort((a, b) => a.sequence - b.sequence)
+    .map((e): ShootoutAttempt => {
+      const teamId = e.teamAbbrev.default;
+      const attempt: ShootoutAttempt = {
+        teamId,
+        player: { id: String(e.playerId), league: LEAGUE, name: shortName(e) ?? e.lastName.default, teamId },
+        result: e.result === "goal" ? "goal" : e.result === "save" ? "save" : "miss",
+        gameWinner: e.gameWinner === true,
+      };
+      // Optional fields only when known, so the shootout survives the cache's JSON round trip unchanged.
+      if (e.headshot) attempt.player.headshotUrl = e.headshot;
+      const video = attempt.result === "goal" ? nhlVideoUrl(e.highlightClipSharingUrl) : undefined;
+      if (video) attempt.videoUrl = video;
+      return attempt;
+    });
+  const video = nhlVideoUrl(raw?.shootout?.fullShootoutSharingUrl?.default);
+  return video ? { attempts, videoUrl: video } : { attempts };
 }
 
 /** The landing's penalties, flattened from per-period groups into the order taken. Undefined when it has no list. */
@@ -1020,7 +1050,43 @@ export function mapPlayByPlay(raw: RawPlayByPlay): GamePlays {
     }
     plays.push(play);
   }
-  return { game, plays };
+  return { game, plays, periodTallies: [shotsByPeriod(raw)] };
+}
+
+/**
+ * Each team's shots on goal per period: its "shot-on-goal" and "goal" plays (a goal is a shot on goal). Their totals
+ * match the box score's `sog` in both recorded games. Every regulation period is listed from the start, null until
+ * its first play; an overtime only once it has one. A shootout is left out, as its attempts are not shots on goal.
+ */
+export function shotsByPeriod(raw: RawPlayByPlay): PeriodTally {
+  const regulation = raw.periodDescriptor?.maxRegulationPeriods ?? 3;
+  const periods = new Map<number, PeriodScore>();
+  for (let n = 1; n <= regulation; n++) {
+    periods.set(n, { label: periodLabel(n, { periodType: "REG" }), away: null, home: null });
+  }
+  const total = { away: 0, home: 0 };
+  for (const p of raw.plays ?? []) {
+    const pd = p.periodDescriptor;
+    if (pd.periodType === "SO") continue;
+    let period = periods.get(pd.number);
+    if (!period) {
+      period = { label: periodLabel(pd.number, pd), away: null, home: null };
+      periods.set(pd.number, period);
+    }
+    // Any play means the period has started: its counts begin at 0.
+    if (period.away === null || period.home === null) {
+      period.away = 0;
+      period.home = 0;
+    }
+    if (p.typeDescKey !== "shot-on-goal" && p.typeDescKey !== "goal") continue;
+    const owner = p.details?.eventOwnerTeamId;
+    const side = owner === raw.homeTeam.id ? "home" : owner === raw.awayTeam.id ? "away" : undefined;
+    if (owner === undefined || !side) continue;
+    period[side] = (period[side] ?? 0) + 1;
+    total[side]++;
+  }
+  const inOrder = [...periods].sort(([a], [b]) => a - b).map(([, period]) => period);
+  return { label: "Shots on goal", periods: inOrder, ...total };
 }
 
 const MARKERS = new Set(["period-start", "period-end", "game-end", "shootout-complete"]);

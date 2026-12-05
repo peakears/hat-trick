@@ -7,6 +7,7 @@ import type {
   GameStar,
   GameVideo,
   Penalty,
+  Shootout,
   Goal,
   LeaderBoard,
   LeaderQuery,
@@ -35,6 +36,7 @@ import {
   mapPlayerDetail,
   mapTeamSchedule,
   mapPenalties,
+  mapShootout,
   mapPlayByPlay,
   mapThreeStars,
 } from "./mappers";
@@ -135,10 +137,12 @@ export class NhlAdapter implements LeagueAdapter {
         // Each period's goals come from the same scores response as the goal list.
         ...(fromScores?.periods ? { periods: fromScores.periods } : {}),
       },
-      goals: fromScores?.goals,
+      // With the shootout's attempts listed, its deciding goal is not repeated as a goal.
+      goals: landing?.shootout ? fromScores?.goals?.filter((g) => g.periodLabel !== "SO") : fromScores?.goals,
       videos: fromScores?.videos,
       threeStars: landing?.threeStars,
       penalties: landing?.penalties,
+      ...(landing?.shootout ? { shootout: landing.shootout } : {}),
       boxscore: {
         home: mapBoxscoreSide(raw.playerByGameStats?.homeTeam),
         away: mapBoxscoreSide(raw.playerByGameStats?.awayTeam),
@@ -167,22 +171,30 @@ export class NhlAdapter implements LeagueAdapter {
   }
 
   /**
-   * The three stars and the penalties are only in the game's landing response (read after the game); it also names a
-   * special event. Like the goals, they are an extra: if this call fails the game page shows without them.
+   * The three stars, the penalties and the shootout are only in the game's landing response (read after the game); it
+   * also names a special event. Like the goals, they are an extra: if this call fails the game page shows without them.
    */
   private async getLanding(
     boxscore: RawBoxscore,
     options?: RequestOptions,
-  ): Promise<{ threeStars?: GameStar[]; penalties?: Penalty[]; specialEvent?: string } | undefined> {
+  ): Promise<
+    { threeStars?: GameStar[]; penalties?: Penalty[]; shootout?: Shootout; specialEvent?: string } | undefined
+  > {
     try {
       const raw = await this.fetch(`/gamecenter/${boxscore.id}/landing`, RawLandingSchema, options);
       return {
         threeStars: mapThreeStars(raw, boxscore),
         penalties: mapPenalties(raw.summary?.penalties),
+        shootout: mapShootout(raw.summary),
         specialEvent: landingSpecialEvent(raw),
       };
     } catch (err) {
-      this.extraFailed(`/gamecenter/${boxscore.id}/landing`, "three stars, penalties and special event", err, options);
+      this.extraFailed(
+        `/gamecenter/${boxscore.id}/landing`,
+        "three stars, penalties, shootout and special event",
+        err,
+        options,
+      );
       return undefined;
     }
   }

@@ -3,8 +3,8 @@ import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { ReleaseNotesModal } from "../../src/ui/components/ReleaseNotesModal";
-import { Segmented } from "../../src/ui/components/Segmented";
+import { ReleaseNotesModal } from "../src/ui/components/ReleaseNotesModal";
+import { Segmented } from "../src/ui/components/Segmented";
 import {
   AccentPicker,
   Section,
@@ -12,22 +12,22 @@ import {
   ToggleRow,
   TV_REGION_OPTIONS,
   useReminderToggle,
-} from "../../src/ui/components/SettingsRows";
-import { timeLabel, type TimeFormat } from "../../src/ui/common/format";
-import { dateToMinutes, minutesToDate } from "../../src/ui/notifications/quiet-hours";
-import { installStatusText, isBusy } from "../../src/ui/updates/install-update";
-import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../../src/ui/common/links";
-import { liveTrackingAvailable } from "../../src/ui/notifications/live-tracker-native";
-import { REMINDER_LEADS, type ReminderLead } from "../../src/ui/settings/settings";
-import { useSettings } from "../../src/ui/settings/settings-context";
-import type { SpoilerScope } from "../../src/ui/spoilers/spoilers";
-import { useSportsData } from "../../src/ui/data/sports-data-context";
-import { shownLeagues } from "../../src/ui/leagues/followed";
-import type { UpdateStatus } from "../../src/ui/updates/updates";
-import { useColors, DIVIDER } from "../../src/ui/theme/theme";
-import { favoritePlayersLabel, type FavoritePlayer } from "../../src/ui/player/favorite-players";
-import { favoritesLabel } from "../../src/ui/team/favorites";
-import { APP_VERSION, useUpdate } from "../../src/ui/updates/update-context";
+} from "../src/ui/components/SettingsRows";
+import { timeLabel, type TimeFormat } from "../src/ui/common/format";
+import { dateToMinutes, minutesToDate } from "../src/ui/notifications/quiet-hours";
+import { installStatusText, isBusy } from "../src/ui/updates/install-update";
+import { RELEASES_URL, REPO_URL, reportProblemUrl } from "../src/ui/common/links";
+import { liveTrackingAvailable } from "../src/ui/notifications/live-tracker-native";
+import { REMINDER_LEADS, type ReminderLead } from "../src/ui/settings/settings";
+import { useSettings } from "../src/ui/settings/settings-context";
+import type { SpoilerScope } from "../src/ui/spoilers/spoilers";
+import { useSportsData } from "../src/ui/data/sports-data-context";
+import { shownLeagues } from "../src/ui/leagues/followed";
+import type { UpdateStatus } from "../src/ui/updates/updates";
+import { useColors, DIVIDER } from "../src/ui/theme/theme";
+import { favoritePlayersLabel, type FavoritePlayer } from "../src/ui/player/favorite-players";
+import { favoritesLabel } from "../src/ui/team/favorites";
+import { APP_VERSION, useUpdate } from "../src/ui/updates/update-context";
 
 const TIME_FORMAT_OPTIONS: { value: TimeFormat; label: string }[] = [
   { value: "auto", label: "Auto" },
