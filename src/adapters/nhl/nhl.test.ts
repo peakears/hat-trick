@@ -18,6 +18,10 @@ const FIXTURES: [RegExp, string][] = [
   [/\/gamecenter\/2026020333\/landing$/, "landing-2026020333-final.json"], // recorded 2026-11-20
   [/\/gamecenter\/2026020333\/play-by-play$/, "play-by-play-2026020333-final.json"], // recorded 2026-11-23: LAK 3-0
   [/\/gamecenter\/2026020338\/play-by-play$/, "play-by-play-2026020338-final.json"], // recorded 2026-11-23: CHI 6-3
+  // Recorded 2026-12-04: WPG 5 at UTA 6, decided by a shootout (five attempts, Guenther the winner).
+  [/\/gamecenter\/2026020447\/boxscore$/, "boxscore-2026020447-final.json"],
+  [/\/gamecenter\/2026020447\/landing$/, "landing-2026020447-final.json"],
+  [/\/gamecenter\/2026020447\/play-by-play$/, "play-by-play-2026020447-final.json"],
   [/\/player\/8474563\/landing$/, "player-8474563-landing.json"], // Drew Doughty (D), recorded 2026-11-20
   [/\/player\/8475311\/landing$/, "player-8475311-landing.json"], // Darcy Kuemper (G), recorded 2026-11-20
   [/\/player-spotlight$/, "player-spotlight.json"], // recorded 2026-11-21
@@ -600,9 +604,72 @@ describe("NHL adapter", () => {
       });
       await adapter.getGameDetail("2026020333", { onWarning: (w) => seen.push(w) });
       expect(seen.map((w) => w.message)).toEqual([
-        expect.stringMatching(/^three stars, penalties and special event left out/),
+        expect.stringMatching(/^three stars, penalties, shootout and special event left out/),
       ]);
       expect(seen[0].url).toBe("https://api-web.nhle.com/v1/gamecenter/2026020333/landing");
+    });
+
+    it("lists a shootout's attempts in order, with the winner and its video", async () => {
+      const { adapter, warnings } = fixtureAdapter();
+      const { shootout } = await adapter.getGameDetail("2026020447");
+      await adapter.getPlays("2026020447");
+      // Only the day's scores (goals and videos) are missing: no fixture was recorded for that date.
+      expect(warnings.map((w) => w.message)).toEqual([expect.stringMatching(/^goals and videos left out/)]);
+      expect(shootout!.attempts.map((a) => [a.teamId, a.player.name, a.result, a.gameWinner])).toEqual([
+        ["WPG", "K. Connor", "save", false],
+        ["UTA", "V. Trocheck", "save", false],
+        ["WPG", "M. Scheifele", "save", false],
+        ["UTA", "D. Guenther", "goal", true],
+        ["WPG", "D. Mercer", "save", false],
+      ]);
+      expect(shootout!.attempts[3]).toMatchObject({
+        player: { id: "8482699", league: "nhl", teamId: "UTA", headshotUrl: expect.stringMatching(/^https:/) },
+        videoUrl: "https://nhl.com/video/guenther-scores-shootout-winner-against-jets-6409195915112",
+      });
+      expect(shootout!.attempts[0].videoUrl).toBeUndefined();
+      expect(shootout!.videoUrl).toBe("https://nhl.com/video/wpg-at-uta-full-shootout-6409196021112");
+    });
+
+    it("leaves the shootout goal out of the goals when the shootout is listed", async () => {
+      const shootout = loadFixture("landing-2026020447-final.json").summary.shootout;
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (url.endsWith("/landing")) body.summary.shootout = shootout;
+        if (body.games) {
+          const game = body.games.find((g: any) => g.id === 2026020333);
+          const winner = structuredClone(game.goals[0]);
+          winner.period = 5;
+          winner.periodDescriptor = { number: 5, periodType: "SO", maxRegulationPeriods: 3 };
+          game.goals.push(winner);
+        }
+      });
+      const { goals, shootout: listed } = await adapter.getGameDetail("2026020333");
+      expect(listed!.attempts).toHaveLength(5);
+      expect(goals!.map((g) => g.periodLabel)).toEqual(["1st", "2nd", "3rd"]);
+    });
+
+    it("has no shootout for a game decided before one", async () => {
+      expect((await fixtureAdapter().adapter.getGameDetail("2026020333")).shootout).toBeUndefined();
+    });
+
+    it("counts a result other than a goal or save as a miss, and drops a video off nhl.com", async () => {
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (!url.endsWith("/landing")) return;
+        body.summary.shootout.events[0].result = "post";
+        body.summary.shootout.events[3].highlightClipSharingUrl = "https://example.com/video/x";
+        body.summary.shootout.events.reverse(); // order comes from `sequence`
+      });
+      const { shootout } = await adapter.getGameDetail("2026020447");
+      expect(shootout!.attempts[0]).toMatchObject({ player: { name: "K. Connor" }, result: "miss" });
+      expect(shootout!.attempts[3].videoUrl).toBeUndefined();
+    });
+
+    it("drops one broken shootout attempt with a warning and keeps the rest", async () => {
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("/landing")) delete body.summary.shootout.events[1].playerId;
+      });
+      const { shootout } = await adapter.getGameDetail("2026020447");
+      expect(shootout!.attempts).toHaveLength(4);
+      expect(warnings.some((w) => /^summary\.shootout\.events\[1\] dropped/.test(w.message))).toBe(true);
     });
 
     it("drops one broken star and keeps the others", async () => {
@@ -1341,6 +1408,17 @@ describe("NHL adapter", () => {
         ["3rd", 12, 10],
       ]);
       expect([shots.away, shots.home]).toEqual([34, 25]);
+    });
+
+    it("counts a real overtime and leaves out the shootout, matching the box score", async () => {
+      const [shots] = (await fixtureAdapter().adapter.getPlays("2026020447")).periodTallies!;
+      expect(shots.periods.map((p) => [p.label, p.away, p.home])).toEqual([
+        ["1st", 9, 10],
+        ["2nd", 11, 17],
+        ["3rd", 7, 7],
+        ["OT", 5, 5],
+      ]);
+      expect([shots.away, shots.home]).toEqual([32, 39]);
     });
 
     it("lists every regulation period from the start, a dash until it is played", async () => {

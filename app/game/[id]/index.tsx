@@ -10,6 +10,7 @@ import { TeamLogo } from "../../../src/ui/components/TeamLogo";
 import { FlashScore } from "../../../src/ui/components/FlashScore";
 import { GoalSummary } from "../../../src/ui/components/GoalSummary";
 import { ScoringPlays } from "../../../src/ui/components/ScoringPlays";
+import { ShootoutCard } from "../../../src/ui/components/ShootoutCard";
 import { PlayByPlayCard } from "../../../src/ui/components/PlayByPlayCard";
 import { PenaltySummary } from "../../../src/ui/components/PenaltySummary";
 import { GameInfoLines } from "../../../src/ui/components/GameInfoLines";
@@ -61,10 +62,11 @@ export default function GameScreen() {
     );
   }
 
-  const { game, goals, scoringPlays, threeStars, penalties, videos, teamStats, performers, attendance } = detail.data;
+  const { game, goals, scoringPlays, threeStars, penalties, shootout, videos, teamStats, performers, attendance } =
+    detail.data;
   const live = game.status === "live";
-  // While hidden: no score, shots, goals, three stars, penalties, box score, and no records (the standings already
-  // count a finished game).
+  // While hidden: no score, shots, goals, shootout, three stars, penalties, box score, and no records (the standings
+  // already count a finished game).
   const hidden = spoilers.isHidden(game);
 
   const team = (s: GameSide) => {
@@ -174,6 +176,7 @@ export default function GameScreen() {
         )}
 
         {!hidden && goals && <GoalSummary goals={goals} />}
+        {!hidden && shootout && <ShootoutCard shootout={shootout} game={game} />}
         {/* Shots by period, worked out from the play-by-play (same cache entry as the card above). */}
         {!hidden && (live || game.status === "final") && sports.supports(league, "plays") && (
           <PeriodTallies game={game} />

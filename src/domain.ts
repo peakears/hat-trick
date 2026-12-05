@@ -205,10 +205,36 @@ export interface Penalty {
   drawnBy?: string;
 }
 
+/** How a shootout attempt ended. "miss" covers anything but a goal or a save (wide, off the post). */
+export type ShootoutResult = "goal" | "save" | "miss";
+
+/** One attempt in a shootout. */
+export interface ShootoutAttempt {
+  /** Team that shot. */
+  teamId: string;
+  /** Abbreviated name, "K. Connor"; `headshotUrl` when the league sends it. */
+  player: Player;
+  result: ShootoutResult;
+  /** The goal that decided the game. */
+  gameWinner: boolean;
+  /** A web page with the goal's video, opened in the browser. Goals only, when the league has one. */
+  videoUrl?: string;
+}
+
+/** A game decided by a shootout: every attempt in shooting order. */
+export interface Shootout {
+  attempts: ShootoutAttempt[];
+  /** A web page with a video of the whole shootout, when the league has one. */
+  videoUrl?: string;
+}
+
 export interface GameDetail {
   game: Game;
   boxscore: { home: StatTable[]; away: StatTable[] };
-  /** In the order scored. Absent when the league has no goal list for this game (yet); empty when no goals. */
+  /**
+   * In the order scored. Absent when the league has no goal list for this game (yet); empty when no goals. A shootout
+   * goal is left out when `shootout` lists the attempts.
+   */
   goals?: Goal[];
   /**
    * Every score in order, as plays of kind "score", for a league whose scores are not goals (football's
@@ -219,6 +245,8 @@ export interface GameDetail {
   threeStars?: GameStar[];
   /** In the order taken. Absent when the league has no penalty list for this game (yet); empty when there were none. */
   penalties?: Penalty[];
+  /** Absent unless the game was decided by a shootout and the league lists its attempts (once the game is over). */
+  shootout?: Shootout;
   /** Recap first. Absent or empty until the league posts them (after the game) or when they could not be loaded. */
   videos?: GameVideo[];
   /** The teams side by side (shooting, rebounds, ...), in the league's order. Absent when the league has none. */
