@@ -1,4 +1,4 @@
-import type { PlayerBio, PlayerDetail, PlayerGameLine, PlayerSeasonLine } from "../../domain";
+import type { PlayerBio, PlayerDetail, PlayerGameLine, PlayerSeasonLine, PlayerTournamentLine } from "../../domain";
 
 /**
  * Text for the player page. Pure (no React Native imports), so it is unit tested.
@@ -70,18 +70,20 @@ export function bioRows(detail: PlayerDetail, today: string): { label: string; v
     { label: "Height", value: heightLabel(bio) },
     { label: "Weight", value: weightLabel(bio) },
     {
-      label: detail.goalie ? "Catches" : "Shoots",
+      label: bio.handednessTerm ?? (detail.goalie ? "Catches" : "Shoots"),
       value: handednessLabel(bio.handedness),
     },
-    { label: "Draft", value: draftLabel(bio) },
+    { label: "Draft", value: bio.draftless ? undefined : draftLabel(bio) },
+    { label: "Turned pro", value: bio.turnedPro === undefined ? undefined : String(bio.turnedPro) },
+    { label: "College", value: bio.college },
   ];
   return rows.filter((r): r is { label: string; value: string } => r.value !== undefined);
 }
 
-/** "LAK · #8 · Defence", or "Not on a team" for a player without one. */
+/** "LAK · #8 · Defence"; a golfer's country ("Scotland") where a team player's team is. */
 export function playerSubtitle(detail: PlayerDetail): string {
   const parts = [
-    detail.team?.abbrev,
+    detail.team?.abbrev ?? detail.player.country,
     detail.sweaterNumber !== undefined ? `#${detail.sweaterNumber}` : undefined,
     // The adapter names the position; the code stands in for a cached entry from before it did.
     detail.positionName ?? detail.player.position,
@@ -114,4 +116,17 @@ export function hasOtherLeagues(rows: PlayerSeasonLine[]): boolean {
 /** The first column of a season line: "2026-27 Kings", with the league added outside this app's league. */
 export function seasonLineLabel(row: PlayerSeasonLine): { label: string; detail?: string } {
   return { label: `${row.season} ${row.team}`, detail: row.inLeague ? undefined : row.league };
+}
+
+/** The first column of a recent tournament: its name, with its first day ("Dec 3") below. */
+export function tournamentLineLabel(line: PlayerTournamentLine): { label: string; detail: string } {
+  return { label: line.name, detail: shortDate(line.date) };
+}
+
+/**
+ * How wide each stat tile is, so rows come out even: three a row for 3, 6 or 9 stats (golf's six season numbers, with
+ * earnings in the millions), else four.
+ */
+export function tileWidth(count: number): "25%" | "33.333%" {
+  return count % 4 !== 0 && count % 3 === 0 ? "33.333%" : "25%";
 }

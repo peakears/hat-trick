@@ -55,10 +55,11 @@ function ThemedStack() {
         <Stack.Screen name="team/[id]/index" options={{ title: "Team" }} />
         <Stack.Screen name="team/[id]/news" options={{ title: "News" }} />
         <Stack.Screen name="player/[id]" options={{ title: "Player" }} />
+        <Stack.Screen name="tournament/[id]" options={{ title: "Leaderboard" }} />
         <Stack.Screen name="spotlight" options={{ title: "Player spotlight" }} />
         <Stack.Screen name="settings" options={{ title: "Settings" }} />
         <Stack.Screen name="diagnostics" options={{ title: "Diagnostics" }} />
-        <Stack.Screen name="favorites" options={{ title: "Favourite teams" }} />
+        <Stack.Screen name="favorites" options={{ title: "Favourites" }} />
         <Stack.Screen name="leagues" options={{ title: "Leagues" }} />
         <Stack.Screen name="welcome" options={{ headerShown: false, gestureEnabled: false, animation: "fade" }} />
       </Stack>

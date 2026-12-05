@@ -1,12 +1,15 @@
 // The league row at the top of Scores, Standings and Leaders (pure): one chip per league the app has, the picked one
 // selected. On Scores each chip also counts that day's games and how many are live, so you can see where the action
 // is before switching.
-import type { Game, LeagueId } from "../../domain";
+import type { Game, LeagueId, Tournament } from "../../domain";
 
 /** A day's games in one league, as a chip shows them. */
 export interface DayCount {
+  /** Games, or tournaments for a league of them (golf). */
   games: number;
   live: number;
+  /** Set for a league of tournaments: the count is of tournaments, not games. */
+  tournaments?: boolean;
 }
 
 /** Whether the row is drawn at all: with a single league there is nothing to pick. */
@@ -14,9 +17,22 @@ export function showLeagueRow(leagues: readonly LeagueId[]): boolean {
   return leagues.length > 1;
 }
 
-/** How many games a day has and how many are live. Undefined until the day has loaded. */
-export function dayCount(games: readonly Game[] | undefined): DayCount | undefined {
+/**
+ * How many games a day has and how many are live; for a league of tournaments (`tournaments` given and no games),
+ * its tournaments instead. Undefined until the day has loaded.
+ */
+export function dayCount(
+  games: readonly Game[] | undefined,
+  tournaments?: readonly Tournament[],
+): DayCount | undefined {
   if (!games) return undefined;
+  if (games.length === 0 && tournaments && tournaments.length > 0) {
+    return {
+      games: tournaments.length,
+      live: tournaments.filter((t) => t.status === "live").length,
+      tournaments: true,
+    };
+  }
   return { games: games.length, live: games.filter((g) => g.status === "live").length };
 }
 
@@ -31,6 +47,7 @@ export function leagueChipLabel(league: LeagueId): string {
  */
 export function leagueChipSpoken(name: string, count?: DayCount): string {
   if (!count) return name;
-  const games = count.games === 1 ? "1 game" : `${count.games} games`;
+  const noun = count.tournaments ? "tournament" : "game";
+  const games = count.games === 1 ? `1 ${noun}` : `${count.games} ${noun}s`;
   return count.live > 0 ? `${name}, ${games}, ${count.live} live` : `${name}, ${games}`;
 }

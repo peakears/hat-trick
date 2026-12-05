@@ -1,7 +1,7 @@
 // How long each kind of data stays fresh, based on game status.
 // League-agnostic: it only reads domain types.
 
-import type { Game, GameDetail, TeamDetail } from "../domain";
+import type { Game, GameDetail, Scorecard, TeamDetail, Tournament } from "../domain";
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -42,6 +42,10 @@ export const FRESHNESS = {
   spotlight: 6 * HOUR,
   /** Special events are set when the schedule is made. */
   specialEvents: 12 * HOUR,
+  /** A tournament round is on: positions change with every hole, but more slowly than a game's score. */
+  tournamentLive: 1 * MINUTE,
+  /** A tournament between rounds (overnight, or before the first tee time of the day). */
+  tournamentBetweenRounds: 15 * MINUTE,
 } as const;
 
 /** How long one game stays fresh. */
@@ -94,4 +98,43 @@ export function teamFreshness(detail: TeamDetail, now: number): number {
     return g.status === "scheduled" && untilStart <= FRESHNESS.startingSoonWindow && untilStart > -3 * HOUR;
   });
   return playingSoon ? FRESHNESS.teamLive : FRESHNESS.team;
+}
+
+/**
+ * A tournament is fresh for a minute while anyone is on the course or due to tee off within the window, longer
+ * between rounds. Before it starts and once final, as a game.
+ */
+export function tournamentFreshness(t: Tournament, now: number): number {
+  const start = Date.parse(`${t.startDate}T12:00:00Z`);
+  switch (t.status) {
+    case "live": {
+      const onCourse = t.leaderboard.some((e) => e.state === "playing");
+      const teeingOff = t.leaderboard.some(
+        (e) => e.teeTime !== undefined && Date.parse(e.teeTime) - now <= FRESHNESS.startingSoonWindow,
+      );
+      return onCourse || teeingOff ? FRESHNESS.tournamentLive : FRESHNESS.tournamentBetweenRounds;
+    }
+    case "scheduled": {
+      const tees = t.leaderboard.flatMap((e) => (e.teeTime ? [Date.parse(e.teeTime)] : []));
+      const first = tees.length > 0 ? Math.min(...tees) : start;
+      if (first - now <= FRESHNESS.startingSoonWindow) return FRESHNESS.startingSoon;
+      return first - now > DAY ? FRESHNESS.scheduledFar : FRESHNESS.scheduled;
+    }
+    case "final":
+      return now - Date.parse(`${t.endDate}T23:59:59Z`) > DAY ? FRESHNESS.oldFinal : FRESHNESS.recentFinal;
+    case "postponed":
+      return FRESHNESS.recentFinal;
+  }
+}
+
+/** A day's tournaments are as fresh as the most urgent one. */
+export function tournamentsFreshness(tournaments: Tournament[], now: number): number {
+  if (tournaments.length === 0) return FRESHNESS.noGames;
+  return Math.min(...tournaments.map((t) => tournamentFreshness(t, now)));
+}
+
+/** A scorecard with a round under way is fresh for a minute; otherwise it waits for the next round. */
+export function scorecardFreshness(card: Scorecard): number {
+  const playing = card.rounds.some((r) => r.holes.length > 0 && r.holes.length < 18);
+  return playing ? FRESHNESS.tournamentLive : FRESHNESS.tournamentBetweenRounds;
 }

@@ -22,6 +22,10 @@ export interface Player {
   teamId?: string;
   position?: string;
   headshotUrl?: string;
+  /** The country a player represents ("Scotland"), for a sport without teams (golf). */
+  country?: string;
+  /** The country's flag, shown where a team sport shows a logo. */
+  flagUrl?: string;
 }
 
 // ---------- Games ----------
@@ -348,7 +352,30 @@ export interface PlayerBio {
   weightLb?: number;
   /** Shoots (skaters) or catches (goalies): "L" or "R". */
   handedness?: string;
+  /** What the hand is called when it is not shooting or catching: golf's "Plays" (left- or right-handed). */
+  handednessTerm?: string;
   draft?: { year: number; teamId: string; round: number; overallPick: number };
+  /** The league has no draft (golf), so no draft row: absent `draft` otherwise means undrafted. */
+  draftless?: boolean;
+  /** The year the player turned professional (golf). */
+  turnedPro?: number;
+  /** The college the player went to ("Texas"), when the league reports it. */
+  college?: string;
+}
+
+/** One of a golfer's recent tournaments. `values` are keyed by the table's column keys (position, to par, earnings). */
+export interface PlayerTournamentLine {
+  tournamentId: string;
+  name: string;
+  date: string; // YYYY-MM-DD, the first day
+  values: Record<string, string | number>;
+}
+
+/** Where a player ranks in the league in one stat: "Scoring average", "67.9", "1st". */
+export interface StatRank {
+  label: string;
+  value: string;
+  rank: string;
 }
 
 /** One of the player's recent games. `values` are keyed by the table's column keys. */
@@ -392,6 +419,12 @@ export interface PlayerDetail {
   lastGames: { columns: StatColumn[]; games: PlayerGameLine[] };
   /** Newest first, every league the player has played in. */
   seasons: { columns: StatColumn[]; rows: PlayerSeasonLine[] };
+  /** More of this season's tiles, each under a label of its own ("Majors"), after `season`. */
+  seasonSplits?: { label: string; items: StatItem[] }[];
+  /** Where the player ranks in the league this season, in display order (golf). */
+  ranks?: StatRank[];
+  /** A sport played in tournaments (golf) has these instead of `lastGames`: most recent first. */
+  recentTournaments?: { columns: StatColumn[]; rows: PlayerTournamentLine[] };
 }
 
 // ---------- Standings ----------
@@ -469,7 +502,35 @@ export interface Standings {
    * the Standings tab; undefined leaves them out and calls the difference a goal difference.
    */
   scoreTerms?: { for: string; against: string; difference: string };
+  /**
+   * A points list of players, for a sport without teams (golf's FedEx Cup). A league that has one sends no `groups`;
+   * the Standings tab shows the list instead.
+   */
+  points?: PointsList;
   updatedAt: string;
+}
+
+/** A season-long points race of players (the FedEx Cup), best first. */
+export interface PointsList {
+  /** "FedEx Cup" */
+  title: string;
+  /** The season it is for ("2026"). */
+  season?: string;
+  rows: PointsRow[];
+  /** What a position means, as for a conference: "Playoffs" through 70, then the rest. */
+  bands?: StandingsBand[];
+}
+
+export interface PointsRow {
+  /** 1-based; ties share a rank. */
+  rank: number;
+  player: Player;
+  points: number;
+  events?: number;
+  wins?: number;
+  topTens?: number;
+  /** Prize money, as the league writes it ("$30,937,524"). */
+  earnings?: string;
 }
 
 // ---------- Leaders ----------
@@ -477,18 +538,118 @@ export interface Standings {
 export interface LeaderEntry {
   rank: number; // tied values share a rank: 1, 2, 2, 4
   player: Player;
-  team: Team;
+  /** Absent for a sport without teams (golf): the player's flag stands in. */
+  team?: Team;
   value: number;
 }
+
+/** How a leader board's values are written (LeaderBoard.format). */
+export type LeaderFormat = "percent" | "money";
 
 export interface LeaderBoard {
   category: string; // "goals", "assists", "points"
   label: string;
-  /** "percent": values are 0-1 fractions, shown as "64.0%". Absent: show values as they are. */
-  format?: "percent";
+  /**
+   * "percent": values are 0-1 fractions, shown as "64.0%". "money": dollars, shown as "$30,937,524". Absent: show
+   * values as they are.
+   */
+  format?: LeaderFormat;
   /** Show values with this many decimals (1 for per-game averages). Absent: as the app shows any stat value. */
   decimals?: number;
   entries: LeaderEntry[];
+}
+
+// ---------- Tournaments (golf) ----------
+
+/**
+ * One week's event in a sport where a field of players plays rounds rather than two teams playing a game. Scores show
+ * it in place of games; its page is the leaderboard.
+ */
+export interface Tournament {
+  id: string;
+  league: LeagueId;
+  name: string;
+  /** First and last day, YYYY-MM-DD (the league's calendar dates). */
+  startDate: string;
+  endDate: string;
+  status: GameStatus;
+  /** The round being played, or the last one played; absent before the first. */
+  currentRound?: number;
+  /** Rounds in the event (4 on the PGA Tour). */
+  rounds: number;
+  /** The status in words, from the league ("Round 2 - In Progress", "Final"). */
+  detail?: string;
+  course?: string;
+  /** Par for the course, for a round. */
+  par?: number;
+  /** Prize money in words ("$20,000,000"). */
+  purse?: string;
+  major?: boolean;
+  /** The cut, once made: after which round, the score that made it ("-4") and how many made it. */
+  cut?: { round: number; score?: string; count?: number };
+  defendingChampion?: string;
+  /** Every player in the field, in the league's order: the leader first, then those cut and withdrawn. */
+  leaderboard: LeaderboardEntry[];
+}
+
+/** Where a player stands in the tournament. "cut", "withdrawn" and "disqualified" are out of it. */
+export type EntryState = "scheduled" | "playing" | "finished" | "cut" | "withdrawn" | "disqualified";
+
+export interface LeaderboardEntry {
+  player: Player;
+  /** "1", "T5"; absent for a player out of the event or not started. */
+  position?: string;
+  state: EntryState;
+  /** Total to par: -12 is twelve under. Absent before the player starts. */
+  toPar?: number;
+  /** The round being played or just finished, to par ("-3"; "E" for even). */
+  today?: string;
+  /** Holes finished in the current round (18 once done). */
+  thru?: number;
+  /** The player's next or current tee time (ISO), and the hole they start on (1 or 10). */
+  teeTime?: string;
+  startHole?: number;
+  /** Each round of the event: strokes and to par, or null for a round not played (yet). */
+  rounds: (RoundScore | null)[];
+  /** Total strokes so far. */
+  strokes?: number;
+  /** Places gained (+) or lost (-) in the current round. */
+  movement?: number;
+  /** Prize money once final ("$1,620,000"). */
+  earnings?: string;
+}
+
+export interface RoundScore {
+  strokes: number;
+  /** "-4", "E", "+2" */
+  toPar: string;
+}
+
+/** How a hole was played, against its par. */
+export type HoleResult = "albatross" | "eagle" | "birdie" | "par" | "bogey" | "doubleBogey" | "worse";
+
+export interface HoleScore {
+  hole: number;
+  par: number;
+  strokes: number;
+  result: HoleResult;
+}
+
+/** One player's hole-by-hole card for a tournament. */
+export interface Scorecard {
+  tournamentId: string;
+  player: Player;
+  rounds: ScorecardRound[];
+}
+
+export interface ScorecardRound {
+  round: number;
+  /** Strokes so far and to par ("-4"); absent before the round starts. */
+  strokes?: number;
+  toPar?: string;
+  teeTime?: string;
+  /** The holes played so far, by hole number (1 to 18). */
+  holes: HoleScore[];
 }
 
 // ---------- Player spotlight ----------
@@ -534,7 +695,8 @@ export interface RequestOptions {
  * (see FEATURE_METHODS), and the UI hides what leads there: a second league can start with scores, standings and
  * leaders only.
  */
-export type LeagueFeature = "specialEvents" | "spotlight" | "gameDetail" | "plays" | "team" | "player";
+export type LeagueFeature =
+  "specialEvents" | "spotlight" | "gameDetail" | "plays" | "team" | "player" | "tournaments" | "scorecard";
 
 /** The adapter method behind each optional feature. */
 export const FEATURE_METHODS = {
@@ -544,6 +706,8 @@ export const FEATURE_METHODS = {
   plays: "getPlays",
   team: "getTeam",
   player: "getPlayer",
+  tournaments: "getTournaments",
+  scorecard: "getScorecard",
 } as const satisfies Record<LeagueFeature, keyof LeagueAdapter>;
 
 /** Whether `adapter` has the method for `feature`. */
@@ -591,7 +755,7 @@ export interface LeagueAdapter {
   /** Which moments of a followed game get a notification (LiveAlertRule). Absent: each score. */
   readonly liveAlerts?: LiveAlertRule;
 
-  /** All games on a league calendar date, YYYY-MM-DD. */
+  /** All games on a league calendar date, YYYY-MM-DD. Always empty for a league of tournaments (golf). */
   getScores(date: string, options?: RequestOptions): Promise<Game[]>;
 
   getStandings(options?: RequestOptions): Promise<Standings>;
@@ -620,4 +784,17 @@ export interface LeagueAdapter {
 
   /** A player's bio, stats and recent games. `playerId` is a Player.id. */
   getPlayer?(playerId: string, options?: RequestOptions): Promise<PlayerDetail>;
+
+  /**
+   * The tournaments on a calendar date (YYYY-MM-DD), with their leaderboards: usually one, two in a week with an
+   * opposite-field event, none in an off week. A league with these has no games (getScores is empty), and has
+   * `getTournament` too.
+   */
+  getTournaments?(date: string, options?: RequestOptions): Promise<Tournament[]>;
+
+  /** One tournament and its leaderboard. `tournamentId` is a Tournament.id. */
+  getTournament?(tournamentId: string, options?: RequestOptions): Promise<Tournament>;
+
+  /** A player's hole-by-hole card in a tournament. */
+  getScorecard?(tournamentId: string, playerId: string, options?: RequestOptions): Promise<Scorecard>;
 }

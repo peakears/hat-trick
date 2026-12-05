@@ -96,3 +96,19 @@ describe("leader bars and lead", () => {
     expect(leadLine([{ value: 5 }], undefined, fmt)).toBeUndefined();
   });
 });
+
+describe("leaders without teams", () => {
+  it("writes money whole, with thousands separated", async () => {
+    const { leaderValue, moneyLabel } = await import("./leaders");
+    expect(moneyLabel(30937524)).toBe("$30,937,524");
+    expect(moneyLabel(950)).toBe("$950");
+    expect(leaderValue(1080000.4, "money", String)).toBe("$1,080,000");
+  });
+
+  it("names the team, else the player's country", async () => {
+    const { leaderAffiliation } = await import("./leaders");
+    expect(leaderAffiliation({ team: { abbrev: "EDM" }, player: {} })).toBe("EDM");
+    expect(leaderAffiliation({ player: { country: "Scotland" } })).toBe("Scotland");
+    expect(leaderAffiliation({ player: {} })).toBe("");
+  });
+});

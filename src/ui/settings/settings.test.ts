@@ -44,6 +44,8 @@ describe("parseSettings", () => {
       leagueOrder: [],
       hiddenLeagues: [],
       teamAlerts: {},
+      favoritePlayers: [],
+      playerAlerts: {},
     });
   });
 
@@ -105,6 +107,8 @@ describe("parseSettings", () => {
       leagueOrder: [],
       hiddenLeagues: [],
       teamAlerts: {},
+      favoritePlayers: [],
+      playerAlerts: {},
     });
     expect(parseSettings(JSON.stringify({ theme: "purple", showBetting: true }))).toEqual({
       theme: "system",
@@ -133,6 +137,8 @@ describe("parseSettings", () => {
       leagueOrder: [],
       hiddenLeagues: [],
       teamAlerts: {},
+      favoritePlayers: [],
+      playerAlerts: {},
     });
   });
 
@@ -229,6 +235,8 @@ describe("loadSettings / saveSettings", () => {
       leagueOrder: ["nfl", "nhl", "nba"],
       hiddenLeagues: ["nba"],
       teamAlerts: { "nhl:TOR": { live: false } },
+      favoritePlayers: [{ league: "pga", id: "9478", name: "Scottie Scheffler" }],
+      playerAlerts: { "pga:9478": { reminders: false } },
     };
     await saveSettings(store, settings);
     expect(await loadSettings(store)).toEqual(settings);
@@ -242,6 +250,20 @@ describe("loadSettings / saveSettings", () => {
     ).teamAlerts;
     expect(parsed).toEqual({ "nhl:TOR": { live: false } });
     expect(parseSettings(JSON.stringify({ teamAlerts: [1, 2] })).teamAlerts).toEqual({});
+  });
+
+  it("keeps favourite players, dropping one it cannot read and repeats", () => {
+    const parsed = parseSettings(
+      JSON.stringify({
+        favoritePlayers: [
+          { league: "pga", id: "9478", name: "Scottie Scheffler" },
+          { league: "pga", id: "11378" },
+          { league: "pga", id: "9478", name: "Scottie Scheffler" },
+        ],
+      }),
+    );
+    expect(parsed.favoritePlayers).toEqual([{ league: "pga", id: "9478", name: "Scottie Scheffler" }]);
+    expect(parseSettings(JSON.stringify({ favoritePlayers: "x" })).favoritePlayers).toEqual([]);
   });
 
   it("shows every league on Scores unless one was picked there", () => {
