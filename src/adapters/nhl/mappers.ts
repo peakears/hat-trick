@@ -34,6 +34,8 @@ import type {
   TeamDetail,
   Penalty,
   PenaltyKind,
+  Shootout,
+  ShootoutAttempt,
   Venue,
 } from "../../domain";
 import { periodsMatchingScore, withUpcomingPeriods } from "../periods";
@@ -412,6 +414,33 @@ function shortName(raw: { firstName: { default: string }; lastName: { default: s
   if (!raw) return undefined;
   const first = raw.firstName.default.trim();
   return first ? `${first.charAt(0)}. ${raw.lastName.default}` : raw.lastName.default;
+}
+
+/**
+ * A shootout's attempts in shooting order (`sequence`), from the landing. Undefined for a game with no shootout, or
+ * one whose list is empty. A result other than "goal" or "save" (a miss wide or off the post, not seen yet) is a miss.
+ */
+export function mapShootout(raw: RawLanding["summary"]): Shootout | undefined {
+  const events = raw?.shootout?.events;
+  if (!events || events.length === 0) return undefined;
+  const attempts = [...events]
+    .sort((a, b) => a.sequence - b.sequence)
+    .map((e): ShootoutAttempt => {
+      const teamId = e.teamAbbrev.default;
+      const attempt: ShootoutAttempt = {
+        teamId,
+        player: { id: String(e.playerId), league: LEAGUE, name: shortName(e) ?? e.lastName.default, teamId },
+        result: e.result === "goal" ? "goal" : e.result === "save" ? "save" : "miss",
+        gameWinner: e.gameWinner === true,
+      };
+      // Optional fields only when known, so the shootout survives the cache's JSON round trip unchanged.
+      if (e.headshot) attempt.player.headshotUrl = e.headshot;
+      const video = attempt.result === "goal" ? nhlVideoUrl(e.highlightClipSharingUrl) : undefined;
+      if (video) attempt.videoUrl = video;
+      return attempt;
+    });
+  const video = nhlVideoUrl(raw?.shootout?.fullShootoutSharingUrl?.default);
+  return video ? { attempts, videoUrl: video } : { attempts };
 }
 
 /** The landing's penalties, flattened from per-period groups into the order taken. Undefined when it has no list. */
