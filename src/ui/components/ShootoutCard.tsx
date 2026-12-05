@@ -10,7 +10,7 @@ import { DIVIDER, tabular, useColors } from "../theme/theme";
 /**
  * A game decided by a shootout: a row per round with each team's shooter side by side, away on the left like the
  * score card, a filled check for a goal and an empty cross for a save or miss, "Winner" on the deciding goal, a play
- * button for a goal's video and, when the league has one, a link to the whole shootout. The caller hides it behind
+ * button for a goal's video and, beside the title when the league has one, for the whole shootout. The caller hides it behind
  * the spoiler shield.
  */
 export function ShootoutCard({ shootout, game }: { shootout: Shootout; game: Game }) {
@@ -56,9 +56,22 @@ export function ShootoutCard({ shootout, game }: { shootout: Shootout; game: Gam
 
   return (
     <View style={[styles.card, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.muted }]} accessibilityRole="header">
-        Shootout
-      </Text>
+      <View style={styles.titleRow}>
+        <Text style={[styles.title, { color: colors.muted }]} accessibilityRole="header">
+          Shootout
+        </Text>
+        {/* The whole shootout's video, a play button like each goal's. */}
+        {isOpenableVideoUrl(shootout.videoUrl) && (
+          <Pressable
+            onPress={() => shootout.videoUrl && openVideo(shootout.videoUrl, colors.card)}
+            hitSlop={8}
+            accessibilityRole="link"
+            accessibilityLabel="Watch the whole shootout"
+          >
+            <Ionicons name="play-circle-outline" size={22} color={colors.accent} />
+          </Pressable>
+        )}
+      </View>
       <View
         style={styles.row}
         accessible
@@ -81,17 +94,6 @@ export function ShootoutCard({ shootout, game }: { shootout: Shootout; game: Gam
           {side("home", r.home)}
         </View>
       ))}
-      {isOpenableVideoUrl(shootout.videoUrl) && (
-        <Pressable
-          onPress={() => shootout.videoUrl && openVideo(shootout.videoUrl, colors.card)}
-          accessibilityRole="link"
-          accessibilityLabel="Watch the whole shootout"
-          style={[styles.all, { borderTopColor: colors.border }]}
-          hitSlop={4}
-        >
-          <Text style={[styles.link, { color: colors.accent }]}>Watch the shootout ›</Text>
-        </Pressable>
-      )}
     </View>
   );
 }
@@ -106,6 +108,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
   },
+  titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", paddingVertical: 6 },
   row: { flexDirection: "row", alignItems: "center", paddingVertical: 7 },
   line: { borderTopWidth: DIVIDER },
@@ -118,6 +121,4 @@ const styles = StyleSheet.create({
   who: { flex: 1 },
   name: { fontSize: 14 },
   winner: { fontSize: 11, fontWeight: "700", marginTop: 1 },
-  all: { alignItems: "center", paddingTop: 10, paddingBottom: 4, marginTop: 2, borderTopWidth: DIVIDER },
-  link: { fontSize: 14, fontWeight: "700" },
 });
