@@ -53,7 +53,7 @@ export default function TabsLayout() {
         tabBarIconStyle: styles.iconBox,
       }}
     >
-      {/* The league tabs start with the league row; Settings is for every league. */}
+      {/* Every tab starts with the league row, which holds the Settings button. */}
       <Tabs.Screen
         name="index"
         options={{ title: "Scores", tabBarIcon: icon("calendar-outline", "calendar"), headerShown: false }}
@@ -66,7 +66,6 @@ export default function TabsLayout() {
         name="leaders"
         options={{ title: "Leaders", tabBarIcon: icon("trophy-outline", "trophy"), ...leagueBar }}
       />
-      <Tabs.Screen name="settings" options={{ title: "Settings", tabBarIcon: icon("settings-outline", "settings") }} />
     </Tabs>
   );
 }
