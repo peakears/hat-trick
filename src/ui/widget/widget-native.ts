@@ -4,7 +4,7 @@
 // every call here is a no-op elsewhere.
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import { Platform } from "react-native";
-import type { WidgetTaskHandlerProps } from "react-native-android-widget";
+import type { WidgetInfo, WidgetTaskHandlerProps } from "react-native-android-widget";
 import { getServices } from "../data/sports-data-context";
 import { loadWidget } from "./widget-data";
 import { removeWidgetTeam } from "./widget-store";
@@ -31,10 +31,10 @@ function library(): Lib | null {
   return lib;
 }
 
-/** What widget `widgetId` should draw now, in light and dark. */
-async function drawing(widgetId: number) {
-  const { view, settings } = await loadWidget(widgetId);
-  return layout!.renderTeamScore(view, settings);
+/** What a widget should draw now, in light and dark, laid out for its size. */
+async function drawing(info: Pick<WidgetInfo, "widgetId" | "width" | "height">) {
+  const { view, settings } = await loadWidget(info.widgetId);
+  return layout!.renderTeamScore(view, settings, { width: info.width, height: info.height });
 }
 
 async function onWidgetTask({ widgetInfo, widgetAction, renderWidget }: WidgetTaskHandlerProps): Promise<void> {
@@ -44,7 +44,7 @@ async function onWidgetTask({ widgetInfo, widgetAction, renderWidget }: WidgetTa
   }
   // Taps open a link (no click actions come here); added, update and resized all redraw.
   if (widgetAction === "WIDGET_CLICK") return;
-  renderWidget(await drawing(widgetInfo.widgetId));
+  renderWidget(await drawing(widgetInfo));
 }
 
 /**
@@ -64,14 +64,14 @@ export function registerWidgets(): void {
 export async function refreshWidgets(): Promise<void> {
   const k = library();
   if (!k) return;
-  await k.requestWidgetUpdate({ widgetName: WIDGET, renderWidget: (info) => drawing(info.widgetId) }).catch(() => {});
+  await k.requestWidgetUpdate({ widgetName: WIDGET, renderWidget: (info) => drawing(info) }).catch(() => {});
 }
 
 /** The picker draws the widget it set up (the library hands it a `renderWidget` for that widget). */
 export async function drawWidget(
-  widgetId: number,
+  info: WidgetInfo,
   render: (widget: ReturnType<Layout["renderTeamScore"]>) => void,
 ): Promise<void> {
   if (!library()) return;
-  render(await drawing(widgetId));
+  render(await drawing(info));
 }

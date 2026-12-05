@@ -1,10 +1,12 @@
 // What a home screen widget shows, loaded through the app's one SportsData (cache first, so a refresh usually costs
 // no request). Used by the widget's task, its team picker and the live score loop; the rules are in widget-view.ts.
+import { getLocales } from "expo-localization";
 import type { Settings } from "../settings/settings";
 import { loadSettings } from "../settings/settings";
 import { scoresToday } from "../common/format";
 import { applyTimeFormat } from "../common/clock-native";
 import { getServices } from "../data/sports-data-context";
+import { resolveRegion } from "../game/broadcasts";
 import { NO_REVEALS, isGameHidden } from "../spoilers/spoilers";
 import { widgetTeam } from "./widget-store";
 import { SETUP_VIEW, offlineView, widgetGame, widgetView, type WidgetTeam, type WidgetView } from "./widget-view";
@@ -44,7 +46,9 @@ export async function teamView(team: WidgetTeam, settings: Settings): Promise<Wi
     const only = settings.spoilerScope === "favorites" ? settings.favoriteTeams : undefined;
     // Reveals are in the app's memory only, so the widget always starts hidden while the shield is on.
     const hidden = game ? isGameHidden(game, settings.spoilerShield, NO_REVEALS, only) : false;
-    return widgetView(team, game, now, hidden);
+    // TV channels for the Settings choice, or the phone's region (no permission, no network).
+    const region = resolveRegion(settings.tvRegion, getLocales()[0]?.regionCode);
+    return widgetView(team, game, { now, hidden, region });
   } catch {
     return offlineView(team);
   }

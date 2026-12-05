@@ -62,7 +62,7 @@ function Picker({ widgetInfo, renderWidget, setResult }: WidgetConfigurationScre
     setSaving(true);
     try {
       await setWidgetTeam(store, widgetInfo.widgetId, { league: team.league, teamId: team.id });
-      await drawWidget(widgetInfo.widgetId, renderWidget);
+      await drawWidget(widgetInfo, renderWidget);
     } finally {
       setResult("ok");
     }

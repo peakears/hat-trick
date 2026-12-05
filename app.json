@@ -42,6 +42,7 @@
       [
         "react-native-android-widget",
         {
+          "fonts": ["./node_modules/@expo-google-fonts/barlow-semi-condensed/700Bold/BarlowSemiCondensed_700Bold.ttf"],
           "widgets": [
             {
               "name": "TeamScore",
