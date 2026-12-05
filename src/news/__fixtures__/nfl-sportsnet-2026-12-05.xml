@@ -1,0 +1,1538 @@
+<rss version="2.0" 
+xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+xmlns:wfw="http://wellformedweb.org/CommentAPI/" 
+xmlns:dc="http://purl.org/dc/elements/1.1/" 
+xmlns:atom="http://www.w3.org/2005/Atom" 
+xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" 
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/" 
+xmlns:media="http://search.yahoo.com/mrss/" 
+>	<channel>
+	<title>Sportsnet.ca</title>
+	<atom:link href="http://sportsnet.ca/football/nfl/feed/" rel="self" type="application/rss+xml" />
+	<link>http://sportsnet.ca/football/nfl/feed/</link>
+	
+	<lastBuildDate>Sat, 05 Dec 2026 04:54:47 EST</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+
+	<item  importance="normal">
+		<title>NFL Featured</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-top-collection ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-top-collection/#comments ]]></comments>
+		<pubDate>Mon, 07 Jul 2025 11:42:23 EDT</pubDate>
+		<modifiedDate>Mon, 01 Sep 2025 14:34:37 EDT</modifiedDate >
+		<dc:creator>Kellen Forrest</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6360223&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6360223" /><newsItemLayout>four_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Jalen-Hurts-2.jpg">
+<media:title>Jalen Hurts-2</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Jalen-Hurts-2.jpg" length="3779" type="image/jpeg" />
+</media:content>		<title>NFL, NFLPA launch independent investigation into Jalen Hurts&#8217; diagnosis</title>
+		<headline><![CDATA[NFL, NFLPA investigating Hurts' diagnosis]]></headline>
+		<collectionId>6360223</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel><![CDATA[]]></imageLabel>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-nflpa-launch-independent-investigation-into-jalen-hurts-diagnosis/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-nflpa-launch-independent-investigation-into-jalen-hurts-diagnosis//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:39:53 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:50:26 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765002&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1229">PHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|philadelphia eagles|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Carolina-Panthers-running-back-Chuba-Hubbard.jpg">
+<media:credit>Chris O'Meara/AP</media:credit>
+<media:title>Carolina Panthers running back Chuba Hubbard</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Carolina-Panthers-running-back-Chuba-Hubbard.jpg" length="3903" type="image/jpeg" />
+</media:content>		<title>Canada&#8217;s Hubbard chose football over hockey, now thriving for Panthers in NFL</title>
+		<headline><![CDATA[Canada's Hubbard thriving for Panthers]]></headline>
+		<collectionId>6360223</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/canadas-hubbard-chose-football-over-hockey-now-thriving-for-panthers-in-nfl/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/canadas-hubbard-chose-football-over-hockey-now-thriving-for-panthers-in-nfl//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:39:24 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:39:25 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[Feature]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765010&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1209">CAR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|carolina panthers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Kansas-City-Chiefs-running-back-Kenneth-Walker.jpg">
+<media:credit>Mark J. Terrill/AP</media:credit>
+<media:title>Kansas City Chiefs running back Kenneth Walker</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Kansas-City-Chiefs-running-back-Kenneth-Walker.jpg" length="4218" type="image/jpeg" />
+</media:content>		<title>Walker scores go-ahead TD in return as Chiefs beat Rams</title>
+		<headline><![CDATA[Walker returns, leads Chiefs past Rams]]></headline>
+		<collectionId>6360223</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/walker-scores-go-ahead-td-in-return-as-chiefs-beat-rams/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/walker-scores-go-ahead-td-in-return-as-chiefs-beat-rams//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 23:22:46 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 00:13:28 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764678&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1220">KC</team>
+			<team id="1234">LAR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|kansas city chiefs ; los angeles rams|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/allen.jpg">
+<media:credit>Adrian Kraus/AP</media:credit>
+<media:title>allen</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/allen.jpg" length="4460" type="image/jpeg" />
+</media:content>		<title>NFL Week 13 Pick ‘Ems: Bills aim for revenge against Patriots</title>
+		<headline><![CDATA[Week 13 Pick ‘Ems: Bills aim for revenge against Patriots]]></headline>
+		<collectionId>6360223</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-week-13-pick-ems-bills-aim-for-revenge-against-patriots/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-week-13-pick-ems-bills-aim-for-revenge-against-patriots//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 12:29:39 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 12:37:36 EST</modifiedDate >
+		<dc:creator>Zac Phillips</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764022&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1208">BUF</team>
+			<team id="1223">NE</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|buffalo bills ; new england patriots|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NFL Headlines</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-headlines ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-headlines/#comments ]]></comments>
+		<pubDate>Thu, 07 Sep 2023 17:48:42 EDT</pubDate>
+		<modifiedDate>Tue, 22 Jul 2025 12:48:15 EDT</modifiedDate >
+		<dc:creator>Noah Love</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=5747200&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="5747200" /><newsItemLayout>headlines_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-18.jpg">
+<media:title>Brock Purdy</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-18.jpg" length="4063" type="image/jpeg" />
+</media:content>		<title>49ers&#8217; Brock Purdy downgraded to questionable due to personal reasons</title>
+		<headline><![CDATA[49ers' Purdy downgraded to questionable]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/49ers-brock-purdy-downgraded-to-questionable-due-to-personal-reasons/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/49ers-brock-purdy-downgraded-to-questionable-due-to-personal-reasons//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 19:22:16 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 19:22:21 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765292&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1233">SF</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|san francisco 49ers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Los-Angeles-Rams-defensive-end-Myles-Garrett.jpg">
+<media:credit>Mark J. Terrill/AP</media:credit>
+<media:title>Los Angeles Rams defensive end Myles Garrett</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Los-Angeles-Rams-defensive-end-Myles-Garrett.jpg" length="3120" type="image/jpeg" />
+</media:content>		<title>Rams&#8217; Myles Garrett week-to-week with hamstring injury, Matthew Stafford&#8217;s shoulder is fine</title>
+		<headline><![CDATA[Rams' Garrett week-to-week, Stafford fine]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/rams-myles-garrett-week-to-week-with-hamstring-injury-matthew-staffords-shoulder-is-fine/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/rams-myles-garrett-week-to-week-with-hamstring-injury-matthew-staffords-shoulder-is-fine//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 19:44:02 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 19:44:08 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765303&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1234">LAR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|los angeles rams|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-19.jpg">
+<media:title>Cam Skattebo</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-19.jpg" length="3332" type="image/jpeg" />
+</media:content>		<title>Giants&#8217; Skattebo ruled out vs. 49ers, Singletary to lead backfield</title>
+		<headline><![CDATA[Giants' Skattebo ruled out vs. 49ers]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/giants-skattebo-ruled-out-vs-49ers-singletary-to-lead-backfield/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/giants-skattebo-ruled-out-vs-49ers-singletary-to-lead-backfield//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:02:01 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:10:30 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765184&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1226">NYG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|new york giants|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/lock.jpg">
+<media:credit>(Lindsey Wasson/AP Photo)</media:credit>
+<media:title>lock</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/lock.jpg" length="4247" type="image/jpeg" />
+</media:content>		<title>AP source: Seahawks backup QB Drew Lock to undergo season-ending elbow surgery</title>
+		<headline><![CDATA[AP source: Seahawks' Lock done for season]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/ap-source-seahawks-backup-qb-drew-lock-to-undergo-season-ending-elbow-surgery/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/ap-source-seahawks-backup-qb-drew-lock-to-undergo-season-ending-elbow-surgery//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 18:05:42 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 18:05:48 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765273&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1232">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|seattle seahawks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10.jpg">
+<media:title>jags</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10.jpg" length="3889" type="image/jpeg" />
+</media:content>		<title>Jaguars rule out WR Parker Washington, RB Bhayshul Tuten and TE Brenton Strange vs. Bears</title>
+		<headline><![CDATA[Jaguars rule out offensive trio vs. Bears]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/jaguars-rule-out-wr-parker-washington-rb-bhayshul-tuten-and-te-brenton-strange-vs-bears/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/jaguars-rule-out-wr-parker-washington-rb-bhayshul-tuten-and-te-brenton-strange-vs-bears//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:08:11 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:08:18 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765215&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1219">JAX</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|jacksonville jaguars|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-15-1.jpg">
+<media:title>Michael Penix Jr.</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-15-1.jpg" length="4098" type="image/jpeg" />
+</media:content>		<title>Falcons&#8217; Michael Penix Jr. listed as questionable vs. Lions with back injury</title>
+		<headline><![CDATA[Falcons' Penix Jr. questionable vs. Lions]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/falcons-michael-penix-jr-listed-as-questionable-vs-lions-with-back-injury/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/falcons-michael-penix-jr-listed-as-questionable-vs-lions-with-back-injury//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 14:19:27 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:10:59 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765054&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-16-1.jpg">
+<media:title>Joe Burrow/Tee Higgins</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-16-1.jpg" length="4314" type="image/jpeg" />
+</media:content>		<title>Bengals&#8217; Burrow, Higgins questionable vs. Browns</title>
+		<headline><![CDATA[Burrow, Higgins questionable vs. Browns]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/bengals-burrow-higgins-questionable-vs-browns/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/bengals-burrow-higgins-questionable-vs-browns//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 15:37:16 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 15:38:26 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765116&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/49ers-1.jpg">
+<media:title>49ers</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/49ers-1.jpg" length="3894" type="image/jpeg" />
+</media:content>		<title>Week 13 NFL playoff scenarios: 49ers could clinch first spot</title>
+		<headline><![CDATA[How 49ers can clinch first playoff spot]]></headline>
+		<collectionId>5747200</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/week-13-nfl-playoff-scenarios-49ers-could-clinch-first-spot/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/week-13-nfl-playoff-scenarios-49ers-could-clinch-first-spot//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 12:56:24 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 12:56:30 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763444&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1233">SF</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|san francisco 49ers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NFL Top Videos</title>
+		<headline><![CDATA[Top Videos ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-top-videos-2 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nfl-top-videos-2/#comments ]]></comments>
+		<pubDate>Mon, 01 Sep 2025 14:54:17 EDT</pubDate>
+		<modifiedDate>Mon, 01 Sep 2025 14:54:17 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6395817&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6395817" /><newsItemLayout>carousel_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409249274112.jpg">
+<media:title>17963568686764651</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409249274112.jpg" length="3773" type="image/jpeg" />
+</media:content>		<title>Chiefs&#8217; Walker III scores TD, Kelce catches two-point conversion</title>
+		<headline><![CDATA[Chiefs' Walker III scores TD, Kelce catches two-point conversion]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/chiefs-walker-iii-scores-td-kelce-catches-two-point-conversion/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/chiefs-walker-iii-scores-td-kelce-catches-two-point-conversion//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 23:02:04 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 23:03:01 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764651&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1220">KC</team>
+			<team id="1234">LAR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|kansas city chiefs ; los angeles rams|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="20159"><![CDATA[ NFL Top Plays ]]></strip><brightcove id="6409249274112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/c65567f2-f127-492e-b53c-a8b11527e400/a549a0ca-f027-4204-bdfa-1c957fc767c3/160x90/match/image.jpg</image><authors><author id="848">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409185147112.jpg">
+<media:title>17962637476763743</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409185147112.jpg" length="2730" type="image/jpeg" />
+</media:content>		<title>How do McCarthy and Steelers move forward after drama-filled week?</title>
+		<headline><![CDATA[How do McCarthy and Steelers move forward after drama-filled week?]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/how-do-mccarthy-and-steelers-move-forward-after-drama-filled-week/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/how-do-mccarthy-and-steelers-move-forward-after-drama-filled-week//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 21:11:07 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 21:11:07 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6763743&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1211">CIN</team>
+			<team id="1212">CLE</team>
+			<team id="1145">KC</team>
+			<team id="1234">LAR</team>
+			<team id="1230">PIT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|cincinnati bengals ; cleveland browns ; kansas city royals ; los angeles rams ; pittsburgh steelers|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="13467"><![CDATA[ NFL News ]]></strip><brightcove id="6409185147112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/d24659b6-9f37-424d-a1f7-37a140e9d315/d0cab2c0-8d07-414c-9af3-c605d858f50c/160x90/match/image.jpg</image><authors><author id="687">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409155937112.jpg">
+<media:title>17962255876763331</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409155937112.jpg" length="2608" type="image/jpeg" />
+</media:content>		<title>Does Lions&#8217; signing of former All-Pro LB Wagner help team&#8217;s odds in NFC?</title>
+		<headline><![CDATA[Does Lions' signing of former All-Pro LB Wagner help team's odds in NFC?]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/does-lions-signing-of-former-all-pro-lb-wagner-help-teams-odds-in-nfc/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/does-lions-signing-of-former-all-pro-lb-wagner-help-teams-odds-in-nfc//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 10:37:45 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 10:37:45 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6763331&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1215">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|detroit lions|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="21431"><![CDATA[ VSiN's By The Books ]]></strip><brightcove id="6409155937112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/7e78bde7-795d-40b3-a296-0d808cf6c3ff/ba4c3500-edba-4014-9d17-631bd1c54645/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409150959112.jpg">
+<media:title>17962187486763225</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409150959112.jpg" length="3684" type="image/jpeg" />
+</media:content>		<title>How the chaotic QB carousel has affected the AFC futures market</title>
+		<headline><![CDATA[How the chaotic QB carousel has affected the AFC futures market]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/how-the-chaotic-qb-carousel-has-affected-the-afc-futures-market/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/how-the-chaotic-qb-carousel-has-affected-the-afc-futures-market//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 08:47:29 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 08:47:29 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<category><![CDATA[sports betting]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6763225&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1217">HOU</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|houston texans|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="13467"><![CDATA[ NFL News ]]></strip><strip catid="20517"><![CDATA[ SN Bets ]]></strip><strip catid="21431"><![CDATA[ VSiN's By The Books ]]></strip><brightcove id="6409150959112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/de44af71-e7a1-433e-82f0-0b3c1ad948f2/0bf01920-cc63-4a9d-984e-ab0fad424558/160x90/match/image.jpg</image><tags><tag>sports betting</tag></tags><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409085466112.jpg">
+<media:title>17961325876762273</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409085466112.jpg" length="3206" type="image/jpeg" />
+</media:content>		<title>Why you should lean towards Sanders, Browns in Week 13 vs. Bengals</title>
+		<headline><![CDATA[Why you should lean towards Sanders, Browns in Week 13 vs. Bengals]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/why-you-should-lean-towards-sanders-browns-in-week-13-vs-bengals/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/why-you-should-lean-towards-sanders-browns-in-week-13-vs-bengals//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 08:46:05 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 08:46:05 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6762273&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1211">CIN</team>
+			<team id="1212">CLE</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|cleveland browns ; cincinnati bengals|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="21431"><![CDATA[ VSiN's By The Books ]]></strip><brightcove id="6409085466112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/ae18c632-6d19-455f-b0b3-a27a69284702/d269c588-d8ae-447a-8cd9-25f64dd9b20d/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409071150112.jpg">
+<media:title>17960947876762087</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409071150112.jpg" length="2868" type="image/jpeg" />
+</media:content>		<title>Buccaneers&#8217; Irving kicks off second half with massive 69-yard TD run</title>
+		<headline><![CDATA[Buccaneers' Irving kicks off second half with massive 69-yard TD run ]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/buccaneers-irving-kicks-off-second-half-with-massive-69-yard-td-run/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/buccaneers-irving-kicks-off-second-half-with-massive-69-yard-td-run//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 22:13:32 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 22:13:32 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6762087&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1209">CAR</team>
+			<team id="1235">TB</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|carolina panthers ; tampa bay buccaneers|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="13465"><![CDATA[ NFL Game Highlights ]]></strip><brightcove id="6409071150112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/e91459d7-a050-4fd7-be35-8d98425a7d8b/294d3358-560f-4e86-b00e-0887742baef6/160x90/match/image.jpg</image><authors><author id="698">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409066758112.jpg">
+<media:title>17960907096762019</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409066758112.jpg" length="3150" type="image/jpeg" />
+</media:content>		<title>Panthers&#8217; Hubbard rips 48-yard run to set up rushing TD</title>
+		<headline><![CDATA[Panthers' Hubbard rips 48-yard run to set up rushing TD]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/panthers-hubbard-rips-48-yard-run-to-set-up-rushing-td/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/panthers-hubbard-rips-48-yard-run-to-set-up-rushing-td//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 21:11:56 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 21:11:56 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6762019&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1209">CAR</team>
+			<team id="1235">TB</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|carolina panthers ; tampa bay buccaneers|na ]]>		</contentTags>
+<type>video</type><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="20159"><![CDATA[ NFL Top Plays ]]></strip><brightcove id="6409066758112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/ee1fd90c-d4b5-43c2-a73e-f9c692ab805d/c4e5a8ac-3bd2-4a6c-bd17-8927d587891f/160x90/match/image.jpg</image><authors><author id="687">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409044986112.jpg">
+<media:title>17960575876761421</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/6409044986112.jpg" length="3193" type="image/jpeg" />
+</media:content>		<title>Is it time for the Seahawks to move on from Darnold, go with Lock at QB?</title>
+		<headline><![CDATA[Is it time for the Seahawks to move on from Darnold, go with Lock at QB?]]></headline>
+		<collectionId>6395817</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/video/is-it-time-for-the-seahawks-to-move-on-from-darnold-go-with-lock-at-qb/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/video/is-it-time-for-the-seahawks-to-move-on-from-darnold-go-with-lock-at-qb//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 11:54:24 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 11:56:33 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6761421&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1232">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|seattle seahawks|na ]]>		</contentTags>
+<type>video</type><strip catid="21579"><![CDATA[ JD Bunkis Podcast ]]></strip><strip catid="13379"><![CDATA[ NFL ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><brightcove id="6409044986112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/250d02be-9c31-4fe3-b9dd-70ee80abc01a/a6a19489-09d2-4215-ac58-0ba66819d16b/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-14-2.jpg">
+<media:title>Chimere Dike</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-14-2.jpg" length="3551" type="image/jpeg" />
+</media:content>		<title>Titans All-Pro returner Chimere Dike to undergo season-ending surgery</title>
+		<headline><![CDATA[Titans' Dike out for rest of season]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/titans-all-pro-returner-chimere-dike-to-undergo-season-ending-surgery/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/titans-all-pro-returner-chimere-dike-to-undergo-season-ending-surgery//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 13:29:41 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 13:29:48 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765040&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1236">TEN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|tennessee titans|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-13-1.jpg">
+<media:title>Kedon Slovis</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-13-1.jpg" length="4066" type="image/jpeg" />
+</media:content>		<title>Cardinals to start Slovis at quarterback vs. Eagles, Beck ruled out</title>
+		<headline><![CDATA[Cardinals to start Slovis at QB vs. Eagles]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/cardinals-to-start-slovis-at-quarterback-vs-eagles-beck-ruled-out/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/cardinals-to-start-slovis-at-quarterback-vs-eagles-beck-ruled-out//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 13:23:53 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 13:36:51 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765011&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hoecht.jpg">
+<media:title>hoecht</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hoecht.jpg" length="4219" type="image/jpeg" />
+</media:content>		<title>Canada&#8217;s Hoecht, Holland nominated for NFL&#8217;s Paul J. Tagliabue award</title>
+		<headline><![CDATA[Two Canadians nominated for new award]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/canadas-hoecht-holland-nominated-for-nfls-paul-j-tagliabue-award/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/canadas-hoecht-holland-nominated-for-nfls-paul-j-tagliabue-award//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 10:40:44 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 11:02:11 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763325&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1208">BUF</team>
+			<team id="1226">NYG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|buffalo bills ; new york giants|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/851235c3a096bccaa95803f2593e364af8bef37c2ab200d9dce16f9f50373b27.jpg">
+<media:credit>(Matt Slocum/AP)</media:credit>
+<media:title>851235c3a096bccaa95803f2593e364af8bef37c2ab200d9dce16f9f50373b27</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/851235c3a096bccaa95803f2593e364af8bef37c2ab200d9dce16f9f50373b27.jpg" length="2827" type="image/jpeg" />
+</media:content>		<title>Aikman won&#8217;t return to ESPN after NFL season, agent says</title>
+		<headline><![CDATA[Agent: Aikman leaving ESPN after season]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/aikman-wont-return-to-espn-after-nfl-season-agent-says/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/aikman-wont-return-to-espn-after-nfl-season-agent-says//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 18:22:53 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 19:02:25 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764413&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/33e647920e0766495600de4175ffe480fc84346804dca5f076433835e8280bc5.jpg">
+<media:credit>(Peter Joneleit/AP)</media:credit>
+<media:title>33e647920e0766495600de4175ffe480fc84346804dca5f076433835e8280bc5</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/33e647920e0766495600de4175ffe480fc84346804dca5f076433835e8280bc5.jpg" length="3884" type="image/jpeg" />
+</media:content>		<title>Lawmakers pass bill that could lead to new Bears stadium in Illinois</title>
+		<headline><![CDATA[New Bears stadium bill passes in Illinois]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/lawmakers-pass-bill-that-could-lead-to-new-bears-stadium-in-illinois/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/lawmakers-pass-bill-that-could-lead-to-new-bears-stadium-in-illinois//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 18:18:16 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 21:05:47 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764404&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1210">CHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|chicago bears|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2025/03/bobby-wagner.jpg">
+<media:title>bobby wagner</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2025/03/bobby-wagner.jpg" length="4513" type="image/jpeg" />
+</media:content>		<title>Lions sign 10-time Pro Bowl LB Bobby Wagner</title>
+		<headline><![CDATA[Lions sign 10-time Pro Bowl LB Wagner]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-lions-to-sign-10-time-pro-bowl-lb-bobby-wagner/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-lions-to-sign-10-time-pro-bowl-lb-bobby-wagner//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 08:48:36 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 14:36:49 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763224&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1215">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|detroit lions|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/ngata.jpg">
+<media:credit>Jeff Roberson/AP</media:credit>
+<media:title>ngata</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/ngata.jpg" length="2942" type="image/jpeg" />
+</media:content>		<title>Haloti Ngata, All-Pro DT and Super Bowl champion, dies at 42</title>
+		<headline><![CDATA[All-Pro DT Haloti Ngata dies at 42]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/haloti-ngata-all-pro-dt-and-super-bowl-champion-dies-at-42/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/haloti-ngata-all-pro-dt-and-super-bowl-champion-dies-at-42//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 21:30:46 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 00:12:58 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<category><![CDATA[noads]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762027&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1207">BAL</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|baltimore ravens|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Von-Miller.jpg">
+<media:credit>Tony Gutierrez/AP</media:credit>
+<media:title>Von Miller</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Von-Miller.jpg" length="3263" type="image/jpeg" />
+</media:content>		<title>Giants claim LB Von Miller off waivers</title>
+		<headline><![CDATA[Reports: Giants claim OLB Von Miller]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/reports-giants-claim-lb-von-miller-off-waivers/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/reports-giants-claim-lb-von-miller-off-waivers//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 17:25:20 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 19:41:54 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763642&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1213">DAL</team>
+			<team id="1226">NYG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|dallas cowboys ; new york giants|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/philpot.jpg">
+<media:title>philpot</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/philpot.jpg" length="4174" type="image/jpeg" />
+</media:content>		<title>Report: Alouettes WR Tyson Philpot, Stampeders WR Jalen Philpot work out for Jets</title>
+		<headline><![CDATA[Report: Philpot twins work out for Jets]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-alouettes-wr-tyson-philpot-stampeders-wr-jalen-philpot-work-out-for-jets/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-alouettes-wr-tyson-philpot-stampeders-wr-jalen-philpot-work-out-for-jets//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 11:30:20 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 11:48:03 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[Alouettes]]></category>
+		<category><![CDATA[Stampeders]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762358&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1238" url="https://www.sportsnet.ca/football/cfl/">CFL</league>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|cfl ; nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched><![CDATA[{"Leagues":"cfl","AdvertiserId":"12362904"}]]></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-17-1.jpg">
+<media:title>Tyler Shough</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-17-1.jpg" length="3928" type="image/jpeg" />
+</media:content>		<title>Report: Saints quarterback Tyler Shough out indefinitely</title>
+		<headline><![CDATA[Report: Saints QB Shough out indefinitely]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-saints-quarterback-tyler-shough-out-indefinitely/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-saints-quarterback-tyler-shough-out-indefinitely//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 14:11:26 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 14:11:46 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762504&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1225">NO</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|new orleans saints|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/09/sam-darnold.jpg">
+<media:credit>Lindsey Wasson/AP</media:credit>
+<media:title>sam darnold</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/09/sam-darnold.jpg" length="4541" type="image/jpeg" />
+</media:content>		<title>Seahawks coach Mike Macdonald sticking with Sam Darnold</title>
+		<headline><![CDATA[Mike Macdonald sticking with Sam Darnold]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/seahawks-coach-mike-macdonald-sticking-with-sam-darnold/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/seahawks-coach-mike-macdonald-sticking-with-sam-darnold//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 16:45:48 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 20:43:16 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761759&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1232">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|seattle seahawks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2025/11/Untitled-design-41-1.jpg">
+<media:credit>Jack Dempsey/AP</media:credit>
+<media:title>J.K. Dobbins</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2025/11/Untitled-design-41-1.jpg" length="3593" type="image/jpeg" />
+</media:content>		<title>Broncos cut RB J.K. Dobbins after his conduct suspension</title>
+		<headline><![CDATA[Broncos cut RB J.K. Dobbins]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-broncos-dobbins-in-process-of-parting-ways/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-broncos-dobbins-in-process-of-parting-ways//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 15:31:29 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 18:25:33 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763561&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2024/02/Watosn.jpg">
+<media:credit>Matt Patterson/AP</media:credit>
+<media:title>Watosn</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2024/02/Watosn.jpg" length="2590" type="image/jpeg" />
+</media:content>		<title>Browns QB Deshaun Watson out for season after knee injury</title>
+		<headline><![CDATA[Browns' Deshaun Watson out for the season]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-browns-qb-deshaun-watsons-season-expected-to-be-over-after-acl-tear/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-browns-qb-deshaun-watsons-season-expected-to-be-over-after-acl-tear//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 09:48:28 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 17:34:37 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761290&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1212">CLE</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|cleveland browns|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-6.jpg">
+<media:title>Pittsburgh Steelers</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-6.jpg" length="3003" type="image/jpeg" />
+</media:content>		<title>Steelers place DT Derrick Harmon on injured reserve for second time this season</title>
+		<headline><![CDATA[Steelers place DT Derrick Harmon on IR]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/steelers-place-dt-derrick-harmon-on-injured-reserve-for-second-time-this-season/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/steelers-place-dt-derrick-harmon-on-injured-reserve-for-second-time-this-season//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 13:38:36 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 13:38:42 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762486&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1230">PIT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|pittsburgh steelers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/CP177231501.jpg">
+<media:credit>(AJ Mast/AP)</media:credit>
+<media:title>CP177231501</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/CP177231501.jpg" length="4560" type="image/jpeg" />
+</media:content>		<title>AP Source: Falcons to sign former Colts QB Daniel Jones</title>
+		<headline><![CDATA[Source: Falcons to sign QB Daniel Jones]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-falcons-to-sign-quarterback-daniel-jones/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-falcons-to-sign-quarterback-daniel-jones//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 13:36:03 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 14:49:29 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761558&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1206">ATL</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|atlanta falcons|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/campbell.jpg">
+<media:credit>Rick Scuteri/AP</media:credit>
+<media:title>campbell</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/campbell.jpg" length="4489" type="image/jpeg" />
+</media:content>		<title>Lions LB Jack Campbell improving from neck injury, coach Dan Campbell says</title>
+		<headline><![CDATA[Lions' Campbell improving, coach says]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/lions-lb-jack-campbell-improving-from-neck-injury-coach-dan-campbell-says/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/lions-lb-jack-campbell-improving-from-neck-injury-coach-dan-campbell-says//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 17:44:15 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 17:44:17 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761865&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1215">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|detroit lions|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/jamar-cain.jpg">
+<media:title>jamar cain</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/jamar-cain.jpg" length="2306" type="image/jpeg" />
+</media:content>		<title>Broncos defensive line coach Jamar Cain dead at 46</title>
+		<headline><![CDATA[Broncos DL coach Jamar Cain dead at 46]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/broncos-defensive-line-coach-jamar-cain-dead-at-46/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/broncos-defensive-line-coach-jamar-cain-dead-at-46//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 15:52:43 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 19:43:36 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761740&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1214">DEN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|denver broncos|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/washington_malik1280.jpg">
+<media:credit>Rebecca Blackwell/AP</media:credit>
+<media:title>washington_malik1280</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/washington_malik1280.jpg" length="3112" type="image/jpeg" />
+</media:content>		<title>Report: Dolphins&#8217; Malik Washington out for season with torn ACL</title>
+		<headline><![CDATA[Report: Dolphins' Washington out for year]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/report-dolphins-malik-washington-out-for-season-with-torn-acl/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/report-dolphins-malik-washington-out-for-season-with-torn-acl//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 12:47:35 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 12:48:01 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761469&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1221">MIA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|miami dolphins|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/nando-1.jpg">
+<media:credit>David Richard/AP</media:credit>
+<media:title>nando (1)</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/nando-1.jpg" length="3431" type="image/jpeg" />
+</media:content>		<title>NFL Week 12 takeaways: Mendoza’s first win opens new chapter for Raiders</title>
+		<headline><![CDATA[Week 12 takeaways: Mendoza’s first win opens new chapter for Raiders]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-week-12-takeaways-mendozas-first-win-opens-new-chapter-for-raiders/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/nfl-week-12-takeaways-mendozas-first-win-opens-new-chapter-for-raiders//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 00:53:54 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 00:56:55 EST</modifiedDate >
+		<dc:creator>Emily Sadler</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761198&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1212">CLE</team>
+			<team id="1144">HOU</team>
+			<team id="1219">JAX</team>
+			<team id="1228">LV</team>
+			<team id="1226">NYG</team>
+			<team id="1232">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|las vegas raiders ; cleveland browns ; seattle seahawks ; houston astros ; new york giants ; jacksonville jaguars|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/walker-little.jpg">
+<media:title>walker little</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/walker-little.jpg" length="4541" type="image/jpeg" />
+</media:content>		<title>Jaguars lose LT Walker Little, CB Jarrian Jones to season-ending knee injuries</title>
+		<headline><![CDATA[Jaguars lose LT Little, CB Jones to injury]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/jaguars-lose-lt-walker-little-cb-jarrian-jones-to-season-ending-knee-injuries/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/jaguars-lose-lt-walker-little-cb-jarrian-jones-to-season-ending-knee-injuries//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 14:19:19 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 14:19:21 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761640&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="19611" url="https://www.sportsnet.ca/football/ncaa-mens-football/">NCAA Men's Football</league>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1219">JAX</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl ; ncaa men's football|sports|jacksonville jaguars|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/nyg.jpg">
+<media:credit>Jeff Roberson/AP</media:credit>
+<media:title>nyg</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/nyg.jpg" length="4789" type="image/jpeg" />
+</media:content>		<title>Xavier Gipson&#8217;s punt return TD helps Giants rally past Colts</title>
+		<headline><![CDATA[Punt return TD gets Giants past Colts]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/xavier-gipsons-punt-return-td-helps-giants-rally-past-colts/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/xavier-gipsons-punt-return-td-helps-giants-rally-past-colts//#comments ]]></comments>
+		<pubDate>Sun, 29 Nov 2026 17:13:39 EST</pubDate>
+		<modifiedDate>Sun, 29 Nov 2026 18:30:04 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6760774&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+		</sports>
+		<leagues>
+			<league id="1203" url="https://www.sportsnet.ca/football/nfl/">NFL</league>
+		</leagues>
+		<teams>
+			<team id="1218">IND</team>
+			<team id="1226">NYG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football|nfl|sports|indianapolis colts ; new york giants|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	</channel>
+</rss>

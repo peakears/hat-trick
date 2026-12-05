@@ -210,7 +210,7 @@ describe("mergeNews", () => {
 });
 
 describe("sources", () => {
-  it("lists the NHL's outlets and none yet for leagues without", () => {
+  it("lists six outlets for each league, unique ids, and none for a league without", () => {
     expect(newsSourcesFor("nhl").map((s) => s.id)).toEqual([
       "dailyfaceoff",
       "yahoo",
@@ -219,7 +219,45 @@ describe("sources", () => {
       "hockeynews",
       "hockeywriters",
     ]);
-    expect(newsSourcesFor("nba")).toEqual([]);
+    expect(newsSourcesFor("nba")).toHaveLength(6);
+    expect(newsSourcesFor("nfl")).toHaveLength(6);
+    expect(newsSourcesFor("mlb")).toEqual([]);
+    expect(new Set(NEWS_SOURCES.map((s) => s.id)).size).toBe(NEWS_SOURCES.length);
     for (const s of NEWS_SOURCES) expect(isArticleUrl(s.url), s.id).toBe(true);
+  });
+});
+
+describe("NBA and NFL", () => {
+  // Recorded on 2026-12-05 around 5 am UTC.
+  const AT = Date.UTC(2026, 11, 5, 5, 10);
+  const stories = (league: string) =>
+    mergeNews(
+      newsSourcesFor(league).flatMap((s) => parseFeed(fixture(s.id), s, AT).items),
+      AT,
+    );
+  const outletsOf = (list: ReturnType<typeof stories>, start: string) => {
+    const story = list.find((s) => [s.lead, ...s.also].some((i) => i.title.startsWith(start)))!;
+    return new Set([story.lead, ...story.also].map((i) => i.sourceId));
+  };
+
+  it("reads every recorded feed, keeping only the league's own links", () => {
+    for (const league of ["nba", "nfl"]) {
+      for (const s of newsSourcesFor(league)) {
+        const { items, invalid } = parseFeed(fixture(s.id), s, AT);
+        expect(invalid, s.id).toBe(0);
+        expect(items.length, s.id).toBeGreaterThan(5);
+        for (const i of items) expect(onSourceSite(i.url, s), i.url).toBe(true);
+      }
+    }
+    // CBS's betting picks and ESPN's fantasy columns are left out.
+    const nba = stories("nba").flatMap((s) => [s.lead, ...s.also]);
+    expect(nba.some((i) => /\/(betting|fantasy)\//.test(i.url))).toBe(false);
+  });
+
+  it("makes one story of the same news from several outlets", () => {
+    expect(outletsOf(stories("nba"), "Dejounte Murray-Jalen Green trade grades").size).toBeGreaterThanOrEqual(4);
+    expect(outletsOf(stories("nba"), "Kings fire head coach Doug Christie").size).toBeGreaterThanOrEqual(3);
+    expect(outletsOf(stories("nfl"), "Myles Garrett week-to-week").size).toBeGreaterThanOrEqual(3);
+    expect(outletsOf(stories("nfl"), "Illinois Legislature Passes Bears-Endorsed Stadium Bill").size).toBe(3);
   });
 });
