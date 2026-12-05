@@ -309,8 +309,8 @@ export const RawLeadersResponseSchema = z.record(z.string(), z.array(RawLeaderSc
 
 // ---------- Game landing (/gamecenter/{id}/landing) ----------
 // Verified on 2026-11-20 against a final game (summary.threeStars present) and a scheduled one
-// (no summary at all). Live games and the short "FINAL" state are unverified. The three stars and
-// the penalties are read; the rest of the response (scoring, which /score already gives) is ignored.
+// (no summary at all). Live games and the short "FINAL" state are unverified. The three stars,
+// the penalties and the shootout are read; the rest of the response (scoring, which /score already gives) is ignored.
 
 export const RawThreeStarSchema = z.object({
   star: z.number(), // 1, 2, 3
@@ -354,6 +354,22 @@ export const RawPenaltyPeriodSchema = z.object({
   penalties: lenientArray(RawPenaltySchema, "summary.penalties.penalties"),
 });
 
+// One shootout attempt, from summary.shootout.events in shooting order. Verified on 2026-12-04 against 2026020447
+// (WPG at UTA, 6-5 SO, five attempts): `result` "save" and "goal" seen; a miss wide or off the post is unverified
+// (anything but "goal" is treated as no goal). Only a goal has the clip fields. The scores are the shootout's.
+export const RawShootoutAttemptSchema = z.object({
+  sequence: z.number(),
+  playerId: z.number(),
+  teamAbbrev: LocalizedSchema,
+  firstName: LocalizedSchema,
+  lastName: LocalizedSchema,
+  result: z.string(),
+  gameWinner: bool("shootout.gameWinner"),
+  shotType: str("shootout.shotType"),
+  headshot: str("shootout.headshot"),
+  highlightClipSharingUrl: str("shootout.highlightClipSharingUrl"),
+});
+
 export const RawLandingSchema = z.object({
   id: z.number(),
   specialEvent: minor(RawSpecialEventSchema, "specialEvent"),
@@ -361,6 +377,15 @@ export const RawLandingSchema = z.object({
     z.object({
       threeStars: lenientArray(RawThreeStarSchema, "summary.threeStars"),
       penalties: lenientArray(RawPenaltyPeriodSchema, "summary.penalties"),
+      // Only in a game decided by a shootout.
+      shootout: minor(
+        z.object({
+          events: lenientArray(RawShootoutAttemptSchema, "summary.shootout.events"),
+          // A video of the whole shootout on nhl.com.
+          fullShootoutSharingUrl: minor(LocalizedSchema, "summary.shootout.fullShootoutSharingUrl"),
+        }),
+        "summary.shootout",
+      ),
     }),
     "summary",
   ),
@@ -584,6 +609,7 @@ export type RawThreeStar = z.output<typeof RawThreeStarSchema>;
 export type RawLanding = z.output<typeof RawLandingSchema>;
 export type RawPenalty = z.output<typeof RawPenaltySchema>;
 export type RawPenaltyPeriod = z.output<typeof RawPenaltyPeriodSchema>;
+export type RawShootoutAttempt = z.output<typeof RawShootoutAttemptSchema>;
 export type RawPlayerStats = z.output<typeof RawPlayerStatsSchema>;
 export type RawPlayerSeason = z.output<typeof RawPlayerSeasonSchema>;
 export type RawPlayerGame = z.output<typeof RawPlayerGameSchema>;

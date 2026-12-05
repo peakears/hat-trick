@@ -42,7 +42,7 @@ Every league (NHL, NBA and NFL):
 
 By league:
 
-- **NHL:** three stars, goal-by-goal and penalty summaries, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NHL:** three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
 - **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
 
@@ -115,7 +115,7 @@ Live scores keep checking while the app is closed, and Android requires an app d
 A little. The app asks for new data rather than having it pushed (there is no server): open screens refresh live games about every 20 seconds and the live score notification about every 30, on top of any delay in the league's own data.
 
 **Something isn't working. How do I report it?**
-In the app, **Settings › About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
+In the app, open Settings (the gear at the top right), then **About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
 
 ## Roadmap
 

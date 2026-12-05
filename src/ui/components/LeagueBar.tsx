@@ -1,3 +1,5 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { LeagueId } from "../../domain";
@@ -10,8 +12,8 @@ import { DIVIDER, useColors } from "../theme/theme";
 
 /**
  * The bar at the top of Scores, Standings and Leaders, under the status bar: a row of league chips, the picked one
- * filled. The pick is a setting, so all three tabs follow it and it survives a restart. With a single league the
- * bar keeps only the status bar's space.
+ * filled, and the Settings button at the right end. The pick is a setting, so every tab follows it and it survives a
+ * restart. With a single league the row holds only the Settings button.
  *
  * Scores passes `counts` (each league's games on the day it shows, which it loads anyway) and `all`, the "All" chip
  * that lists every league's games. Picking a league there turns "All" off.
@@ -25,6 +27,7 @@ export function LeagueBar({
 }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const sports = useSportsData();
   const league = useLeague();
   const { update } = useSettings();
@@ -34,35 +37,45 @@ export function LeagueBar({
 
   return (
     <View
-      style={[
-        styles.bar,
-        { paddingTop: insets.top, backgroundColor: colors.card, borderBottomColor: colors.border },
-        !shown && styles.empty,
-      ]}
+      style={[styles.bar, { paddingTop: insets.top, backgroundColor: colors.card, borderBottomColor: colors.border }]}
     >
-      {shown && (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.row}
-          accessibilityRole="tablist"
-          accessibilityLabel="League"
+      <View style={styles.top}>
+        {shown ? (
+          <ScrollView
+            horizontal
+            style={styles.chips}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.row}
+            accessibilityRole="tablist"
+            accessibilityLabel="League"
+          >
+            {all && (
+              <Chip label="All" name="All leagues" selected={all.selected} onPress={all.onPress} count={allCount} />
+            )}
+            {leagues.map((id) => (
+              <Chip
+                key={id}
+                label={leagueChipLabel(id)}
+                name={sports.leagueName(id)}
+                selected={!all?.selected && id === league}
+                onPress={() => update(all ? { league: id, scoresAllLeagues: false } : { league: id })}
+                count={counts?.[id]}
+              />
+            ))}
+          </ScrollView>
+        ) : (
+          <View style={styles.chips} />
+        )}
+        <Pressable
+          onPress={() => router.push("/settings")}
+          hitSlop={8}
+          style={({ pressed }) => [styles.settings, { opacity: pressed ? 0.6 : 1 }]}
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
         >
-          {all && (
-            <Chip label="All" name="All leagues" selected={all.selected} onPress={all.onPress} count={allCount} />
-          )}
-          {leagues.map((id) => (
-            <Chip
-              key={id}
-              label={leagueChipLabel(id)}
-              name={sports.leagueName(id)}
-              selected={!all?.selected && id === league}
-              onPress={() => update(all ? { league: id, scoresAllLeagues: false } : { league: id })}
-              count={counts?.[id]}
-            />
-          ))}
-        </ScrollView>
-      )}
+          <Ionicons name="settings-outline" size={24} color={colors.muted} />
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -119,7 +132,9 @@ function Chip({
 
 const styles = StyleSheet.create({
   bar: { borderBottomWidth: DIVIDER },
-  empty: { borderBottomWidth: 0 },
+  top: { flexDirection: "row", alignItems: "center" },
+  chips: { flex: 1 },
+  settings: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", marginRight: 6 },
   row: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
   chip: {
     flexDirection: "row",

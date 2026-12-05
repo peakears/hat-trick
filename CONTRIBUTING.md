@@ -83,7 +83,7 @@ flowchart BT
 - `src/adapters/nba/` and `src/adapters/nfl/`: the NBA and NFL adapters, which share ESPN's client in `src/adapters/espn/`
 - `src/data/`: on-device cache; refreshes live games every 20 seconds, keeps finished games for days, and serves the last known data when offline
 - `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
-- `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings, Leaders and Settings tabs, and the game page
+- `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings and Leaders tabs, Settings (the gear at the top right), and the game page
 
 Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device, and live scores are checked by the app itself while a followed game is on. What the app sends over the network, and to whom, is in [Privacy](README.md#privacy).
 
