@@ -39,7 +39,15 @@ export function TeamNewsCard({ league, teamId }: { league: LeagueId; teamId: str
       </Text>
       <View style={[styles.card, { backgroundColor: colors.card }]}>
         {stories.slice(0, TEAM_NEWS_SHOWN).map((s, i) => (
-          <NewsRow key={s.lead.url} story={s} now={now} hidden={hidden(s)} onPress={() => open(s)} first={i === 0} />
+          <NewsRow
+            key={s.lead.url}
+            story={s}
+            now={now}
+            hidden={hidden(s)}
+            onPress={() => open(s)}
+            first={i === 0}
+            photo={false}
+          />
         ))}
         {more > 0 && (
           <Pressable

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NewsItem, NewsStory } from "../../news/types";
-import { alsoLine, mayGiveAwayResult, newsAge, otherOutlets, storySpoken } from "./news-view";
+import { alsoLine, isBigStory, mayGiveAwayResult, newsAge, otherOutlets, storyImage, storySpoken } from "./news-view";
 
 const NOW = Date.UTC(2026, 11, 5, 4, 30);
 const ago = (minutes: number) => new Date(NOW - minutes * 60_000).toISOString();
@@ -76,5 +76,26 @@ describe("mayGiveAwayResult", () => {
     ]) {
       expect(mayGiveAwayResult(title), title).toBe(false);
     }
+  });
+});
+
+describe("big stories", () => {
+  const photo = (i: NewsItem, image: string): NewsItem => ({ ...i, image });
+
+  it("is a story three or more outlets have, counting an outlet once", () => {
+    expect(isBigStory(story(item("ESPN", 10), item("Sportsnet", 20), item("Yahoo Sports", 30)))).toBe(true);
+    expect(isBigStory(story(item("ESPN", 10), item("Sportsnet", 20)))).toBe(false);
+    expect(isBigStory(story(item("ESPN", 10), item("Sportsnet", 20), item("Sportsnet", 30)))).toBe(false);
+  });
+
+  it("shows the lead's photo, else borrows another outlet's, and none for a smaller story", () => {
+    const lead = photo(item("Sportsnet", 10), "https://img.com/lead.jpg");
+    const other = photo(item("Daily Faceoff", 20), "https://img.com/other.jpg");
+    expect(storyImage(story(lead, other, item("ESPN", 30)))).toBe("https://img.com/lead.jpg");
+    expect(storyImage(story(item("ESPN", 10), item("Yahoo Sports", 20), other))).toBe("https://img.com/other.jpg");
+    expect(storyImage(story(item("ESPN", 10), item("Yahoo Sports", 20), item("The Hockey Writers", 30)))).toBe(
+      undefined,
+    );
+    expect(storyImage(story(lead, other))).toBeUndefined();
   });
 });

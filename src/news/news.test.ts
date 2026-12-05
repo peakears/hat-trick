@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { articleKey, headlineWords, mergeNews, sameStory } from "./merge";
-import { cleanTitle, isArticleUrl, NEWS_MAX_AGE, onSourceSite, parseFeed, parseFeedDate } from "./rss";
+import { cleanTitle, feedImage, isArticleUrl, NEWS_MAX_AGE, onSourceSite, parseFeed, parseFeedDate } from "./rss";
 import { NEWS_SOURCES, newsSourcesFor } from "./sources";
 import type { NewsItem, NewsSource } from "./types";
 import { decodeEntities, element, parseXml, textOf } from "./xml";
@@ -134,6 +134,54 @@ describe("parseFeed", () => {
       ],
       invalid: 2,
     });
+  });
+});
+
+describe("photos", () => {
+  const imageOf = (xml: string) => feedImage(element(parseXml(xml), "item")!);
+
+  it("reads each outlet's photo from its feed, and none from ESPN and Yahoo, which send none", () => {
+    const withPhotos = (id: string) => {
+      const items = parseFeed(fixture(id), source(id), RECORDED).items;
+      return items.filter((i) => i.image).length / items.length;
+    };
+    expect(withPhotos("dailyfaceoff")).toBe(1); // media:content
+    expect(withPhotos("hockeynews")).toBe(1); // media:content, another host (its CDN)
+    expect(withPhotos("sportsnet")).toBeGreaterThan(0.8);
+    expect(withPhotos("espn")).toBe(0);
+    expect(withPhotos("yahoo")).toBe(0);
+    for (const s of LEAGUE_SOURCES) {
+      for (const i of parseFeed(fixture(s.id), s, RECORDED).items) {
+        if (i.image) expect(isArticleUrl(i.image), i.image).toBe(true);
+      }
+    }
+  });
+
+  it("skips a photo the feed says is over 1 MB (CBS's full-size PNGs), and takes a smaller one", () => {
+    const cbs = (league: string) => {
+      const src = newsSourcesFor(league).find((s) => s.id === `${league}-cbs`)!;
+      return parseFeed(fixture(src.id), src, Date.UTC(2026, 11, 5, 5, 10)).items;
+    };
+    // The NBA feed's photos were all over 1 MB that night (the Sixers' one is 3.7 MB); half the NFL feed's were under.
+    expect(cbs("nba").some((i) => i.image)).toBe(false);
+    expect(cbs("nfl").some((i) => i.image)).toBe(true);
+    expect(
+      imageOf(
+        `<item><enclosure url="https://a.com/big.png" type="image/png" length="3753331"/>` +
+          `<media:thumbnail url="https://a.com/small.jpg"/></item>`,
+      ),
+    ).toBe("https://a.com/small.jpg");
+  });
+
+  it("takes only https images, from a media:group too, and never an audio or video enclosure", () => {
+    expect(imageOf(`<item><media:content url="http://a.com/p.jpg" medium="image"/></item>`)).toBeUndefined();
+    expect(imageOf(`<item><enclosure url="https://a.com/clip.mp3" type="audio/mpeg"/></item>`)).toBeUndefined();
+    expect(imageOf(`<item><media:content url="https://a.com/clip.mp4" medium="video"/></item>`)).toBeUndefined();
+    expect(
+      imageOf(`<item><media:group><media:content url="https://a.com/g.jpg" medium="image"/></media:group></item>`),
+    ).toBe("https://a.com/g.jpg");
+    expect(imageOf(`<item><media:content url="https://a.com/p.webp"/></item>`)).toBe("https://a.com/p.webp");
+    expect(imageOf(`<item><title>No photo</title></item>`)).toBeUndefined();
   });
 });
 
