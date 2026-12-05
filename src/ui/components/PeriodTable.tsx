@@ -1,4 +1,4 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import type { Game } from "../../domain";
 import { periodSpoken } from "../game/game-page";
 import { useColors } from "../theme/theme";
@@ -46,6 +46,7 @@ export function PeriodTable({ game, compact = false }: { game: Game; compact?: b
           : `Score by period. ${periods.map((p) => periodSpoken(p.label, p.away, p.home, game)).join(". ")}`
       }
     >
+      {!compact && <Text style={[styles.title, { color: colors.muted }]}>Score by period</Text>}
       <PeriodGrid
         labels={periods.map((p) => p.label)}
         rows={[row("away"), row("home")]}
@@ -59,4 +60,6 @@ export function PeriodTable({ game, compact = false }: { game: Game; compact?: b
 const styles = StyleSheet.create({
   card: { borderRadius: 12, marginHorizontal: 12, marginTop: 8, paddingVertical: 6, paddingHorizontal: 12 },
   cardCompact: { borderRadius: 10, paddingVertical: 2, paddingHorizontal: 10 },
+  // As the game page's other cards title themselves.
+  title: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", paddingVertical: 6 },
 });
