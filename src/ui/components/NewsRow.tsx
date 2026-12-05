@@ -1,8 +1,9 @@
+import { Image } from "expo-image";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import type { NewsStory } from "../../news/types";
 import { openInBrowserTab } from "../common/browser-native";
-import { alsoLine, mayGiveAwayResult, newsAge, storySpoken } from "../news/news-view";
+import { alsoLine, mayGiveAwayResult, newsAge, storyImage, storySpoken } from "../news/news-view";
 import { useSettings } from "../settings/settings-context";
 import { DIVIDER, useColors } from "../theme/theme";
 
@@ -26,13 +27,19 @@ export function useNewsStories() {
   return { hidden, open };
 }
 
-/** One story: the outlet and how long ago, the headline (or that the shield hides it), and the other outlets. */
+/**
+ * One story: the outlet and how long ago, the headline (or that the shield hides it), and the other outlets. A big
+ * story (news-view.ts) has its photo across the top, loaded from the outlet's image server at runtime, never bundled;
+ * none while the shield hides the headline (a photo can give a result away), with "Show logos and photos" off, or
+ * once the photo fails to load.
+ */
 export function NewsRow({
   story,
   now,
   hidden,
   onPress,
   first,
+  photo = true,
 }: {
   story: NewsStory;
   now: number;
@@ -40,9 +47,14 @@ export function NewsRow({
   onPress: () => void;
   /** No divider above the first row of a list. */
   first: boolean;
+  /** False keeps the row compact even for a big story (the team page's short list). */
+  photo?: boolean;
 }) {
   const colors = useColors();
+  const { settings } = useSettings();
+  const [failed, setFailed] = useState<string | undefined>();
   const also = alsoLine(story);
+  const image = photo && settings.showLogos && !hidden ? storyImage(story) : undefined;
   return (
     <Pressable
       onPress={onPress}
@@ -55,6 +67,18 @@ export function NewsRow({
         pressed && { opacity: 0.6 },
       ]}
     >
+      {image && image !== failed && (
+        <Image
+          source={{ uri: image }}
+          style={[styles.photo, { backgroundColor: colors.border }]}
+          contentFit="cover"
+          cachePolicy="disk"
+          recyclingKey={story.lead.url}
+          transition={150}
+          onError={() => setFailed(image)}
+          accessible={false}
+        />
+      )}
       <Text style={[styles.meta, { color: colors.muted }]} numberOfLines={1}>
         {story.lead.sourceName} · {newsAge(story.lead.publishedAt, now)}
       </Text>
@@ -77,6 +101,7 @@ export function NewsRow({
 const styles = StyleSheet.create({
   row: { paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
   divided: { borderTopWidth: DIVIDER },
+  photo: { width: "100%", aspectRatio: 16 / 9, borderRadius: 8, marginBottom: 6 },
   meta: { fontSize: 12, fontWeight: "600" },
   title: { fontSize: 16, fontWeight: "600", lineHeight: 21 },
   hidden: { fontSize: 15, fontStyle: "italic", lineHeight: 21 },

@@ -38,15 +38,52 @@ export function parseFeed(xml: string, source: NewsSource, now: number): ParsedF
     }
     if (!onSourceSite(url, source)) continue;
     if (now - time > NEWS_MAX_AGE || time - now > 24 * HOUR) continue;
+    const image = feedImage(entry);
     items.push({
       title,
       url,
       publishedAt: new Date(Math.min(time, now)).toISOString(),
       sourceId: source.id,
       sourceName: source.name,
+      ...(image && { image }),
     });
   }
   return { items, invalid };
+}
+
+/** Photos a feed says are bigger than this are skipped (CBS Sports sends full-size PNGs of several MB). */
+export const NEWS_IMAGE_MAX_BYTES = 1_000_000;
+
+/**
+ * The item's photo: Media RSS's `media:content` (also inside a `media:group`), then an image `enclosure`, then
+ * `media:thumbnail`. Only a whole https:// URL counts, and one the feed says is over `NEWS_IMAGE_MAX_BYTES` is
+ * skipped for the next. Undefined when the feed gives none: most of ESPN's and Yahoo's do not.
+ */
+export function feedImage(entry: XmlElement): string | undefined {
+  const group = element(entry, "media:group");
+  const candidates = [
+    ...elements(entry, "media:content"),
+    ...(group ? elements(group, "media:content") : []),
+    ...elements(entry, "enclosure"),
+    ...elements(entry, "media:thumbnail"),
+    ...(group ? elements(group, "media:thumbnail") : []),
+  ];
+  for (const el of candidates) {
+    const url = el.attrs.url?.trim();
+    if (!url || !isArticleUrl(url)) continue;
+    const type = (el.attrs.type ?? "").toLowerCase();
+    const medium = (el.attrs.medium ?? "").toLowerCase();
+    const isImage =
+      el.name === "media:thumbnail" ||
+      type.startsWith("image/") ||
+      medium === "image" ||
+      (!type && !medium && /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(url));
+    if (!isImage) continue;
+    const size = Number(el.attrs.length ?? el.attrs.fileSize);
+    if (Number.isFinite(size) && size > NEWS_IMAGE_MAX_BYTES) continue;
+    return url;
+  }
+  return undefined;
 }
 
 /** A headline as text: entities decoded (feeds encode titles once or twice), tags dropped, spaces collapsed. */
