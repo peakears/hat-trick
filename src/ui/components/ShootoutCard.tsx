@@ -60,7 +60,7 @@ export function ShootoutCard({ shootout, game }: { shootout: Shootout; game: Gam
         <Text style={[styles.title, { color: colors.muted }]} accessibilityRole="header">
           Shootout
         </Text>
-        {/* The whole shootout's video, a play button like each goal's. */}
+        {/* The whole shootout's video: a play button right after the title, like each goal's after its row. */}
         {isOpenableVideoUrl(shootout.videoUrl) && (
           <Pressable
             onPress={() => shootout.videoUrl && openVideo(shootout.videoUrl, colors.card)}
@@ -68,7 +68,7 @@ export function ShootoutCard({ shootout, game }: { shootout: Shootout; game: Gam
             accessibilityRole="link"
             accessibilityLabel="Watch the whole shootout"
           >
-            <Ionicons name="play-circle-outline" size={22} color={colors.accent} />
+            <Ionicons name="play-circle-outline" size={18} color={colors.accent} />
           </Pressable>
         )}
       </View>
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
   },
-  titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   title: { fontSize: 12, fontWeight: "600", textTransform: "uppercase", paddingVertical: 6 },
   row: { flexDirection: "row", alignItems: "center", paddingVertical: 7 },
   line: { borderTopWidth: DIVIDER },
