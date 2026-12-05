@@ -2,21 +2,22 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
-import type { Game, StandingRow, Standings, TeamDetail } from "../../src/domain";
-import { FavoriteStar } from "../../src/ui/components/FavoriteStar";
-import { NextGameCard } from "../../src/ui/components/NextGameCard";
-import { StatTableView } from "../../src/ui/components/StatTableView";
-import { CrashScreen, Empty, ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
-import { ListSkeleton, PageSkeleton } from "../../src/ui/components/Skeleton";
-import { SpecialEventTag } from "../../src/ui/components/SpecialEventTag";
-import { TeamLogo } from "../../src/ui/components/TeamLogo";
-import { dateLabel, localDate, recordLabel } from "../../src/ui/common/format";
-import { pickNextGame, withoutNextGame, type NextGame } from "../../src/ui/team/next-game";
-import { useSpoilers } from "../../src/ui/spoilers/spoiler-context";
-import { useSportsData } from "../../src/ui/data/sports-data-context";
-import { usePageLeague } from "../../src/ui/data/use-page-league";
-import { gameRoute } from "../../src/ui/common/routes";
+import { PullToRefresh } from "../../../src/ui/components/PullToRefresh";
+import type { Game, StandingRow, Standings, TeamDetail } from "../../../src/domain";
+import { FavoriteStar } from "../../../src/ui/components/FavoriteStar";
+import { NextGameCard } from "../../../src/ui/components/NextGameCard";
+import { TeamNewsCard } from "../../../src/ui/components/TeamNewsCard";
+import { StatTableView } from "../../../src/ui/components/StatTableView";
+import { CrashScreen, Empty, ErrorView, OfflineBanner, UpdatedAt } from "../../../src/ui/components/States";
+import { ListSkeleton, PageSkeleton } from "../../../src/ui/components/Skeleton";
+import { SpecialEventTag } from "../../../src/ui/components/SpecialEventTag";
+import { TeamLogo } from "../../../src/ui/components/TeamLogo";
+import { dateLabel, localDate, recordLabel } from "../../../src/ui/common/format";
+import { pickNextGame, withoutNextGame, type NextGame } from "../../../src/ui/team/next-game";
+import { useSpoilers } from "../../../src/ui/spoilers/spoiler-context";
+import { useSportsData } from "../../../src/ui/data/sports-data-context";
+import { usePageLeague } from "../../../src/ui/data/use-page-league";
+import { gameRoute } from "../../../src/ui/common/routes";
 import {
   findStandingRow,
   gamesBehindLabel,
@@ -27,10 +28,10 @@ import {
   teamGameSpoken,
   visibleGames,
   winPercentLabel,
-} from "../../src/ui/team/team";
-import { tabular, useColors, DIVIDER } from "../../src/ui/theme/theme";
-import { usePolled } from "../../src/ui/data/use-polled";
-import { useScoresToday } from "../../src/ui/scores/use-today";
+} from "../../../src/ui/team/team";
+import { tabular, useColors, DIVIDER } from "../../../src/ui/theme/theme";
+import { usePolled } from "../../../src/ui/data/use-polled";
+import { useScoresToday } from "../../../src/ui/scores/use-today";
 
 /** A team page that fails to render keeps the header, so Back still returns to where you came from. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
@@ -305,6 +306,7 @@ export default function TeamScreen() {
             ))}
           </View>
         )}
+        <TeamNewsCard league={league} teamId={team.id} />
         <TeamExtras
           teamId={team.id}
           linkPlayers={sports.supports(league, "player")}

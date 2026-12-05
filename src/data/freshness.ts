@@ -34,6 +34,8 @@ export const FRESHNESS = {
   /** The team is playing (or about to): its stats and games are about to change. */
   teamLive: 1 * MINUTE,
   leaders: 30 * MINUTE,
+  /** News: outlets post through the day, but each refresh reads several feeds (a few hundred KB). */
+  news: 30 * MINUTE,
   /** A player's page: season totals and recent games only change when one of their games ends. */
   player: 30 * MINUTE,
   /** The league picks its featured players by hand, a few times a week at most. */

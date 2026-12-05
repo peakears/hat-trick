@@ -27,6 +27,8 @@ import type {
   Tournament,
 } from "../domain";
 import { adapterSupports } from "../domain";
+import type { NewsProvider } from "../news/reader";
+import type { NewsItem, NewsStory } from "../news/types";
 import type { AdapterRegistry } from "../registry";
 import {
   FRESHNESS,
@@ -43,7 +45,7 @@ import type { KeyValueStore } from "./store";
 import type { DataMeta, Fetched, FetchOptions } from "./types";
 
 /** Bump when the shape of cached domain data changes, so old entries are ignored. */
-export const CACHE_VERSION = 23;
+export const CACHE_VERSION = 24;
 
 /** Storage keys are prefixed so the cache can share a store with app settings. */
 const PREFIX = "cache:";
@@ -74,6 +76,8 @@ export interface SportsDataOptions {
   now?: () => number;
   /** Receives every adapter warning and failed request (Settings › Diagnostics). */
   log?: DiagnosticsLog;
+  /** Headlines from the curated outlets (src/news); without it no league has news. */
+  news?: NewsProvider;
 }
 
 interface Resource<T> {
@@ -88,6 +92,7 @@ export class SportsData {
   private readonly store: KeyValueStore;
   private readonly now: () => number;
   private readonly log?: DiagnosticsLog;
+  private readonly news?: NewsProvider;
   private readonly inFlight = new Map<string, Promise<Fetched<unknown>>>();
 
   constructor(options: SportsDataOptions) {
@@ -95,6 +100,7 @@ export class SportsData {
     this.store = options.store;
     this.now = options.now ?? Date.now;
     this.log = options.log;
+    this.news = options.news;
   }
 
   getScores(league: LeagueId, date: string, options?: FetchOptions): Promise<Fetched<Game[]>> {
@@ -276,6 +282,51 @@ export class SportsData {
   /** How the Leaders tab groups `league`'s boards: the adapter's groups, else one group of the default boards. */
   leaderGroups(league: LeagueId): readonly LeaderGroup[] {
     return this.registry.get(league).leaderGroups ?? [{ id: "leaders", label: "Leaders" }];
+  }
+
+  /** Whether `league` has news sources: the News tab says so when it has none. */
+  hasNews(league: LeagueId): boolean {
+    return this.news?.hasNews(league) ?? false;
+  }
+
+  /**
+   * The league's news, best first (src/news): every outlet's feed, merged. A feed that fails is left out with a
+   * warning; empty for a league with no sources.
+   */
+  getNews(league: LeagueId, options?: FetchOptions): Promise<Fetched<NewsStory[]>> {
+    const news = this.news;
+    return this.get(
+      {
+        league,
+        key: `${league}:news`,
+        load: (o) => (news ? news.read(league, o) : Promise.resolve([])),
+        freshFor: () => FRESHNESS.news,
+      },
+      options,
+    );
+  }
+
+  /** Whether `teamId` has a feed of its own (a team site); its page shows the league's stories about it either way. */
+  hasTeamNews(league: LeagueId, teamId: string): boolean {
+    return this.news?.hasTeamNews(league, teamId) ?? false;
+  }
+
+  /**
+   * The headlines of some teams' own feeds (src/news/team.ts merges them with the league's stories). One entry per
+   * set of teams, so a team page and Your teams with the same favourite share it; teams without a feed are left out.
+   */
+  getTeamFeeds(league: LeagueId, teamIds: readonly string[], options?: FetchOptions): Promise<Fetched<NewsItem[]>> {
+    const news = this.news;
+    const ids = teamIds.filter((id) => this.hasTeamNews(league, id)).sort();
+    return this.get(
+      {
+        league,
+        key: `${league}:news:teams:${ids.join(",")}`,
+        load: (o) => (news && ids.length > 0 ? news.readTeams(league, ids, o) : Promise.resolve([])),
+        freshFor: () => FRESHNESS.news,
+      },
+      options,
+    );
   }
 
   /** The league's full name ("National Hockey League"), for the league row. */

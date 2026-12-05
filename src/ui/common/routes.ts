@@ -29,6 +29,11 @@ export function tournamentRoute(tournament: { id: string; league: LeagueId }) {
   return { pathname: "/tournament/[id]", params: { id: tournament.id, league: tournament.league } } as const;
 }
 
+/** A team's news page, with every story the team page's News card has the first few of. */
+export function teamNewsRoute(team: { id: string; league: LeagueId }) {
+  return { pathname: "/team/[id]/news", params: { id: team.id, league: team.league } } as const;
+}
+
 export function playerRoute(player: { id: string; league: LeagueId }) {
   return { pathname: "/player/[id]", params: { id: player.id, league: player.league } } as const;
 }
