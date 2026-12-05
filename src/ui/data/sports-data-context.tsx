@@ -4,6 +4,7 @@ import { NbaAdapter } from "../../adapters/nba";
 import { NflAdapter } from "../../adapters/nfl";
 import { DiagnosticsLog, SportsData } from "../../data";
 import type { LeagueId } from "../../domain";
+import { NewsReader } from "../../news/reader";
 import { AdapterRegistry } from "../../registry";
 import { AsyncStorageStore } from "./async-storage-store";
 
@@ -33,7 +34,7 @@ export function getServices(): Services {
     registry.register(new NflAdapter());
     const store = new AsyncStorageStore();
     const log = new DiagnosticsLog(store);
-    services = { data: new SportsData({ registry, store, log }), log, store };
+    services = { data: new SportsData({ registry, store, log, news: new NewsReader() }), log, store };
   }
   return services;
 }
