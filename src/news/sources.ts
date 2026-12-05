@@ -25,7 +25,56 @@ export const NEWS_SOURCES: readonly NewsSource[] = [
   { id: "hockeynews", name: "The Hockey News", url: "https://thehockeynews.com/.rss/full/", league: "nhl" },
   // Verified on 2026-12-04.
   { id: "hockeywriters", name: "The Hockey Writers", url: "https://thehockeywriters.com/feed/", league: "nhl" },
+
+  // Team feeds: a well-known site for one team, shown on its team page and under Your teams. Verified on 2026-12-05.
+  { id: "leafsnation", name: "Leafs Nation", url: "https://theleafsnation.com/feed/", league: "nhl", team: "TOR" },
+  { id: "oilersnation", name: "Oilers Nation", url: "https://oilersnation.com/feed/", league: "nhl", team: "EDM" },
+  // SB Nation sites put a blank line before the XML declaration (xml.ts reads past it).
+  {
+    id: "habseotp",
+    name: "Habs Eyes on the Prize",
+    url: "https://www.habseyesontheprize.com/rss/current.xml",
+    league: "nhl",
+    team: "MTL",
+  },
+  {
+    id: "arcticice",
+    name: "Arctic Ice Hockey",
+    url: "https://www.arcticicehockey.com/rss/current.xml",
+    league: "nhl",
+    team: "WPG",
+  },
 ];
+
+/**
+ * What headlines call a team besides its name, nickname and city ("Habs"), by league and team id: a league headline
+ * that says one is about that team. Short forms of a nickname ("Leafs" for "Maple Leafs") are found without a list.
+ */
+export const NEWS_TEAM_ALIASES: Partial<Record<LeagueId, Record<string, readonly string[]>>> = {
+  nhl: {
+    MTL: ["Habs"],
+    TBL: ["Bolts"],
+    WSH: ["Caps"],
+    PIT: ["Pens"],
+    CAR: ["Canes"],
+    OTT: ["Sens"],
+    VAN: ["Nucks"],
+    NSH: ["Preds"],
+    COL: ["Avs"],
+    NYI: ["Isles"],
+    CBJ: ["CBJ"],
+    VGK: ["Vegas"],
+  },
+};
+
+/** The team feeds for `teamIds` in `league`, in the list's order. */
+export function teamNewsSourcesFor(
+  league: LeagueId,
+  teamIds: readonly string[],
+  sources: readonly NewsSource[] = NEWS_SOURCES,
+): NewsSource[] {
+  return sources.filter((s) => s.league === league && s.team !== undefined && teamIds.includes(s.team));
+}
 
 /** The league-wide sources for `league`; empty for a league with none yet. */
 export function newsSourcesFor(league: LeagueId, sources: readonly NewsSource[] = NEWS_SOURCES): NewsSource[] {
