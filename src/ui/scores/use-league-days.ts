@@ -1,4 +1,4 @@
-import type { Game, LeagueId, SpecialEvents } from "../../domain";
+import type { Game, LeagueId, SpecialEvents, Tournament } from "../../domain";
 import { useSportsData } from "../data/sports-data-context";
 import { usePolled, type Polled } from "../data/use-polled";
 import { shownInOrder } from "./league-days";
@@ -7,12 +7,16 @@ export interface LeagueDayPolled {
   league: LeagueId;
   scores: Polled<Game[]>;
   events: Polled<SpecialEvents>;
+  /** The day's tournaments: empty, with no request, for a league of games. */
+  tournaments: Polled<Tournament[]>;
+  /** The league plays tournaments (golf), so `tournaments` is its day, not `scores`. */
+  hasTournaments: boolean;
 }
 
 /**
  * The shown leagues' scores for `date` and special events for its week, each its own `usePolled` (one league failing
  * never hides another's games), under the keys the single-league view uses (`{league}:scores:{date}`,
- * `{league}:events:{monday}`), so switching between "All" and one league costs no request. A league without special
+ * `{league}:events:{monday}`, `{league}:tournaments:{date}`), so switching between "All" and one league costs no request. A league without special
  * events answers empty with no request.
  *
  * The hooks run in a loop over every league the app has, not the leagues shown: that list is fixed when the app starts
@@ -28,6 +32,8 @@ export function useLeagueDays(shown: readonly LeagueId[], date: string, weekStar
       league,
       scores: usePolled(`${league}:scores:${date}`, (o) => sports.getScores(league, date, o), on),
       events: usePolled(`${league}:events:${weekStart}`, (o) => sports.getSpecialEvents(league, weekStart, o), on),
+      tournaments: usePolled(`${league}:tournaments:${date}`, (o) => sports.getTournaments(league, date, o), on),
+      hasTournaments: sports.supports(league, "tournaments"),
     };
   });
   return shownInOrder(days, shown);

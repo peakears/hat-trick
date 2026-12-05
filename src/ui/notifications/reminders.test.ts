@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { Game, GameStatus } from "../../domain";
+import type { Game, GameStatus, Tournament } from "../../domain";
 import {
   diffReminders,
   parseScheduled,
+  planTeeTimeReminders,
   planReminders,
   reminderId,
   serializeScheduled,
@@ -153,5 +154,66 @@ describe("parseScheduled / serializeScheduled", () => {
       7,
     ]);
     expect(parseScheduled(raw)).toEqual([{ id: reminderId("nhl", "ok"), fireAt: 5 }]);
+  });
+});
+
+describe("planTeeTimeReminders", () => {
+  const player = (id: string, name: string) => ({ id, league: "pga", name });
+  const t = (leaderboard: Tournament["leaderboard"], status: Tournament["status"] = "live"): Tournament => ({
+    id: "401850982",
+    league: "pga",
+    name: "Hero World Challenge",
+    startDate: "2026-12-03",
+    endDate: "2026-12-06",
+    status,
+    rounds: 4,
+    leaderboard,
+  });
+  const now = Date.parse("2026-12-04T12:00:00Z");
+
+  it("reminds before a favourite player's next tee time, naming the round and a 10th-tee start", () => {
+    const plan = planTeeTimeReminders(
+      [
+        t([
+          {
+            player: player("9478", "Scottie Scheffler"),
+            state: "finished",
+            teeTime: "2026-12-04T17:10:00Z",
+            startHole: 10,
+            rounds: [{ strokes: 66, toPar: "-6" }, null, null, null],
+          },
+          { player: player("1", "Someone Else"), state: "scheduled", teeTime: "2026-12-04T17:00:00Z", rounds: [] },
+        ]),
+      ],
+      ["pga:9478"],
+      30,
+      now,
+    );
+    expect(plan).toEqual([
+      {
+        id: "puckdrop:pga:tee:401850982:9478",
+        gameId: "401850982",
+        tournamentId: "401850982",
+        league: "pga",
+        fireAt: Date.parse("2026-12-04T16:40:00Z"),
+        title: "Scottie Scheffler: tee time in 30 minutes",
+        body: expect.stringMatching(/^Hero World Challenge, round 2, .+ on the 10th tee$/),
+      },
+    ]);
+  });
+
+  it("skips players on the course or out, past tee times, finished tournaments, and counts a tournament once", () => {
+    const entry = (state: Tournament["leaderboard"][number]["state"], teeTime = "2026-12-04T17:10:00Z") => ({
+      player: player("9478", "Scottie Scheffler"),
+      state,
+      teeTime,
+      rounds: [],
+    });
+    const plan = (tournaments: Tournament[]) => planTeeTimeReminders(tournaments, ["pga:9478"], 30, now);
+    expect(plan([t([entry("playing")])])).toEqual([]);
+    expect(plan([t([entry("cut")])])).toEqual([]);
+    expect(plan([t([entry("scheduled", "2026-12-04T12:20:00Z")])])).toEqual([]);
+    expect(plan([t([entry("scheduled")], "final")])).toEqual([]);
+    expect(plan([t([entry("scheduled")]), t([entry("scheduled")])])).toHaveLength(1);
   });
 });

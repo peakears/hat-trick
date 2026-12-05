@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizeFavoritePlayers, type FavoritePlayer } from "../player/favorite-players";
 import { normalizeFavorites } from "../team/favorites";
 import type { TeamAlerts } from "../notifications/team-alerts";
 import type { KeyValueStore } from "../../data";
@@ -69,6 +70,10 @@ export interface Settings {
   hiddenLeagues: string[];
   /** Per favourite, the notifications switched off for it (team-alerts.ts); every other favourite gets them all. */
   teamAlerts: TeamAlerts;
+  /** Players the user starred, in a sport of players (golf): tee time reminders, live scores, first on cards. */
+  favoritePlayers: FavoritePlayer[];
+  /** As teamAlerts, for favourite players (keyed `league:id`). */
+  playerAlerts: TeamAlerts;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -98,9 +103,23 @@ export const DEFAULT_SETTINGS: Settings = {
   leagueOrder: [],
   hiddenLeagues: [],
   teamAlerts: {},
+  favoritePlayers: [],
+  playerAlerts: {},
 };
 
 export const SETTINGS_KEY = "settings:v1";
+
+/** Per favourite (team or player), the alerts switched off. An entry that cannot be read is dropped (its alerts come back on). */
+const alertsSchema = z
+  .record(
+    z.string(),
+    z
+      .object({ reminders: z.literal(false).optional(), live: z.literal(false).optional() })
+      .transform((a): TeamAlerts[string] => a)
+      .catch({}),
+  )
+  .transform((alerts) => Object.fromEntries(Object.entries(alerts).filter(([, a]) => Object.keys(a).length > 0)))
+  .catch({});
 
 // Each field falls back to its default on its own, so one bad or missing value
 // (e.g. a setting added in a later version) never resets the others.
@@ -134,16 +153,20 @@ const schema = z.object({
   leagueOrder: z.array(z.string()).catch(DEFAULT_SETTINGS.leagueOrder),
   hiddenLeagues: z.array(z.string()).catch(DEFAULT_SETTINGS.hiddenLeagues),
   // A team's entry that cannot be read is dropped (its alerts come back on), never the whole setting.
-  teamAlerts: z
-    .record(
-      z.string(),
-      z
-        .object({ reminders: z.literal(false).optional(), live: z.literal(false).optional() })
-        .transform((a): TeamAlerts[string] => a)
-        .catch({}),
+  teamAlerts: alertsSchema,
+  // A player that cannot be read is dropped, never the whole list.
+  favoritePlayers: z
+    .array(z.unknown())
+    .transform((list) =>
+      normalizeFavoritePlayers(
+        list.flatMap((p) => {
+          const r = z.object({ league: z.string(), id: z.string(), name: z.string() }).safeParse(p);
+          return r.success ? [r.data] : [];
+        }),
+      ),
     )
-    .transform((alerts) => Object.fromEntries(Object.entries(alerts).filter(([, a]) => Object.keys(a).length > 0)))
-    .catch({}),
+    .catch([]),
+  playerAlerts: alertsSchema,
 });
 
 /** Defaults for someone who has used the app before but whose stored settings are unreadable. */

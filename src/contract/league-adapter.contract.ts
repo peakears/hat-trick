@@ -20,6 +20,7 @@ import type {
   StatTable,
   Team,
   TeamDetail,
+  Tournament,
 } from "../domain";
 import { adapterSupports, type LeagueFeature } from "../domain";
 
@@ -42,6 +43,13 @@ export interface ContractInputs {
   goalies?: boolean;
   /** Week start dates (YYYY-MM-DD) with recorded special event fixtures. */
   specialEventDates: string[];
+  /**
+   * Dates (YYYY-MM-DD) with recorded tournament fixtures (golf). Together they should cover a tournament before it
+   * starts, during a round and final.
+   */
+  tournamentDates?: string[];
+  /** Tournament and player ids with recorded scorecard fixtures. */
+  scorecards?: { tournamentId: string; playerId: string }[];
 }
 // Inputs for a feature the adapter lacks (LeagueFeature) are not used: pass [] for them.
 
@@ -145,13 +153,41 @@ function expectLeaderBoard(board: LeaderBoard, league: LeagueId): void {
 
   entries.forEach((e, i) => {
     expectPlayer(e.player, league);
-    expectTeam(e.team, league);
+    if (e.team) expectTeam(e.team, league);
     expect(Number.isFinite(e.value)).toBe(true);
     if (i === 0) return;
     const prev = entries[i - 1];
     // Competition ranking: ties share a rank, the next distinct value skips ahead.
     expect(e.rank, `rank of entry ${i}`).toBe(e.value === prev.value ? prev.rank : i + 1);
   });
+}
+
+const ENTRY_STATES = ["scheduled", "playing", "finished", "cut", "withdrawn", "disqualified"];
+
+function expectTournament(t: Tournament, league: LeagueId): void {
+  expectNonEmptyString(t.id, "tournament.id");
+  expectNonEmptyString(t.name, "tournament.name");
+  expect(t.league).toBe(league);
+  expect(STATUSES).toContain(t.status);
+  expect(t.startDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(t.endDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(t.endDate >= t.startDate, "ends on or after its start").toBe(true);
+  expect(t.rounds).toBeGreaterThan(0);
+  if (t.currentRound !== undefined) expect(t.currentRound).toBeLessThanOrEqual(t.rounds);
+  const ids = t.leaderboard.map((e) => e.player.id);
+  expect(new Set(ids).size, "each player appears once").toBe(ids.length);
+  for (const e of t.leaderboard) {
+    expectPlayer(e.player, league);
+    expect(ENTRY_STATES).toContain(e.state);
+    expect(e.rounds.length, "one slot per round").toBe(t.rounds);
+    if (e.toPar !== undefined) expect(Number.isInteger(e.toPar)).toBe(true);
+    if (e.thru !== undefined) expect(e.thru >= 0 && e.thru <= 18, `thru ${e.thru}`).toBe(true);
+    if (t.status === "scheduled") expect(e.state, "nobody has played before the start").toBe("scheduled");
+  }
+  // Players still in the event come before those out of it.
+  const out = (e: Tournament["leaderboard"][number]) => ["cut", "withdrawn", "disqualified"].includes(e.state);
+  const firstOut = t.leaderboard.findIndex(out);
+  if (firstOut >= 0) expect(t.leaderboard.slice(firstOut).every(out), "cut and withdrawn players come last").toBe(true);
 }
 
 // ---------- The suite ----------
@@ -184,7 +220,8 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
         expectJsonSafe(games);
       });
 
-      it("fixtures cover scheduled, live and final games", async () => {
+      // A league of tournaments has no games.
+      it.skipIf(has("tournaments"))("fixtures cover scheduled, live and final games", async () => {
         const adapter = makeAdapter();
         const all = (await Promise.all(inputs.scoreDates.map((d) => adapter.getScores(d)))).flat();
         const seen = new Set(all.map((g) => g.status));
@@ -199,6 +236,23 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
         const standings = await makeAdapter().getStandings();
         expect(standings.league).toBe(league);
         expect(Number.isNaN(Date.parse(standings.updatedAt))).toBe(false);
+        // A sport without teams has a points list of players instead (golf's FedEx Cup).
+        if (standings.points) {
+          expect(standings.groups, "a points list or groups, not both").toEqual([]);
+          expectNonEmptyString(standings.points.title, "points.title");
+          expect(standings.points.rows.length).toBeGreaterThan(0);
+          standings.points.rows.forEach((row, i) => {
+            expectPlayer(row.player, league);
+            expect(Number.isFinite(row.points)).toBe(true);
+            if (i > 0) {
+              const prev = standings.points!.rows[i - 1];
+              expect(row.points, "best first").toBeLessThanOrEqual(prev.points);
+              expect(row.rank).toBe(row.points === prev.points ? prev.rank : i + 1);
+            } else expect(row.rank).toBe(1);
+          });
+          expectJsonSafe(standings);
+          return;
+        }
         expect(standings.groups.length).toBeGreaterThan(0);
 
         const teamIds: string[] = [];
@@ -379,16 +433,73 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
       });
     });
 
+    describe.runIf(has("tournaments"))("getTournaments", () => {
+      it.each(inputs.tournamentDates ?? [])("returns valid tournaments for %s", async (date) => {
+        const tournaments = await makeAdapter().getTournaments!(date);
+        for (const t of tournaments) {
+          expectTournament(t, league);
+          expect(t.startDate <= date && date <= t.endDate, `${t.name} is on ${date}`).toBe(true);
+        }
+        expectJsonSafe(tournaments);
+      });
+
+      it("fixtures cover a tournament before it starts, live and final", async () => {
+        const adapter = makeAdapter();
+        const all = (await Promise.all((inputs.tournamentDates ?? []).map((d) => adapter.getTournaments!(d)))).flat();
+        const seen = new Set(all.map((t) => t.status));
+        for (const status of ["scheduled", "live", "final"] as const) {
+          expect(seen, `no ${status} tournament in the fixtures`).toContain(status);
+        }
+      });
+
+      it("has getTournament, which returns the same tournament", async () => {
+        const adapter = makeAdapter();
+        expect(typeof adapter.getTournament).toBe("function");
+        const [first] = (
+          await Promise.all((inputs.tournamentDates ?? []).map((d) => adapter.getTournaments!(d)))
+        ).flat();
+        expect(first, "a tournament in the fixtures").toBeDefined();
+        const one = await adapter.getTournament!(first.id);
+        expectTournament(one, league);
+        expect(one.id).toBe(first.id);
+      });
+    });
+
+    describe.runIf(has("scorecard"))("getScorecard", () => {
+      it.each((inputs.scorecards ?? []).map((c) => [`${c.tournamentId}/${c.playerId}`, c] as const))(
+        "returns a valid scorecard for %s",
+        async (_label, { tournamentId, playerId }) => {
+          const card = await makeAdapter().getScorecard!(tournamentId, playerId);
+          expect(card.tournamentId).toBe(tournamentId);
+          expectPlayer(card.player, league);
+          expect(card.player.id).toBe(playerId);
+          for (const round of card.rounds) {
+            expect(round.round).toBeGreaterThanOrEqual(1);
+            const holes = round.holes.map((h) => h.hole);
+            expect(new Set(holes).size, "each hole once").toBe(holes.length);
+            for (const h of round.holes) {
+              expect(h.hole >= 1 && h.hole <= 18).toBe(true);
+              expect(h.par >= 3 && h.par <= 6, `par ${h.par}`).toBe(true);
+              expect(h.strokes).toBeGreaterThan(0);
+            }
+          }
+          expectJsonSafe(card);
+        },
+      );
+    });
+
     describe("errors", () => {
       it("rejects when the transport fails", async () => {
         const adapter = makeFailingAdapter();
-        await expect(adapter.getScores(inputs.scoreDates[0])).rejects.toThrow();
+        // A league of tournaments answers its (empty) scores with no request.
+        if (!has("tournaments")) await expect(adapter.getScores(inputs.scoreDates[0])).rejects.toThrow();
         await expect(adapter.getStandings()).rejects.toThrow();
         await expect(adapter.getLeaders()).rejects.toThrow();
         if (has("gameDetail")) await expect(adapter.getGameDetail!(inputs.gameIds[0])).rejects.toThrow();
         if (has("plays")) await expect(adapter.getPlays!(inputs.playGameIds[0])).rejects.toThrow();
         if (has("team")) await expect(adapter.getTeam!(inputs.teamIds[0])).rejects.toThrow();
         if (has("player")) await expect(adapter.getPlayer!(inputs.playerIds[0])).rejects.toThrow();
+        if (has("tournaments")) await expect(adapter.getTournaments!(inputs.tournamentDates![0])).rejects.toThrow();
       });
     });
   });

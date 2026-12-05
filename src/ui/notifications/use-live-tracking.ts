@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import { AppState } from "react-native";
 import { liveTrackingAvailable, onLiveNotificationTap } from "./live-tracker-native";
 import { startLiveTracking, stopLiveTracking } from "./live-tracker-run";
-import { gameRoute } from "../common/routes";
-import { parseFollowKey } from "./live-tracker";
+import { gameRoute, tournamentRoute } from "../common/routes";
+import { followTarget } from "./live-golf";
 import { useSettings } from "../settings/settings-context";
 
 /**
@@ -15,7 +15,7 @@ import { useSettings } from "../settings/settings-context";
 export function useLiveTracking(): void {
   const router = useRouter();
   const { settings, loaded } = useSettings();
-  const { liveScores, favoriteTeams } = settings;
+  const { liveScores, favoriteTeams, favoritePlayers } = settings;
 
   useEffect(() => {
     if (!loaded || !liveTrackingAvailable()) return;
@@ -28,8 +28,15 @@ export function useLiveTracking(): void {
       if (next === "active") startLiveTracking().catch(() => {});
     });
     return () => subscription.remove();
-  }, [loaded, liveScores, favoriteTeams, settings.teamAlerts]);
+  }, [loaded, liveScores, favoriteTeams, settings.teamAlerts, favoritePlayers, settings.playerAlerts]);
 
-  // Notifications carry "league:game id" (followKey); a bare id is the NHL's.
-  useEffect(() => onLiveNotificationTap((key) => router.push(gameRoute(parseFollowKey(key)))), [router]);
+  // Notifications carry "league:game id" (followKey; a bare id is the NHL's) or "league:tournament:id" (golf).
+  useEffect(
+    () =>
+      onLiveNotificationTap((key) => {
+        const target = followTarget(key);
+        router.push(target.kind === "tournament" ? tournamentRoute(target) : gameRoute(target));
+      }),
+    [router],
+  );
 }

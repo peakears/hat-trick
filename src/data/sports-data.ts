@@ -21,18 +21,29 @@ import type {
   Standings,
   PlayerDetail,
   TeamDetail,
+  Scorecard,
   SpecialEvents,
   SpotlightEntry,
+  Tournament,
 } from "../domain";
 import { adapterSupports } from "../domain";
 import type { AdapterRegistry } from "../registry";
-import { FRESHNESS, gameDetailFreshness, gameFreshness, scoresFreshness, teamFreshness } from "./freshness";
+import {
+  FRESHNESS,
+  gameDetailFreshness,
+  gameFreshness,
+  scorecardFreshness,
+  scoresFreshness,
+  teamFreshness,
+  tournamentFreshness,
+  tournamentsFreshness,
+} from "./freshness";
 import type { DiagnosticsLog, NewLogEntry } from "./diagnostics";
 import type { KeyValueStore } from "./store";
 import type { DataMeta, Fetched, FetchOptions } from "./types";
 
 /** Bump when the shape of cached domain data changes, so old entries are ignored. */
-export const CACHE_VERSION = 22;
+export const CACHE_VERSION = 23;
 
 /** Storage keys are prefixed so the cache can share a store with app settings. */
 const PREFIX = "cache:";
@@ -128,19 +139,7 @@ export class SportsData {
   async getSpecialEvents(league: LeagueId, weekStart: string, options?: FetchOptions): Promise<Fetched<SpecialEvents>> {
     const key = `${league}:events:${weekStart}`;
     // A league without them has none: an empty answer, fresh as long as a real one, so Scores needs no special case.
-    if (!this.supports(league, "specialEvents")) {
-      const now = this.now();
-      const meta = {
-        league,
-        key,
-        source: "cache" as const,
-        fetchedAt: new Date(now).toISOString(),
-        staleAt: new Date(now + FRESHNESS.specialEvents).toISOString(),
-        stale: false,
-        warnings: [],
-      };
-      return { data: {}, meta };
-    }
+    if (!this.supports(league, "specialEvents")) return this.empty(league, key, {}, FRESHNESS.specialEvents);
     const adapter = this.optional(league, "specialEvents");
     return this.get(
       {
@@ -222,6 +221,58 @@ export class SportsData {
     );
   }
 
+  /**
+   * The tournaments on `date`, with their leaderboards. A league without tournaments (every team sport) answers
+   * empty, with no request, so Scores can ask every league.
+   */
+  async getTournaments(league: LeagueId, date: string, options?: FetchOptions): Promise<Fetched<Tournament[]>> {
+    const key = `${league}:tournaments:${date}`;
+    if (!this.supports(league, "tournaments")) return this.empty(league, key, [], FRESHNESS.noGames);
+    const adapter = this.optional(league, "tournaments");
+    return this.get(
+      {
+        league,
+        key,
+        load: (o) => adapter.getTournaments!(date, o),
+        freshFor: tournamentsFreshness,
+      },
+      options,
+    );
+  }
+
+  /** One tournament and its leaderboard (the tournament page). */
+  async getTournament(league: LeagueId, tournamentId: string, options?: FetchOptions): Promise<Fetched<Tournament>> {
+    const adapter = this.optional(league, "tournaments");
+    return this.get(
+      {
+        league,
+        key: `${league}:tournament:${tournamentId}`,
+        load: (o) => adapter.getTournament!(tournamentId, o),
+        freshFor: tournamentFreshness,
+      },
+      options,
+    );
+  }
+
+  /** A player's hole-by-hole card, loaded only when it is opened. */
+  async getScorecard(
+    league: LeagueId,
+    tournamentId: string,
+    playerId: string,
+    options?: FetchOptions,
+  ): Promise<Fetched<Scorecard>> {
+    const adapter = this.optional(league, "scorecard");
+    return this.get(
+      {
+        league,
+        key: `${league}:scorecard:${tournamentId}:${playerId}`,
+        load: (o) => adapter.getScorecard!(tournamentId, playerId, o),
+        freshFor: (card) => scorecardFreshness(card),
+      },
+      options,
+    );
+  }
+
   /** How the Leaders tab groups `league`'s boards: the adapter's groups, else one group of the default boards. */
   leaderGroups(league: LeagueId): readonly LeaderGroup[] {
     return this.registry.get(league).leaderGroups ?? [{ id: "leaders", label: "Leaders" }];
@@ -250,6 +301,21 @@ export class SportsData {
   /** Whether `league` has `feature` (game pages, team pages, ...); the UI hides what leads to one it lacks. */
   supports(league: LeagueId, feature: LeagueFeature): boolean {
     return adapterSupports(this.registry.get(league), feature);
+  }
+
+  /** An answer for a feature the league does not have, made without a request: `data`, fresh for `freshFor`. */
+  private empty<T>(league: LeagueId, key: string, data: T, freshFor: number): Fetched<T> {
+    const now = this.now();
+    const meta = {
+      league,
+      key,
+      source: "cache" as const,
+      fetchedAt: new Date(now).toISOString(),
+      staleAt: new Date(now + freshFor).toISOString(),
+      stale: false,
+      warnings: [],
+    };
+    return { data, meta };
   }
 
   /**

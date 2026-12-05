@@ -153,6 +153,8 @@ export function TeamGridSkeleton({ groups = 2 }: { groups?: number }) {
 }
 
 const styles = StyleSheet.create({
+  scorecard: { gap: 14, paddingVertical: 8 },
+  scorecardNine: { gap: 8 },
   flex: { flex: 1 },
   scores: { paddingTop: 4 },
   sectionLabel: { marginHorizontal: 16, marginTop: 14, marginBottom: 6 },
@@ -179,3 +181,18 @@ const styles = StyleSheet.create({
   gridTile: { width: "25%", alignItems: "center", gap: 8, paddingVertical: 10 },
   listRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10 },
 });
+
+/** A golf scorecard opening under a player's row: two nines of three lines each. */
+export function ScorecardSkeleton() {
+  return (
+    <SkeletonRoot style={styles.scorecard}>
+      {[0, 1].map((nine) => (
+        <View key={nine} style={styles.scorecardNine}>
+          {[0, 1, 2].map((line) => (
+            <Bone key={line} height={12} />
+          ))}
+        </View>
+      ))}
+    </SkeletonRoot>
+  );
+}

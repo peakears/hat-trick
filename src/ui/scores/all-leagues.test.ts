@@ -86,3 +86,41 @@ describe("All view", () => {
     expect(daySummary(nba)).toBe("1 live · 1 upcoming");
   });
 });
+
+describe("a league of tournaments", () => {
+  const hero = {
+    id: "401850982",
+    league: "pga",
+    name: "Hero World Challenge",
+    startDate: "2026-12-03",
+    endDate: "2026-12-06",
+    status: "live" as const,
+    rounds: 4,
+    leaderboard: [],
+  };
+
+  it("lists its tournaments under its heading, with a summary", () => {
+    const [section] = allLeaguesSections(
+      [{ league: "pga", games: [], failed: false, hasTournaments: true, tournaments: [hero] }],
+      [],
+    );
+    expect(section).toMatchObject({
+      key: "league:pga",
+      title: "PGA",
+      summary: "1 live",
+      data: [],
+      tournaments: [hero],
+    });
+    expect(section.note).toBeUndefined();
+  });
+
+  it("says when there is no tournament, or it failed", () => {
+    const [none] = allLeaguesSections(
+      [{ league: "pga", games: [], failed: false, hasTournaments: true, tournaments: [] }],
+      [],
+    );
+    expect(none.note).toBe("No tournament this week.");
+    const [failed] = allLeaguesSections([{ league: "pga", games: [], failed: true, hasTournaments: true }], []);
+    expect(failed.note).toMatch(/Couldn't load PGA scores/);
+  });
+});

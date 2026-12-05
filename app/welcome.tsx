@@ -1,9 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Animated, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Animated, BackHandler, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { Team } from "../src/domain";
+import type { PointsRow, Team } from "../src/domain";
+import { Flag } from "../src/ui/components/Flag";
 import { Segmented } from "../src/ui/components/Segmented";
 import {
   AccentPicker,
@@ -14,10 +15,11 @@ import {
   TV_REGION_OPTIONS,
   useReminderToggle,
 } from "../src/ui/components/SettingsRows";
-import { TeamGridSkeleton } from "../src/ui/components/Skeleton";
+import { ListSkeleton, TeamGridSkeleton } from "../src/ui/components/Skeleton";
 import { TeamLogo } from "../src/ui/components/TeamLogo";
 import { FavoriteTeamsList } from "../src/ui/components/FavoriteTeamsList";
 import { favoritesFor, favoritesLabel, isFavorite } from "../src/ui/team/favorites";
+import { favoritePlayersLabel, filterPlayers, isFavoritePlayer } from "../src/ui/player/favorite-players";
 import {
   followedFavorites,
   followedLeagues,
@@ -59,10 +61,10 @@ export default function WelcomeScreen() {
   // With a single league there is no "Which leagues do you follow?" step.
   const steps = stepsFor(sports.leagues().length);
   // Favourites in leagues setup has as followed: a team kept from an unfollowed league does not count as picked.
-  const followedCount = followedFavorites(
-    settings.favoriteTeams,
-    followedLeagues(settings, useLeague(), sports.leagues()),
-  ).length;
+  const followedList = followedLeagues(settings, useLeague(), sports.leagues());
+  const followedCount =
+    followedFavorites(settings.favoriteTeams, followedList).length +
+    settings.favoritePlayers.filter((p) => followedList.includes(p.league)).length;
   const [step, setStep] = useState<OnboardingStep>("welcome");
   const back = previousStep(step, steps);
   const next = nextStep(step, steps);
@@ -254,8 +256,9 @@ function LeaguesStep() {
 }
 
 /**
- * Tap teams to star them, in each followed league (a switch at the top with more than one). The list is the
- * Standings tab's cache entry for that league, so this also loads that tab.
+ * Tap teams to star them, in each followed league (a switch at the top with more than one); in a sport of players
+ * (golf), players instead, from the season's points list. Each list is the Standings tab's cache entry for that
+ * league, so this also loads that tab.
  */
 function TeamsStep() {
   const colors = useColors();
@@ -265,21 +268,27 @@ function TeamsStep() {
   const followed = followedLeagues(settings, current, sports.leagues());
   const [picked, setPicked] = useState(followed[0]);
   const league = followed.includes(picked) ? picked : followed[0];
+  const players = sports.supports(league, "tournaments");
   const standings = usePolled(`${league}:standings`, (o) => sports.getStandings(league, o));
   const groups = teamsByDivision(standings.data);
-  // Only the followed leagues' teams: favourites kept from an unfollowed league are not on this step.
-  const count = followedFavorites(settings.favoriteTeams, followed).length;
+  const pointsRows = standings.data?.points?.rows ?? [];
+  // Only the followed leagues' favourites: those kept from an unfollowed league are not on this step.
+  const teamCount = followedFavorites(settings.favoriteTeams, followed).length;
+  const playerCount = settings.favoritePlayers.filter((p) => followed.includes(p.league)).length;
+  const count = teamCount + playerCount;
+  const anyPlayers = followed.some((l) => sports.supports(l, "tournaments"));
+  const onlyPlayers = followed.every((l) => sports.supports(l, "tournaments"));
+  const what = onlyPlayers ? "players" : anyPlayers ? "teams and players" : "teams";
+  const why = onlyPlayers
+    ? "They show on the tournament cards on Scores, and you can get reminders before their tee times."
+    : "Their games show first on Scores, and you can get reminders before their games.";
 
   return (
-    <ScrollView contentContainerStyle={styles.teamsContent}>
+    <ScrollView contentContainerStyle={styles.teamsContent} keyboardShouldPersistTaps="handled">
       <View style={styles.padded}>
         <StepHeading
-          title="Pick your teams"
-          detail={
-            count > 0
-              ? `${count} picked. Their games show first on Scores, and you can get reminders before their games.`
-              : "Tap as many as you like. Their games show first on Scores, and you can get reminders before their games."
-          }
+          title={`Pick your ${what}`}
+          detail={count > 0 ? `${count} picked. ${why}` : `Tap as many as you like. ${why}`}
         />
       </View>
       {followed.length > 1 && (
@@ -290,16 +299,24 @@ function TeamsStep() {
         />
       )}
       {standings.loading ? (
-        <TeamGridSkeleton />
-      ) : groups.length === 0 ? (
+        players ? (
+          <ListSkeleton rows={8} />
+        ) : (
+          <TeamGridSkeleton />
+        )
+      ) : (players ? pointsRows.length === 0 : groups.length === 0) ? (
         <View style={[styles.padded, styles.errorBox]}>
           <Text style={[styles.subtitle, { color: colors.text }]}>
-            Couldn't load the teams. Check your connection, or skip this step and star teams later on their team pages.
+            {players
+              ? "Couldn't load the players. Check your connection, or skip this step and star players later on their pages."
+              : "Couldn't load the teams. Check your connection, or skip this step and star teams later on their team pages."}
           </Text>
           <Pressable onPress={standings.refresh} accessibilityRole="button" hitSlop={8}>
             <Text style={[styles.link, { color: colors.accent }]}>Try again</Text>
           </Pressable>
         </View>
+      ) : players ? (
+        <PlayerPicker rows={pointsRows} title={standings.data?.points?.title} />
       ) : (
         groups.map((group) => (
           <View key={`${group.conference ?? ""}|${group.title}`}>
@@ -318,6 +335,58 @@ function TeamsStep() {
         ))
       )}
     </ScrollView>
+  );
+}
+
+/** Golf's players to star: the season's points list (the FedEx Cup), filtered by a search. */
+function PlayerPicker({ rows, title }: { rows: PointsRow[]; title?: string }) {
+  const colors = useColors();
+  const { settings, toggleFavoritePlayer } = useSettings();
+  const [query, setQuery] = useState("");
+  const shown = filterPlayers(rows, query);
+  return (
+    <View style={styles.padded}>
+      <TextInput
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Search players"
+        placeholderTextColor={colors.muted}
+        autoCorrect={false}
+        style={[styles.search, { color: colors.text, backgroundColor: colors.card, borderColor: colors.cardBorder }]}
+        accessibilityLabel="Search players"
+      />
+      {title && (
+        <Text style={[settingsStyles.sectionTitle, styles.playersTitle, { color: colors.muted }]}>
+          {`TOP OF THE ${title}`.toUpperCase()}
+        </Text>
+      )}
+      <View style={[styles.playerList, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
+        {shown.length === 0 ? (
+          <Text style={[styles.playerEmpty, { color: colors.muted }]}>No player by that name in the list.</Text>
+        ) : (
+          shown.map((row, i) => {
+            const on = isFavoritePlayer(settings.favoritePlayers, row.player);
+            return (
+              <Pressable
+                key={row.player.id}
+                onPress={() => toggleFavoritePlayer(row.player)}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={`${row.player.name}${row.player.country ? `, ${row.player.country}` : ""}`}
+                style={[styles.playerRow, i > 0 && { borderTopColor: colors.border, borderTopWidth: DIVIDER }]}
+              >
+                <Text style={[styles.playerRank, { color: colors.muted }]}>{row.rank}</Text>
+                <Flag player={row.player} />
+                <Text numberOfLines={1} style={[styles.playerName, { color: colors.text }, on && styles.playerOn]}>
+                  {row.player.name}
+                </Text>
+                <Ionicons name={on ? "star" : "star-outline"} size={20} color={on ? colors.accent : colors.muted} />
+              </Pressable>
+            );
+          })
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -374,14 +443,16 @@ const LEAD_OPTIONS = REMINDER_LEADS.map((n) => ({ value: String(n), label: `${n}
 
 /**
  * Notifications for the teams just picked: the main switches for game start reminders and live scores, then each
- * team with its own switches, the same cards as Settings › Favourite teams (FavoriteTeamsList), so a team can be
+ * team with its own switches, the same cards as Settings › Favourites (FavoriteTeamsList), so a team can be
  * left out of either.
  */
 function NotificationsStep() {
   const colors = useColors();
   const { settings, update } = useSettings();
   const { setReminders, setLiveScores, permissionDenied } = useReminderToggle();
-  const favorites = settings.favoriteTeams.length;
+  const teams = settings.favoriteTeams.length;
+  const players = settings.favoritePlayers.length;
+  const favorites = teams + players;
   const liveAvailable = liveTrackingAvailable();
   return (
     <>
@@ -392,7 +463,7 @@ function NotificationsStep() {
       <Section title="Notifications">
         <ToggleRow
           label="Game start reminders"
-          detail={reminderHint(favorites, permissionDenied)}
+          detail={reminderHint(teams, permissionDenied, players)}
           value={settings.remindersEnabled}
           onChange={setReminders}
           // Only asks for the notification permission when switched on, and only with a team to remind about.
@@ -413,7 +484,7 @@ function NotificationsStep() {
         {/* As in Settings: asks for the notification permission when switched on, and needs a team to follow. */}
         <ToggleRow
           label="Live scores"
-          detail={liveHint(favorites, liveAvailable, permissionDenied, settings.spoilerShield)}
+          detail={liveHint(teams, liveAvailable, permissionDenied, settings.spoilerShield, players)}
           value={liveAvailable && settings.liveScores}
           onChange={setLiveScores}
           disabled={!liveAvailable || (favorites === 0 && !settings.liveScores)}
@@ -425,7 +496,7 @@ function NotificationsStep() {
           style={[settingsStyles.sectionTitle, styles.teamsTitle, { color: colors.muted }]}
           accessibilityRole="header"
         >
-          YOUR TEAMS
+          {teams === 0 ? "YOUR PLAYERS" : players === 0 ? "YOUR TEAMS" : "YOUR TEAMS AND PLAYERS"}
         </Text>
       )}
       <FavoriteTeamsList inSetup />
@@ -472,6 +543,13 @@ function DoneStep() {
   const followed = followedLeagues(settings, useLeague(), sports.leagues());
   // The followed leagues' teams; teams in a league unfollowed here are kept, and the note says so.
   const teams = followedFavorites(settings.favoriteTeams, followed);
+  const players = settings.favoritePlayers.filter((p) => followed.includes(p.league));
+  const following = [
+    teams.length > 0 ? favoritesLabel(teams) : "",
+    players.length > 0 ? favoritePlayersLabel(players) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const kept = keptNote(keptLeagues(settings.favoriteTeams, followed));
   return (
     <View style={styles.centered}>
@@ -481,8 +559,8 @@ function DoneStep() {
       <StepHeading
         title="You're all set"
         detail={
-          teams.length > 0
-            ? `Following ${favoritesLabel(teams)}. Change this or anything else in Settings.`
+          following
+            ? `Following ${following}. Change this or anything else in Settings.`
             : "Star a team any time on its team page. Everything else is in Settings."
         }
       />
@@ -529,6 +607,14 @@ const styles = StyleSheet.create({
   leagueAbbrev: { fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
   locked: { opacity: 0.55 },
   teamsTitle: { marginBottom: -12 },
+  search: { borderWidth: DIVIDER, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15 },
+  playersTitle: { marginTop: 16, marginBottom: 6, marginHorizontal: 4 },
+  playerList: { borderWidth: DIVIDER, borderRadius: 12, overflow: "hidden" },
+  playerRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, minHeight: 48 },
+  playerRank: { width: 26, fontSize: 13, fontWeight: "600" },
+  playerName: { flex: 1, fontSize: 15 },
+  playerOn: { fontWeight: "700" },
+  playerEmpty: { padding: 16, fontSize: 14 },
   footer: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: DIVIDER },
   primary: { borderRadius: 12, paddingVertical: 14, alignItems: "center" },
   primaryText: { fontSize: 16, fontWeight: "700" },

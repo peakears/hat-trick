@@ -1,7 +1,8 @@
 import * as SplashScreen from "expo-splash-screen";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Appearance } from "react-native";
-import type { LeagueId } from "../../domain";
+import type { LeagueId, Player } from "../../domain";
+import { playerKey, toggleFavoritePlayer } from "../player/favorite-players";
 import { AsyncStorageStore } from "../data/async-storage-store";
 import { toggleFavorite } from "../team/favorites";
 import { pruneAlerts } from "../notifications/team-alerts";
@@ -20,6 +21,8 @@ interface SettingsContextValue {
   update: (patch: Partial<Settings>) => void;
   /** Stars the team, or un-stars it if it already is a favourite. */
   toggleFavoriteTeam: (league: LeagueId, teamId: string) => void;
+  /** Stars the player (golf), or un-stars them. */
+  toggleFavoritePlayer: (player: Player) => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -66,9 +69,21 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [settings.favoriteTeams, settings.teamAlerts, update],
   );
 
+  const toggleFavoritePlayerFn = useCallback(
+    (player: Player) => {
+      const favoritePlayers = toggleFavoritePlayer(settings.favoritePlayers, player);
+      // As for teams: a player removed loses their alert switches.
+      update({
+        favoritePlayers,
+        playerAlerts: pruneAlerts(settings.playerAlerts, favoritePlayers.map(playerKey)),
+      });
+    },
+    [settings.favoritePlayers, settings.playerAlerts, update],
+  );
+
   const value = useMemo(
-    () => ({ settings, loaded, update, toggleFavoriteTeam }),
-    [settings, loaded, update, toggleFavoriteTeam],
+    () => ({ settings, loaded, update, toggleFavoriteTeam, toggleFavoritePlayer: toggleFavoritePlayerFn }),
+    [settings, loaded, update, toggleFavoriteTeam, toggleFavoritePlayerFn],
   );
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

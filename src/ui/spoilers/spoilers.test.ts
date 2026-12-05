@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { Game, GameStatus } from "../../domain";
-import { NO_REVEALS, isGameHidden, revealAllGames, revealGame, statusLabelFor } from "./spoilers";
+import type { Game, GameStatus, Tournament } from "../../domain";
+import {
+  NO_REVEALS,
+  isGameHidden,
+  isTournamentHidden,
+  revealAllGames,
+  revealGame,
+  statusLabelFor,
+  tournamentRevealKey,
+} from "./spoilers";
 
 const team = (abbrev: string) => ({ id: abbrev, league: "nhl", name: abbrev, abbrev });
 
@@ -87,5 +95,30 @@ describe("statusLabelFor", () => {
   it("keeps a live clock, which says nothing about the score", () => {
     const live = game("1", "live", { clock: { period: 2, label: "2nd", timeRemaining: "08:14" } });
     expect(statusLabelFor(live, true)).toBe("2nd 08:14");
+  });
+});
+
+describe("isTournamentHidden", () => {
+  const t = (status: Tournament["status"]) => ({
+    id: "401850982",
+    league: "pga",
+    status,
+    leaderboard: [
+      { player: { id: "9478", league: "pga", name: "Scottie Scheffler" }, state: "playing" as const, rounds: [] },
+    ],
+  });
+
+  it("hides a leaderboard once the tournament starts, until it is revealed", () => {
+    expect(isTournamentHidden(t("scheduled"), true, NO_REVEALS)).toBe(false);
+    expect(isTournamentHidden(t("live"), true, NO_REVEALS)).toBe(true);
+    expect(isTournamentHidden(t("final"), false, NO_REVEALS)).toBe(false);
+    expect(isTournamentHidden(t("live"), true, { all: false, games: [tournamentRevealKey("401850982")] })).toBe(false);
+    expect(isTournamentHidden(t("live"), true, { all: true, games: [] })).toBe(false);
+  });
+
+  it("with the favourites-only shield, hides only a tournament a favourite player is in", () => {
+    expect(isTournamentHidden(t("live"), true, NO_REVEALS, ["pga:9478"])).toBe(true);
+    expect(isTournamentHidden(t("live"), true, NO_REVEALS, ["pga:11378"])).toBe(false);
+    expect(isTournamentHidden(t("live"), true, NO_REVEALS, [])).toBe(false);
   });
 });

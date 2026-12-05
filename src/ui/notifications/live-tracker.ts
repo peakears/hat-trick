@@ -306,7 +306,16 @@ export function ongoingSummary(games: { gameId: string; title: string; body: str
   gameId?: string;
 } {
   if (games.length === 1) return games[0];
-  return { title: `Following ${games.length} games`, body: games.map((g) => `${g.title} · ${g.body}`).join("\n") };
+  // A golfer's line carries their tournament's key ("pga:tournament:…"): those count as players, not games.
+  const players = games.filter((g) => g.gameId.includes(":tournament:")).length;
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const what = [
+    games.length > players ? count(games.length - players, "game", "games") : "",
+    players > 0 ? count(players, "player", "players") : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
+  return { title: `Following ${what}`, body: games.map((g) => `${g.title} · ${g.body}`).join("\n") };
 }
 
 /** A second report of the same tap within this long is the same tap (the library can report one tap twice). */
