@@ -10,7 +10,7 @@ import { eventsOn, holeResult, parseToPar, toParText } from "./mappers";
 // Challenge (401850982, 20 players, no cut) before round 1 and about an hour into it, and the Austin Championship
 // (401850980, 2026-11-12 to 15) final, with 55 missed cuts and 5 withdrawals. On 2026-12-04, the Hero between rounds 1
 // and 2 (the first four players on holes 1 and 2, the rest waiting); on 2026-12-05, after round 2's play was complete,
-// and the DP World Tour's Australian Open with its cut made. All three are swapped in by the tests that use them.
+// and the DP World Tour's Australian Open with its cut made; on 2026-12-05 during round 3, with a withdrawal. All four are swapped in by the tests that use them.
 const FIXTURES: [RegExp, string][] = [
   [/\/scoreboard\?dates=20260101$/, "scoreboard-20260101.json"], // the 2026 season's calendar, no event
   [/\/leaderboard\?league=pga&event=401850982$/, "leaderboard-401850982-live.json"],
@@ -18,6 +18,7 @@ const FIXTURES: [RegExp, string][] = [
   [/\/401850982\/playersummary\?player=11378$/, "playersummary-401850982-11378-live.json"], // MacIntyre, thru 2
   [/\/401850982\/playersummary\?player=10140$/, "playersummary-401850982-10140-pre.json"], // Schauffele, not started
   [/\/401850982\/playersummary\?player=9478$/, "playersummary-401850982-9478-between.json"], // Scheffler, R1 done
+  [/\/401850982\/playersummary\?player=4848$/, "playersummary-401850982-4848-wd.json"], // Thomas, WD before R3
   [/\/401850980\/playersummary\?player=10057$/, "playersummary-401850980-10057-final.json"], // Ramey, the winner
   [/\/401850980\/playersummary\?player=10048$/, "playersummary-401850980-10048-cut.json"], // missed the cut
   [/\/401850980\/playersummary\?player=6017$/, "playersummary-401850980-6017-wd.json"], // C.T. Pan, withdrew in R2
@@ -101,6 +102,7 @@ runLeagueAdapterContract({
       { tournamentId: "401850982", playerId: "11378" },
       { tournamentId: "401850982", playerId: "10140" },
       { tournamentId: "401850982", playerId: "9478" },
+      { tournamentId: "401850982", playerId: "4848" },
       { tournamentId: "401850980", playerId: "10057" },
       { tournamentId: "401850980", playerId: "10048" },
       { tournamentId: "401850980", playerId: "6017" },
@@ -120,6 +122,7 @@ describe("PGA adapter", () => {
     await adapter.getScorecard("401850980", "6017");
     await adapter.getScorecard("401850982", "10140");
     await adapter.getScorecard("401850982", "9478");
+    await adapter.getScorecard("401850982", "4848");
     await adapter.getPlayer("9478");
     await adapter.getPlayer("11378");
     expect(warnings).toEqual([]);
@@ -294,6 +297,28 @@ describe("PGA adapter", () => {
       expect(out[0].teeTime).toBeUndefined();
       const lastIn = t.leaderboard[7];
       expect(lastIn).toMatchObject({ state: "scheduled", position: "T63", toPar: 2 });
+    });
+
+    it("maps a withdrawal between rounds: out of the field, with the rounds played", async () => {
+      // 2026-12-05 16:43 UTC: round 3's first group on hole 3, Justin Thomas withdrawn before his tee time.
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (url.endsWith("event=401850982")) Object.assign(body, loadFixture("leaderboard-401850982-round3-wd.json"));
+      });
+      const t = await adapter.getTournament("401850982");
+      expect(warnings).toEqual([]);
+      expect(t).toMatchObject({ status: "live", currentRound: 3 });
+      expect(t.cut).toBeUndefined(); // a withdrawal is not a cut
+      expect(t.leaderboard.at(-1)).toMatchObject({
+        player: { name: "Justin Thomas" },
+        state: "withdrawn",
+        toPar: 2,
+        rounds: [{ strokes: 75, toPar: "+3" }, { strokes: 71, toPar: "-1" }, null, null],
+      });
+      expect(t.leaderboard.at(-1)!.position).toBeUndefined();
+      expect(t.leaderboard.at(-1)!.teeTime).toBeUndefined();
+      expect(t.leaderboard.filter((e) => e.state === "playing").map((e) => e.thru)).toEqual([2, 2, 2]);
+      const card = await adapter.getScorecard("401850982", "4848");
+      expect(card.rounds.map((r) => r.holes.length)).toEqual([18, 18, 0]);
     });
 
     it("maps a final, with the cut, the winner's rounds and prize money, and those out of it last", async () => {

@@ -137,6 +137,22 @@ describe("following golfers", () => {
       },
     ]);
     expect(cut.done).toBe(true);
+    const wd = followTournament(
+      before,
+      hero([scheffler({ state: "withdrawn", position: undefined, toPar: 2 })]),
+      FAV,
+      options,
+    );
+    expect(wd.alerts).toEqual([
+      {
+        id: "pga:tournament:401850982:9478:withdrawn",
+        title: "Scottie Scheffler withdraws",
+        body: "+2 · Hero World Challenge",
+      },
+    ]);
+    expect(wd.done).toBe(true);
+    const dq = followTournament(before, hero([scheffler({ state: "disqualified" })]), FAV, options);
+    expect(dq.alerts[0].title).toBe("Scottie Scheffler is disqualified");
   });
 
   it("waits quietly for the final result once a favourite has finished the last round", () => {

@@ -36,6 +36,9 @@ curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o 
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-between.json
 # 2026-12-05 02:04 UTC: round 2's play complete, all 20 scheduled for round 3 with its tee times
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-round2-complete.json
+# 2026-12-05 16:43 UTC: round 3's first group on hole 3; Justin Thomas withdrawn before round 3 (STATUS_CUT, "WD",
+# period 3, thru 0, round 3 sent as 0 and "-")
+curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=pga&event=401850982" -o leaderboard-401850982-round3-wd.json
 # The DP World Tour's Australian Open at the same time: round 2 complete, 72 of 156 made the cut at +2; trimmed by hand
 # to sortOrder 1-5, 70-75 and the last two, as it is 244 KB
 curl -s "$W/apis/site/v2/sports/golf/leaderboard?league=eur&event=401921632" -o leaderboard-eur-401921632-cut.json
@@ -45,6 +48,7 @@ P="$W/apis/site/v2/sports/golf/pga/leaderboard"
 curl -s "$P/401850982/playersummary?player=11378" -o playersummary-401850982-11378-live.json  # MacIntyre, thru 2
 curl -s "$P/401850982/playersummary?player=10140" -o playersummary-401850982-10140-pre.json   # Schauffele, not started
 curl -s "$P/401850982/playersummary?player=9478" -o playersummary-401850982-9478-between.json  # Scheffler, R1 done
+curl -s "$P/401850982/playersummary?player=4848" -o playersummary-401850982-4848-wd.json       # Thomas, WD before R3
 curl -s "$P/401850980/playersummary?player=10057" -o playersummary-401850980-10057-final.json # Ramey, the winner
 curl -s "$P/401850980/playersummary?player=10048" -o playersummary-401850980-10048-cut.json   # missed the cut
 curl -s "$P/401850980/playersummary?player=6017" -o playersummary-401850980-6017-wd.json      # C.T. Pan, WD in round 2

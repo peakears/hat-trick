@@ -1,5 +1,5 @@
 // Pure rules for following favourite players' rounds in the live score notification (golf, #167): which tournaments
-// to follow, the ongoing notification's lines, the alerts (a finished round, a missed cut, the final result), and when
+// to follow, the ongoing notification's lines, the alerts (a finished round, a missed cut, a withdrawal, the final result), and when
 // to stop. Once favourites have finished the last round, it waits quietly for the tournament to end, so the final
 // result can be announced (FINISH_POLL_MS, at most FINISH_WAIT_MS). The cut is not waited for: it is often hours after
 // an early round ends. The loop that runs them is live-tracker-run.ts, beside team sports' games. Tested in live-golf.test.ts.
@@ -149,6 +149,12 @@ export function followTournament(
       alerts.push({
         id: `${key}:${e.player.id}:cut`,
         title: `${e.player.name} misses the cut`,
+        body: [e.toPar === undefined ? "" : toParLabel(e.toPar), t.name].filter(Boolean).join(" · "),
+      });
+    } else if ((e.state === "withdrawn" || e.state === "disqualified") && before.state !== e.state) {
+      alerts.push({
+        id: `${key}:${e.player.id}:${e.state}`,
+        title: `${e.player.name} ${e.state === "withdrawn" ? "withdraws" : "is disqualified"}`,
         body: [e.toPar === undefined ? "" : toParLabel(e.toPar), t.name].filter(Boolean).join(" · "),
       });
     }
