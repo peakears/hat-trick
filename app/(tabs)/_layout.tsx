@@ -66,6 +66,10 @@ export default function TabsLayout() {
         name="leaders"
         options={{ title: "Leaders", tabBarIcon: icon("trophy-outline", "trophy"), ...leagueBar }}
       />
+      <Tabs.Screen
+        name="news"
+        options={{ title: "News", tabBarIcon: icon("newspaper-outline", "newspaper"), ...leagueBar }}
+      />
     </Tabs>
   );
 }
