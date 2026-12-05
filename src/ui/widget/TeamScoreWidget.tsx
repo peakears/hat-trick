@@ -73,7 +73,15 @@ function Side({ side, look, align }: { side: WidgetSide; look: Look; align: "lef
 function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; look: Look }) {
   const { colors, tall } = look;
   return (
-    <FlexWidget style={{ flexDirection: "column", alignItems: "center", paddingHorizontal: 6 }}>
+    <FlexWidget
+      style={{
+        height: "match_parent",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 6,
+      }}
+    >
       <TextWidget
         text={view.live ? `● ${view.status}` : view.status.toUpperCase()}
         maxLines={1}
@@ -96,44 +104,16 @@ function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; l
   );
 }
 
-/** The widget in one scheme's colours: an accent stripe (red while live), then the game or a message. */
+/**
+ * The widget in one scheme's colours: the game, or a message. Every level fills the widget's height (a widget's
+ * views only wrap their content unless told otherwise), so the status sits centred between the two teams.
+ */
 function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
   const { colors, tall } = look;
   const link = widgetLink(view);
   const click = link
     ? ({ clickAction: "OPEN_URI", clickActionData: { uri: link } } as const)
     : ({ clickAction: "OPEN_APP" } as const);
-  const live = view.kind === "game" && view.live;
-
-  const content =
-    view.kind === "message" ? (
-      <FlexWidget style={{ flex: 1, flexDirection: "column", justifyContent: "center", paddingHorizontal: 14 }}>
-        <TextWidget text={view.title} style={{ fontSize: 15, fontWeight: "800", color: hex(colors.text) }} />
-        <TextWidget text={view.detail} style={{ fontSize: 12, color: hex(colors.muted), marginTop: 2 }} />
-      </FlexWidget>
-    ) : (
-      <FlexWidget
-        style={{
-          flex: 1,
-          flexDirection: "column",
-          justifyContent: "center",
-          paddingHorizontal: 14,
-          paddingVertical: tall ? 10 : 4,
-        }}
-      >
-        {tall && (
-          <TextWidget
-            text={view.league.toUpperCase()}
-            style={{ fontSize: 10, fontWeight: "800", letterSpacing: 0.12, color: hex(colors.muted), marginBottom: 6 }}
-          />
-        )}
-        <FlexWidget style={{ width: "match_parent", flexDirection: "row", alignItems: "center" }}>
-          <Side side={view.away} look={look} align="left" />
-          <Middle view={view} look={look} />
-          <Side side={view.home} look={look} align="right" />
-        </FlexWidget>
-      </FlexWidget>
-    );
 
   return (
     <FlexWidget
@@ -142,16 +122,33 @@ function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
       style={{
         height: "match_parent",
         width: "match_parent",
-        flexDirection: "row",
+        flexDirection: "column",
+        justifyContent: "center",
         backgroundColor: hex(colors.card),
         borderRadius: 22,
-        overflow: "hidden",
+        paddingHorizontal: 16,
+        paddingVertical: tall ? 10 : 4,
       }}
     >
-      <FlexWidget
-        style={{ width: 5, height: "match_parent", backgroundColor: hex(live ? colors.live : colors.accent) }}
-      />
-      {content}
+      {view.kind === "message" && (
+        <TextWidget text={view.title} style={{ fontSize: 15, fontWeight: "800", color: hex(colors.text) }} />
+      )}
+      {view.kind === "message" && (
+        <TextWidget text={view.detail} style={{ fontSize: 12, color: hex(colors.muted), marginTop: 2 }} />
+      )}
+      {view.kind === "game" && tall && (
+        <TextWidget
+          text={view.league.toUpperCase()}
+          style={{ fontSize: 10, fontWeight: "800", letterSpacing: 0.12, color: hex(colors.muted), marginBottom: 6 }}
+        />
+      )}
+      {view.kind === "game" && (
+        <FlexWidget style={{ flex: 1, width: "match_parent", flexDirection: "row", alignItems: "center" }}>
+          <Side side={view.away} look={look} align="left" />
+          <Middle view={view} look={look} />
+          <Side side={view.home} look={look} align="right" />
+        </FlexWidget>
+      )}
     </FlexWidget>
   );
 }
