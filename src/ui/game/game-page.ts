@@ -31,6 +31,6 @@ export function periodSpoken(label: string, away: number | null, home: number | 
 export function tallySpoken(tally: PeriodTally, game: Game): string {
   const { name: away } = game.away.team;
   const { name: home } = game.home.team;
-  const periods = tally.periods.map((p) => `${p.label}: ${away} ${p.away}, ${home} ${p.home}`);
+  const periods = tally.periods.map((p) => periodSpoken(p.label, p.away, p.home, game));
   return [`${tally.label} by period`, ...periods, `Total: ${away} ${tally.away}, ${home} ${tally.home}`].join(". ");
 }

@@ -13,7 +13,6 @@ import type {
   GameStatus,
   GameVideo,
   Goal,
-  PeriodCount,
   PeriodScore,
   PeriodTally,
   GoalStrength,
@@ -1027,25 +1026,34 @@ export function mapPlayByPlay(raw: RawPlayByPlay): GamePlays {
 
 /**
  * Each team's shots on goal per period: its "shot-on-goal" and "goal" plays (a goal is a shot on goal). Their totals
- * match the box score's `sog` in both recorded games. Every period with a play is listed, even with no shots; a
- * shootout is left out, as its attempts are not shots on goal.
+ * match the box score's `sog` in both recorded games. Every regulation period is listed from the start, null until
+ * its first play; an overtime only once it has one. A shootout is left out, as its attempts are not shots on goal.
  */
 export function shotsByPeriod(raw: RawPlayByPlay): PeriodTally {
-  const periods = new Map<number, PeriodCount>();
+  const regulation = raw.periodDescriptor?.maxRegulationPeriods ?? 3;
+  const periods = new Map<number, PeriodScore>();
+  for (let n = 1; n <= regulation; n++) {
+    periods.set(n, { label: periodLabel(n, { periodType: "REG" }), away: null, home: null });
+  }
   const total = { away: 0, home: 0 };
   for (const p of raw.plays ?? []) {
     const pd = p.periodDescriptor;
     if (pd.periodType === "SO") continue;
     let period = periods.get(pd.number);
     if (!period) {
-      period = { label: periodLabel(pd.number, pd), away: 0, home: 0 };
+      period = { label: periodLabel(pd.number, pd), away: null, home: null };
       periods.set(pd.number, period);
+    }
+    // Any play means the period has started: its counts begin at 0.
+    if (period.away === null || period.home === null) {
+      period.away = 0;
+      period.home = 0;
     }
     if (p.typeDescKey !== "shot-on-goal" && p.typeDescKey !== "goal") continue;
     const owner = p.details?.eventOwnerTeamId;
     const side = owner === raw.homeTeam.id ? "home" : owner === raw.awayTeam.id ? "away" : undefined;
     if (owner === undefined || !side) continue;
-    period[side]++;
+    period[side] = (period[side] ?? 0) + 1;
     total[side]++;
   }
   const inOrder = [...periods].sort(([a], [b]) => a - b).map(([, period]) => period);

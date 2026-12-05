@@ -1343,7 +1343,24 @@ describe("NHL adapter", () => {
       expect([shots.away, shots.home]).toEqual([34, 25]);
     });
 
-    it("counts overtime shots, and leaves out a shootout's attempts", async () => {
+    it("lists every regulation period from the start, a dash until it is played", async () => {
+      // A live game early in the 2nd: plays up to its first shot.
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (!url.endsWith("/play-by-play")) return;
+        type P = { typeDescKey: string; sortOrder: number; periodDescriptor: { number: number } };
+        const plays = (body.plays as P[]).sort((a, b) => a.sortOrder - b.sortOrder);
+        const cut = plays.findIndex((p) => p.periodDescriptor.number === 2 && p.typeDescKey === "shot-on-goal");
+        body.plays = plays.slice(0, cut + 1);
+      });
+      const [shots] = (await adapter.getPlays("2026020333")).periodTallies!;
+      expect(shots.periods.map((p) => p.label)).toEqual(["1st", "2nd", "3rd"]);
+      expect(shots.periods[0]).toEqual({ label: "1st", away: 7, home: 6 });
+      expect(shots.periods[1].away! + shots.periods[1].home!).toBe(1);
+      expect(shots.periods[2]).toEqual({ label: "3rd", away: null, home: null });
+      expect(shots.away + shots.home).toBe(14);
+    });
+
+    it("adds an overtime column only once there is overtime, and leaves out a shootout's attempts", async () => {
       const { adapter } = fixtureAdapter((url, body) => {
         if (!url.endsWith("/play-by-play")) return;
         const shot = body.plays.find((p: { typeDescKey: string }) => p.typeDescKey === "shot-on-goal");

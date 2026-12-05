@@ -8,14 +8,15 @@ import { DIVIDER, useColors } from "../theme/theme";
 
 /**
  * Counts per period the adapter works out from the plays (hockey's shots on goal), a small table each: periods
- * across, away and home down, the total at the end, like the score by period. It reads the play-by-play card's cache
+ * across (every regulation period, "-" until it starts, and a column per overtime played), away and home down, the
+ * total at the end, like the score by period. It reads the play-by-play card's cache
  * entry, so it costs no request; while that loads or if it fails, nothing is drawn (the card says so). Nothing for a
  * league with no tallies. The caller hides it behind the spoiler shield and shows it once the game has started.
  */
 export function PeriodTallies({ game }: { game: Game }) {
   const sports = useSportsData();
   const plays = usePolled(`${game.league}:plays:${game.id}`, (o) => sports.getPlays(game.league, game.id, o));
-  const tallies = plays.data?.periodTallies?.filter((t) => t.periods.length > 0);
+  const tallies = plays.data?.periodTallies;
   if (!tallies || tallies.length === 0) return null;
   return (
     <>
@@ -32,8 +33,12 @@ function TallyTable({ tally, game }: { tally: PeriodTally; game: Game }) {
     <View style={[styles.row, { borderTopColor: colors.border }]}>
       <Text style={[styles.team, { color: colors.text }]}>{game[side].team.abbrev}</Text>
       {tally.periods.map((p, i) => (
-        <Text key={`${p.label}-${i}`} style={[styles.cell, scoreFontSemiBold, { color: colors.text }]}>
-          {p[side]}
+        // A period not played yet shows "-".
+        <Text
+          key={`${p.label}-${i}`}
+          style={[styles.cell, scoreFontSemiBold, { color: p[side] === null ? colors.muted : colors.text }]}
+        >
+          {p[side] ?? "-"}
         </Text>
       ))}
       <Text style={[styles.cell, styles.total, scoreFont, { color: colors.text }]}>{tally[side]}</Text>
