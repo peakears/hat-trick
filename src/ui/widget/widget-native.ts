@@ -31,10 +31,10 @@ function library(): Lib | null {
   return lib;
 }
 
-/** What a widget should draw now, in light and dark, laid out for its size. */
-async function drawing(info: Pick<WidgetInfo, "widgetId" | "width" | "height">) {
+/** What a widget should draw now, in light and dark. */
+async function drawing(info: Pick<WidgetInfo, "widgetId">) {
   const { view, settings } = await loadWidget(info.widgetId);
-  return layout!.renderTeamScore(view, settings, { width: info.width, height: info.height });
+  return layout!.renderTeamScore(view, settings);
 }
 
 async function onWidgetTask({ widgetInfo, widgetAction, renderWidget }: WidgetTaskHandlerProps): Promise<void> {

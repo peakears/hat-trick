@@ -8,33 +8,19 @@ import { widgetLink, type WidgetSide, type WidgetView } from "./widget-view";
 
 const hex = (c: string) => c as HexColor;
 
-/**
- * The widget's size, in dp. At one cell tall (most launchers give it about 60-100 dp) everything sits in one row;
- * resized taller, it adds a header with the league and draws the scores larger.
- */
-export interface WidgetSize {
-  width: number;
-  height: number;
-}
-
-const TALL = 110;
-
 /** The scoreboard font the app uses for scores (bundled by the plugin's `fonts`, matched by file name). */
 const SCORE_FONT = FONT_FAMILIES.scoreBold;
 
 interface Look {
   colors: Colors;
-  tall: boolean;
 }
 
 /** A team: its abbreviation (in the accent colour for the widget's own team) and its score, or its record before. */
 function Side({ side, look, align }: { side: WidgetSide; look: Look; align: "left" | "right" }) {
-  const { colors, tall } = look;
+  const { colors } = look;
   const dim = side.lost ? colors.muted : colors.text;
   const abbrevColor = hex(side.own && !side.lost ? colors.accent : dim);
-  const abbrev = (
-    <TextWidget text={side.abbrev} style={{ fontSize: tall ? 17 : 15, fontWeight: "800", color: abbrevColor }} />
-  );
+  const abbrev = <TextWidget text={side.abbrev} style={{ fontSize: 15, fontWeight: "800", color: abbrevColor }} />;
   const edge = align === "left" ? "flex-start" : "flex-end";
 
   if (side.score === undefined) {
@@ -53,7 +39,7 @@ function Side({ side, look, align }: { side: WidgetSide; look: Look; align: "lef
     <TextWidget
       text={side.score}
       style={{
-        fontSize: tall ? 40 : 30,
+        fontSize: 30,
         fontFamily: SCORE_FONT,
         color: hex(dim),
         marginLeft: align === "left" ? 10 : 0,
@@ -71,7 +57,7 @@ function Side({ side, look, align }: { side: WidgetSide; look: Look; align: "lef
 
 /** The status (red with a dot while live) over the detail line: shots, down and distance, a top performer, TV. */
 function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; look: Look }) {
-  const { colors, tall } = look;
+  const { colors } = look;
   return (
     <FlexWidget
       style={{
@@ -86,7 +72,7 @@ function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; l
         text={view.live ? `● ${view.status}` : view.status.toUpperCase()}
         maxLines={1}
         style={{
-          fontSize: tall ? 13 : 12,
+          fontSize: 12,
           fontWeight: "800",
           letterSpacing: view.live ? 0 : 0.04,
           color: hex(view.live ? colors.live : colors.text),
@@ -97,7 +83,7 @@ function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; l
           text={view.detail}
           maxLines={1}
           truncate="END"
-          style={{ fontSize: tall ? 12 : 11, fontWeight: "600", color: hex(colors.muted), marginTop: 2 }}
+          style={{ fontSize: 11, fontWeight: "600", color: hex(colors.muted), marginTop: 2 }}
         />
       )}
     </FlexWidget>
@@ -109,7 +95,7 @@ function Middle({ view, look }: { view: Extract<WidgetView, { kind: "game" }>; l
  * views only wrap their content unless told otherwise), so the status sits centred between the two teams.
  */
 function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
-  const { colors, tall } = look;
+  const { colors } = look;
   const link = widgetLink(view);
   const click = link
     ? ({ clickAction: "OPEN_URI", clickActionData: { uri: link } } as const)
@@ -127,7 +113,7 @@ function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
         backgroundColor: hex(colors.card),
         borderRadius: 22,
         paddingHorizontal: 16,
-        paddingVertical: tall ? 10 : 4,
+        paddingVertical: 4,
       }}
     >
       {view.kind === "message" && (
@@ -135,12 +121,6 @@ function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
       )}
       {view.kind === "message" && (
         <TextWidget text={view.detail} style={{ fontSize: 12, color: hex(colors.muted), marginTop: 2 }} />
-      )}
-      {view.kind === "game" && tall && (
-        <TextWidget
-          text={view.league.toUpperCase()}
-          style={{ fontSize: 10, fontWeight: "800", letterSpacing: 0.12, color: hex(colors.muted), marginBottom: 6 }}
-        />
       )}
       {view.kind === "game" && (
         <FlexWidget style={{ flex: 1, width: "match_parent", flexDirection: "row", alignItems: "center" }}>
@@ -154,12 +134,9 @@ function TeamScore({ view, look }: { view: WidgetView; look: Look }) {
 }
 
 /** The widget in light and dark, following the phone's theme; dark is pure black when the app's setting says so. */
-export function renderTeamScore(view: WidgetView, settings: Settings, size: WidgetSize) {
-  const tall = size.height >= TALL;
+export function renderTeamScore(view: WidgetView, settings: Settings) {
   return {
-    light: <TeamScore view={view} look={{ colors: colorsFor("light", settings.accent), tall }} />,
-    dark: (
-      <TeamScore view={view} look={{ colors: colorsFor(schemeFor(true, settings.pureBlack), settings.accent), tall }} />
-    ),
+    light: <TeamScore view={view} look={{ colors: colorsFor("light", settings.accent) }} />,
+    dark: <TeamScore view={view} look={{ colors: colorsFor(schemeFor(true, settings.pureBlack), settings.accent) }} />,
   };
 }
