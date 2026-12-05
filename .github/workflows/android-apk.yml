@@ -5,7 +5,7 @@ name: Android APK
 #   - ci.yml, on pull requests: signed with a debug key, for testing a branch
 #   - test-apk.yml, run by hand for any branch: signed with a debug key, like the PR builds
 #
-# The release key lives in four repository secrets (see "Release signing" in the README):
+# The release key lives in four repository secrets (see "Release signing" in CONTRIBUTING.md):
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 on:
   workflow_call:
@@ -90,7 +90,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "::error::Release signing secrets are missing. See 'Release signing' in the README."
+            echo "::error::Release signing secrets are missing. See 'Release signing' in CONTRIBUTING.md."
             exit 1
           fi
           keystore="$RUNNER_TEMP/release.keystore"

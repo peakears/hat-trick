@@ -1,33 +1,54 @@
 # Hat Trick
 
+[![Latest release](https://img.shields.io/github/v/release/peakears/hat-trick)](https://github.com/peakears/hat-trick/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/peakears/hat-trick/total)](https://github.com/peakears/hat-trick/releases)
+[![CI](https://github.com/peakears/hat-trick/actions/workflows/ci.yml/badge.svg)](https://github.com/peakears/hat-trick/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/github/license/peakears/hat-trick)](LICENSE)
+[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#install)
+
 A clean, open-source sports scores app for Android: the NHL, the NBA and the NFL, and more leagues later.
 
-Everything runs on your device: the app talks to public sports APIs directly, with no backend server to host.
+Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host.
 
-> **Status: released.** The NHL app works on Android phones. Download the latest APK from [Releases](https://github.com/peakears/hat-trick/releases) (see [Install](#install)). New features are on the [Roadmap](#roadmap).
+<p align="center">
+  <img src="docs/screenshots/scores.png" width="200" alt="Scores: your teams first, then live NHL games with each period's score, the top performer and the TV channel">
+  <img src="docs/screenshots/game-page.png" width="200" alt="A live NHL game page: the score, clock, shots, arena, TV channel, each period's score and the play-by-play">
+  <img src="docs/screenshots/standings.png" width="200" alt="NBA standings by division, with games played, wins, losses, win percentage, games behind and streak">
+  <img src="docs/screenshots/leaders.png" width="200" alt="NFL stat leaders: passing yards and passing touchdowns, the leader shown large and the rest with bars">
+</p>
+
+## Why Hat Trick?
+
+I love sports, and I'm a developer learning to build software with agentic AI tools. The scores apps I use do the job, but they come with tracking, ads and little say over how they look or work. Hat Trick is my take on the same idea without those: a scores app that is free, open source and yours to set up the way you like. It has been a lot of fun to build something real from free public APIs, with no backend of its own.
 
 ## Features
 
-- **First-run setup:** on a fresh install, a few skippable steps pick which leagues you follow (more than one shows them together on Scores; the others are hidden from the tabs, as in **Settings > Your teams > Leagues**), your favourite teams in each (by division, with a switch between leagues), game start reminders and live scores (and which of your teams each covers), the spoiler shield and the TV channel country, and last the theme and accent colour (the screen recolours as you pick). Updating from an earlier version skips it. Run it again any time from **Settings > About > Run setup again**.
-- **Scores** for any date, with live game clocks. A live game's card also shows each period's score and the game's top performer so far ("Top performer · J. Brunson NY · 31 PTS", or goals and assists in hockey), hidden by the spoiler shield. When a team scores in a live game, its score pops and glows for a moment (on Scores, the game page and the team page's next game card; just a glow with Android's "Remove animations" on). Games are grouped under Live, Upcoming and Final headers. Upcoming games show each team's season record. A week strip at the top shows the seven days around the one you are on (today's date in the accent colour): tap a day to go to it, swipe left or right to step a day (with a light tap you feel), or tap the calendar to jump to any date; tap the heading to return to today. Pull down to refresh on any screen (a light tap when you let go); a pull within 30 seconds of the last update is ignored, to save requests.
-- **Favourite teams**, in any league: pick teams in each league you follow in first-run setup, or star any team on its team page. Their games show first on Scores (under **Your teams**, from every league in the All view) with the team name in the accent colour, and Standings marks them. Updating keeps the teams you starred before.
-- **Game start reminders** (optional): a notification 10 to 60 minutes before your favourite teams' games in every league, in the sport's own words ("Puck drop in 30 minutes", "Tip-off in 30 minutes"), even with the app closed. Switch them off for any one team under **Settings > Your teams > Favourite teams**. None fire during quiet hours.
-- **Live scores** (optional, Android): an ongoing notification with your favourite teams' live score and clock in every league, kept up to date about every 30 seconds even after you close the app, plus scoring alerts: each goal (with the scorer) in hockey; in basketball, which scores too often for that, a change of lead from the 4th quarter on and the start of overtime; in football, each touchdown (with its extra point or two-point conversion), field goal and safety, and the start of overtime; and the final. It starts when you open the app, or tap a game start reminder, near game time, and stops at the final or when you tap Stop. With the spoiler shield on it shows no scores and sends no scoring alerts. During quiet hours the score keeps updating but no scoring alerts are sent. Switch it off for any one team under **Settings > Your teams > Favourite teams**.
-- **Special games:** a small tag names games the league marks as special, such as the Winter Classic, the Stadium Series or the Original 6 Series, on Scores, the game page and team pages.
-- **TV channels:** each game shows where to watch it, for your country (Canada or US, from your phone's region, or set it in Settings). National channels are bold, and the Scores list shows the first three for games that have not finished. The game page has the full list, in one line under the score with the arena and city. Games with no listing for your country show nothing.
-- **Spoiler shield** (optional, off by default): hides scores, goals, shootouts, three stars, penalties, box scores and the play-by-play until you tap Show, for watching games on delay. It covers every game, or only your favourite teams' games (Settings > Watching). Reveal one game or all games. Standings and leaders are not hidden. Nothing is saved, so every app launch starts hidden.
-- **Game page:** score, each team's season record and shots on goal, where it is played (arena and city) and every TV channel, in two compact lines at the bottom of the score card, the three stars once a game is over (with player photos, and saves or goals, assists and ice time), a goal-by-goal summary (scorer, with "(2)" on their 2nd goal of the game and a Hat trick tag on the 3rd, which goal of the season it was, assists, power-play and empty-net tags, running score, and a play button for the goal's video), a **Shootout** card for a game decided by one (each round's shooters side by side, a check for a goal, the winner marked, a play button for each goal's video and one right after the title for the whole shootout; its deciding goal is then not repeated under Goals), a **Videos** card once a game is over (the 3-minute recap and the condensed game; each video opens on nhl.com in a browser tab over the app, and Back returns to Hat Trick), a penalty summary once a game is over (who took it and drew it, the infraction, its length, each team's penalty minutes, and the power-play goal it led to; a long list shows the first five, with the rest behind Show more), a Box score page with player stats for both teams, and a **Play-by-play** card: a tab for each period, with that period's latest plays while the game is on (it follows the game into the next period) or its first plays once it is over, and **See all plays** for the full page, where every goal, shot, hit, faceoff, penalty and stoppage is listed by period (one period or all, every play or just goals and penalties). Goals show power-play, short-handed and empty-net tags and the score after them. For every league with game pages, a table of each period's score; for the NHL, each team's shots on goal by period and in total, once the game has started (the 1st, 2nd and 3rd always, a dash until played, and an OT column if it goes to overtime; the shootout is left out). From a third overtime on, both period tables scroll sideways, with the team and the total kept in view; for the NBA and the NFL, each team's top performer, the teams' stats side by side (shooting, rebounds and assists; yards, downs and time of possession) and the attendance once it is reported; for the NFL, every touchdown and field goal with the score after it. All hidden by the spoiler shield except the attendance.
-- **Standings** by division (under Eastern and Western Conference headings), by conference, as the wild card race (each division's top three, then the wild card teams with a line under the last playoff spot), or for the whole league; the app remembers the view you picked. Tap a team (here or on a game page) for its team page: a card for its next game (opponent, puck drop and TV channels; a countdown on game day; the live score, clock and shots while it is on, hidden by the spoiler shield; tap it for the game page), record, points, streak, goal difference, last 10, home and road records, its division rank, its home arena, its recent and upcoming games (three of each, one compact line per game, with up to five behind "Show more"; each opens the game), and season stats for every skater and goalie.
-- **Player pages:** tap a player in the three stars, Leaders, a box score or a team's season stats. Shows their photo, team, number and position, this season's stats, their last five games (each opens the game), a bio (age, birthplace, height and weight, shoots or catches, draft), career totals and every season, regular season or playoffs, with an option to include junior, minor and international leagues.
-- **Stat leaders** for skaters (points, goals, assists, power-play goals, faceoff %, penalty minutes) and goalies (wins, save percentage, goals against average, shutouts): the top five in each, with **Show more** for the top 20. A **Player spotlight** button at the top lists the players the NHL is featuring right now; each opens their player page. Each board's leader is shown large, with their photo and how far ahead they are; everyone else has a bar sized against the leader.
-- **Settings:** five sections. **Your teams**: a **Leagues** page (which leagues the Scores, Standings and Leaders tabs show, and their order in the league row; favourite teams in a hidden league still get their reminders and live scores) and the **Favourite teams** page (each team by league with its logo, its own Game start reminders and Live scores switches, and Remove). **Notifications**: game start reminders (and how long before), live scores (with or without scoring alerts), and quiet hours (a nightly window, 11 pm to 7 am unless you change it, with no reminders or scoring alerts). **Appearance**: light, dark or system theme, a pure black (OLED) option for dark, an accent colour (blue, teal, green, orange, purple or pink), team logos and player photos on or off (off shows abbreviations and initials), and 12- or 24-hour time (Auto follows your phone's setting; notifications follow it too). **Watching**: spoiler shield (for every game, or only your favourite teams' games), TV channel country, haptic feedback (a short vibration; on by default). **About**: the version and update checks, **Run setup again**, **Diagnostics** (problems the app had loading data, such as fields it did not understand or requests that failed, to share in a problem report), Report a problem and the GitHub repository.
-- **Update notice:** a banner when a newer release is available, checked at most once a day (switchable). Tap **Update** in the banner (or in **Settings > About**) and the app downloads the new APK into its own private cache, checks its size and checksum, and opens Android's installer; you tap Install. You can cancel the download, and one that stops for 30 seconds is given up. The file is deleted afterwards, so nothing piles up in your Downloads folder. If that fails, **Open in browser** is the fallback. **Settings > About** shows the version with the release notes beside it (**What's new** when an update is waiting), and a "Report a problem" link that opens a GitHub issue with your app version filled in.
-- **Works offline** with the last data it fetched. Live games refresh about every 20 seconds while the app is open.
-- **NBA:** scores, standings (by division, conference or league, with win percentage and games behind; the Conference view lists each conference by seed, with the playoff, play-in and out bands marked) stat leaders (points, rebounds, assists, steals, blocks and 3-pointers per game), game pages (score, arena and a box score with starters and bench) team pages (record, win percentage, games back, home, road and last 10, recent and upcoming games, and the roster's season stats) and player pages (bio, draft, this season's averages, last five games, career, and every season, regular season and playoffs). Switch leagues with the row of league buttons at the top of Scores, Standings and Leaders; the app remembers your pick. On Scores each button shows how many games that league has on the day, with a red dot when one is live, and **All** (the default) lists every league's games for the day: your teams first, then each league under its own heading.
-- **NFL:** scores (each quarter's score and the down and distance while live: "CHI ball · 2nd & 8 at DET 22", with the red zone marked), standings (by division, conference or league, with ties and win percentage; the Conference view lists each conference by seed, with the seven playoff spots marked; points for and against and the difference, in columns that scroll sideways beside the team), stat leaders (Offence: passing, rushing and receiving yards and touchdowns, passer rating and receptions; Defence: sacks, tackles and interceptions), game pages (the score by quarter, the down and distance while live, stadium and attendance, each team's top performer by yards, team stats side by side, from total yards to time of possession, every score with the score after it, and a box score with passing, rushing, receiving, defence, kicking and return tables), team pages (record with ties, win percentage, streak, point difference, home and road, recent and upcoming games, the stadium, and season tables for passing, rushing, receiving, defence, kicking and punting) and player pages (bio and draft, this season's headline stats, last five games, career, and every season, regular season and playoffs, in the player's own stats: passing for a quarterback, tackles and interceptions on defence, field goals for a kicker).
-- No account, no ads, no tracking: the app talks only to the NHL's public API, ESPN's public API (for the NBA and the NFL, only while you look at their data) and GitHub (the update notice, and the update itself when you tap Update). The diagnostics log stays on your phone unless you share it.
+Every league (NHL, NBA and NFL):
+
+- **Scores** for any day, with live clocks, each period's score and the top performer so far
+- **Game pages** with the score by period and a box score
+- **Standings** by division, conference or league, with playoff spots marked
+- **Stat leaders** in each league's own categories
+- **Team pages** with the next game, record, recent results and season stats
+- **Player pages** with this season, the last five games and career stats
+- **All leagues on one Scores screen**, or one at a time
+- **Favourite teams**, shown first on Scores and marked in Standings
+- **Game start reminders** before your teams' games, even with the app closed
+- **Live scores in a notification** while your teams play, with scoring alerts
+- **Spoiler shield** that hides scores until you tap Show, for games you watch on delay
+- **Quiet hours** with no reminders or alerts overnight
+- **Your look:** light, dark or pure black, six accent colours, logos on or off, 12- or 24-hour time
+- **Update notice** that downloads a new release and opens Android's installer for you
+
+By league:
+
+- **NHL:** three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NBA:** play-in bands in the standings, and starters and bench in the box score
+- **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
 
 ## Install
+
+Hat Trick is for Android phones running Android 7.0 or newer (tested on Android 17; older versions should work but are not checked). There is no iOS version.
 
 Each [release](https://github.com/peakears/hat-trick/releases) has an APK attached (`hat-trick-vX.Y.Z.apk`).
 
@@ -37,65 +58,64 @@ Each [release](https://github.com/peakears/hat-trick/releases) has an APK attach
 
 Android may warn that the app is from an unknown developer, because it is not from the Play Store. That is expected for a sideloaded app.
 
-The app contacts only the NHL's public API (for NHL data), ESPN's public API (for NBA and NFL data, only when you pick those leagues) and GitHub (once a day, to see whether a newer release exists; you can turn this off in Settings). The app only downloads an update when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
+## Privacy
 
-Every pull request also gets a test APK, under **Artifacts** on its CI run. For a branch with no pull request, open **Actions**, pick **Test APK (manual)**, click **Run workflow** and choose the branch. Test APKs are signed with a different key than releases, so Android will not install one over a release (or the other way round): uninstall first.
+```mermaid
+flowchart TB
+    subgraph phone["📱 Your phone: everything runs here"]
+        direction LR
+        app["<b>Hat Trick</b><br/>scores, standings, leaders,<br/>game, team and player pages"]
+        cache[("Cache and settings")]
+        notify["Reminders and<br/>live score notification"]
+        cache <--> app --> notify
+    end
 
-## Getting started
+    phone -- "scores and stats" --> nhl["<b>NHL public API</b><br/>NHL data, logos, photos"]
+    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA and NFL data,<br/>logos, photos"]
+    phone -. "update check,<br/>once a day at most" .-> gh["<b>GitHub Releases</b><br/>new versions of the app"]
 
-Requires Node.js 22.13 or newer.
-
-```sh
-git clone https://github.com/peakears/hat-trick.git
-cd hat-trick
-npm install
-npm run format:check
-npm run typecheck
-npm test
+    classDef ext fill:#1f6feb22,stroke:#1f6feb,stroke-width:1.5px
+    classDef box stroke-width:1.5px
+    class nhl,espn,gh ext
+    class app,cache,notify box
+    style phone fill:#2ea04318,stroke:#2ea043,stroke-width:1.5px
 ```
 
-### Run it on your phone (quickest)
+No account, no ads, no analytics and no tracking. Your settings, favourite teams, cached scores and the diagnostics log stay on your phone (the log leaves it only if you share it).
 
-1. Install **Expo Go** from the Play Store.
-2. Run `npm start` and scan the QR code with Expo Go. Your phone and computer must be on the same network (or use `npm start -- --tunnel`).
+The app connects to only three places:
 
-### Build an APK
+- **The NHL's public API** and image server, for NHL data, logos and photos.
+- **ESPN's public API** and image server, for NBA and NFL data, logos and photos, and only when you use those leagues (open them, or follow one of their teams).
+- **GitHub**, at most once a day, to see whether a newer release exists (you can turn this off in Settings). An update is downloaded only when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
 
-Needs the Android SDK and a JDK (installing Android Studio gives you both), and a phone with USB debugging on or an emulator:
+Game start reminders are local notifications scheduled on the phone, and live scores are checked by the app itself. Your TV channel country comes from the phone's region setting, with no location permission. Videos are not played in the app: tapping one opens nhl.com's own page in a browser tab.
 
-```sh
-npx expo run:android --variant release
-```
+## FAQ
 
-This builds the native project into `android/` (not committed) and installs the app. The release build is signed with a debug key, which is fine for your own devices. Android will not install it over an APK from the releases page (different key), so uninstall that first.
+**Why isn't it on the Play Store?**
+Hat Trick is a free personal project, so for now it is shared as an APK on [GitHub Releases](https://github.com/peakears/hat-trick/releases) rather than through an app store.
 
-The NHL needs no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
+**Is it safe to install an APK from GitHub?**
+All the code is in this repository, and every release APK is built from it by GitHub Actions, not on someone's computer. Releases are signed with one key, so Android installs an update only if it comes from the same signer. The "unknown app" warning is normal for any app from outside the Play Store.
 
-## How it works
+**Why are some features only for the NHL?**
+The NHL's public API includes videos, play-by-play, three stars and TV listings. The NBA and NFL come from ESPN's public API and are newer in the app, so some of these may come to them later.
 
-Data flows up through layers, and only the bottom layer knows any league's raw API format:
+**Will there be an iOS version?**
+Not planned. The app is built with Expo, so an iOS build is possible in principle, but it is only built and tested for Android.
 
-```
-league adapters -> domain model -> on-device cache -> app UI
-```
+**Can you add my league?**
+More leagues are planned ([#8](https://github.com/peakears/hat-trick/issues/8)), golf next. To add one yourself, see [Adding a league](CONTRIBUTING.md#adding-a-league).
 
-- `src/domain.ts`: league-agnostic types and the `LeagueAdapter` contract
-- `src/registry.ts`: looks up an adapter by league id
-- `src/adapters/nhl/`: the NHL adapter
-- `src/data/`: on-device cache; refreshes live games every 20 seconds, keeps finished games for days, and serves the last known data when offline
-- `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
-- `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings and Leaders tabs, Settings (the gear at the top right), and the game page
+**Why does the live score notification stay in my notification shade?**
+Live scores keep checking while the app is closed, and Android requires an app doing that to show an ongoing notification. It goes away once your teams' games are over, or when you tap Stop.
 
-Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device. Live scores are checked by the app itself, from the same league APIs, while a followed game is on. The TV country is read from the phone's region setting, with no location permission and no network request. NBA and NFL data come from ESPN's public API, and only while you look at them. The only other network request is the daily update check against GitHub. Videos are not played by the app: tapping one opens nhl.com's own page in a browser tab, only for nhl.com video links.
+**Are scores delayed?**
+A little. The app asks for new data rather than having it pushed (there is no server): open screens refresh live games about every 20 seconds and the live score notification about every 30, on top of any delay in the league's own data.
 
-Adding a league means writing a new adapter that implements `LeagueAdapter` and passes the shared contract tests in `src/contract/`. Nothing above it changes: see [Adding a league](#adding-a-league) for the steps.
-
-### Tech stack
-
-- **App:** [Expo](https://expo.dev/) and React Native, written in TypeScript, with [Expo Router](https://docs.expo.dev/router/introduction/) for screens. Scores are set in [Barlow Semi Condensed](https://github.com/jpt/barlow) (SIL Open Font License), bundled with the app.
-- **Data:** [zod](https://zod.dev/) validates the responses of the unofficial NHL API, AsyncStorage holds the on-device cache and settings, and expo-image draws team logos and player photos.
-- **Tests and tooling:** [vitest](https://vitest.dev/) (tests run on recorded API responses, never the live API), Prettier, and commitlint with husky for Conventional Commits.
-- **Releases:** GitHub Actions builds the APKs, and release-please keeps the release PR and changelog.
+**Something isn't working. How do I report it?**
+In the app, open Settings (the gear at the top right), then **About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
 
 ## Roadmap
 
@@ -112,120 +132,11 @@ Planned (each links to its issue):
 
 See the [changelog](CHANGELOG.md) for what changed in each release.
 
-## Contributing
+## Support
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), because releases are versioned from them:
+Hat Trick is free, with no paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
 
-| Commit                                             | Example                                 | Release                    |
-| -------------------------------------------------- | --------------------------------------- | -------------------------- |
-| `fix:`                                             | `fix(nhl): handle missing goalie stats` | patch (0.1.0 -> 0.1.1)     |
-| `feat:`                                            | `feat: add NBA adapter`                 | minor (0.1.0 -> 0.2.0)     |
-| `feat!:` or `BREAKING CHANGE:` footer              | `feat!: rename Game.startTime`          | major (minor while on 0.x) |
-| `docs:`, `test:`, `refactor:`, `chore:`, `ci:` ... | `docs: fix typo`                        | none                       |
-
-`npm install` sets up a git hook that checks each commit message. Releases are made by merging the release PR that release-please keeps open.
-
-Work on a branch from `main`, one feature per pull request. CI runs typecheck and tests on every PR and builds a test APK. When testing with Expo Go, press `r` in the `npm start` terminal (or shake the phone and tap **Reload**) after switching branches: restarting the dev server alone does not reload the app on the phone.
-
-### Adding a league
-
-Each league is an adapter: a folder that turns one data source into the app's own types. The screens never know which league they are showing. Anything that differs between leagues reaches them as data from the adapter: period labels, which columns are empty, what a standings position means. Adding a league is mostly writing that folder. The NBA ([`src/adapters/nba/`](src/adapters/nba)) is the worked example; copy its layout.
-
-#### 1. Pick a data source
-
-- **Free and public**, and allowed to be read by an app like this one. No scraping of pages.
-- **Reachable from the phone itself:** the app has no server, so every request goes straight from the device to the source.
-- **No key, if possible.** If the source needs one, users enter their own in Settings and it is stored with `expo-secure-store`. Never commit a key, and the app must still work for every other league without one.
-- **Enough for the three required screens:** a day's scores, standings and stat leaders. Game, team and player pages are optional.
-- Add the source's hosts to the privacy line in [Features](#features) and [How it works](#how-it-works), and to the network rule in `CLAUDE.md`.
-
-#### 2. Record fixtures
-
-Tests never call the live API. They run on recorded responses (fixtures) in the adapter's `__fixtures__/` folder.
-
-- Record each endpoint the adapter reads with `curl`, named after the endpoint and what it holds: `scoreboard-<date>.json`, `summary-<gameId>-<final|live|pre>.json`, `standings-now.json`.
-- Cover the states the screens show: a scheduled game, a live game (ideally one in overtime and one between periods), a final game, and at least one team and one player.
-- Trim what the adapter does not read (links, news, videos) to keep the files small, and write down how you trimmed them.
-- In the adapter's own `CLAUDE.md`, record the commands you ran, which endpoint has which field, and what you have not seen yet (postponed games, playoffs). [`src/adapters/nba/CLAUDE.md`](src/adapters/nba/CLAUDE.md) shows the format.
-
-#### 3. Write the adapter
-
-One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's and NFL's do.
-
-| File               | What it does                                                                                              |
-| ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `constants.ts`     | The league id, base URLs, leader categories, and other fixed lists                                        |
-| `client.ts`        | HTTP: builds URLs, sends requests, turns failures into the adapter's error type                           |
-| `errors.ts`        | `<League>ApiError` (the request failed) and `<League>ResponseError` (the response was not understood)     |
-| `raw-types.ts`     | [zod](https://zod.dev/) schemas for the responses, with a "Verified on <date>" note on each               |
-| `validate.ts`      | The validation policy, using the shared helpers in [`src/adapters/validate.ts`](src/adapters/validate.ts) |
-| `mappers.ts`       | Raw responses to the app's types in [`src/domain.ts`](src/domain.ts)                                      |
-| `adapter.ts`       | The `LeagueAdapter`: fetch, validate, map                                                                 |
-| `<league>.test.ts` | Tests on the fixtures, including the contract suite (step 4)                                              |
-
-How strict to be with each field:
-
-- **Core fields fail the response:** ids, teams, scores, game state, standings wins and losses. Use plain zod, so a change in the source shows up as an error instead of wrong scores.
-- **Minor fields are dropped with a warning:** a logo, a record, a TV channel. Use `minor()`. The warning reaches **Settings › Diagnostics**.
-- **Lists drop bad items, not the whole list:** box score rows, goals, leaders. Use `lenientArray()`.
-- **Extras are best effort:** when a screen adds data from a second request (the team page's schedule), catch its failure in the adapter, leave that part out and pass the failure on as a warning, so the rest of the screen still shows.
-- Text the user sees uses Canadian spelling, including labels the adapter makes ("Centre", "Defence").
-
-#### 4. Pass the contract suite
-
-Every adapter must pass [`src/contract/league-adapter.contract.ts`](src/contract/league-adapter.contract.ts). In your test file, call `runLeagueAdapterContract()` with an adapter served from your fixtures, one whose requests always fail, and the dates and ids you recorded.
-
-- **Required:** `getScores`, `getStandings`, `getLeaders`, and a `name` ("National Basketball Association").
-- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`. Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
-- Start with the three required screens, ship, then add the pages one at a time.
-
-#### 5. Describe the league's differences as data
-
-These are the places a league differs. Each is a field the adapter fills, never a check in a screen:
-
-- **Periods:** `Game.clock.label` and `PeriodScore.label` are worded by the adapter ("Q1", "2nd", "OT"). A live game lists every regulation period, with `null` scores for the ones not played yet. `Game.situation` says where play stands on a live card (football's down and distance, who has the ball, the red zone), for a sport that has one.
-- **Standings:** give each team its full `name` and, if the league has one, a `shortName` (the nickname, which the Standings tab shows). Fill only the columns the league has (`points`, `otLosses`, `ties`, `winPercent`, `gamesBehind`); empty columns are hidden. `conferenceRank` and `conferenceBands` mark seeds and what they mean (the NBA's playoffs, play-in and out). `wildCardSpots` and `wildCardRank` turn on the Wild Card view. `scoreTerms` (football's "PF", "PA", "Point diff") names `goalsFor`, `goalsAgainst` and `goalDifferential` for a league that scores points, and adds those columns to the table (they scroll sideways beside the team when they do not fit).
-- **Leaders:** `leaderGroups` splits boards into choices (the NHL's Skaters and Goalies). Each board's `format` and `decimals` say how to show its values. Send each board best first, and the app works out whether lower is better.
-- **Game page:** `teamStats`, `scoringPlays` (each score as a play, for a league whose scores are not goals), `performers` (each team's top performer, for a league without three stars) and `standout` (the top performer on a live Scores card), with their lines worded by the adapter ("31 PTS, 8 REB", "2 G, 1 A").
-- **Box scores and team stats:** `StatTable` columns are the adapter's, so any sport's stats fit.
-- **Positions:** `PlayerDetail.positionName`, in words.
-- If a sport needs something the domain cannot say (golf has no home and away), add a domain type first and bump `CACHE_VERSION` in `src/data/sports-data.ts`.
-
-#### 6. Register it and give it a colour
-
-- Register the adapter in `getServices()` in [`src/ui/data/sports-data-context.tsx`](src/ui/data/sports-data-context.tsx). It then appears in the league row on Scores, Standings and Leaders, and in the All view.
-- Add its colour to `LEAGUE_TINTS` in [`src/ui/theme/palette.ts`](src/ui/theme/palette.ts): one shade for light and one for dark and pure black. `npm test` checks it reads on cards, the page and sunken panels in every scheme. It marks the league's name and bars only, never a fill under text.
-- Team ids only need to be unique within the league: favourites are stored as `league:team`, so a `BOS` in two leagues is fine.
-- Game start reminders work for every league: set `gameStartTerm` on the adapter ("Puck drop", "Tip-off") for the reminder's words, or it reads "Game start". Live scores work for every league too: `liveAlerts` says what to announce, each score (with the scorer, from the game page's goal list) or, for a sport that scores too often, late lead changes and overtime from the scores alone (with `regulationPeriods`), or each score named by its points from the scores alone (`pointScores`: football's touchdowns, with `bonus` for the conversion that follows one).
-
-#### 7. Before opening the pull request
-
-- [ ] `npm run typecheck`, `npm test` and `npm run format:check` pass.
-- [ ] `CI=1 npx expo export --platform android --output-dir <tmp dir>` bundles.
-- [ ] On a phone, with the test APK from the pull request: the league row, Scores (All and the league alone), Standings, Leaders, and each page the adapter has, in light and dark, with the spoiler shield on and off.
-- [ ] The README's Features and privacy lines name the league and its source.
-- [ ] The adapter's `CLAUDE.md` lists its endpoints, fixtures and what is still unverified.
-
-### Release signing (maintainers)
-
-Releases are built by CI (`.github/workflows/android-apk.yml`) and signed with one release key. Android only installs an update over an APK signed with the same key, so create it once and keep a backup somewhere safe: if it is lost, every user has to uninstall to update.
-
-```sh
-keytool -genkeypair -v -keystore hat-trick-release.keystore -alias hat-trick \
-  -keyalg RSA -keysize 4096 -validity 10000
-base64 -w0 hat-trick-release.keystore   # macOS: base64 -i hat-trick-release.keystore
-```
-
-Then add four repository secrets (Settings > Secrets and variables > Actions):
-
-| Secret                      | Value                                                                               |
-| --------------------------- | ----------------------------------------------------------------------------------- |
-| `ANDROID_KEYSTORE_BASE64`   | the base64 output above                                                             |
-| `ANDROID_KEYSTORE_PASSWORD` | the keystore password                                                               |
-| `ANDROID_KEY_ALIAS`         | `hat-trick`                                                                         |
-| `ANDROID_KEY_PASSWORD`      | the key password (the same as the keystore password unless you set a different one) |
-
-Never commit the keystore (`*.keystore` is in `.gitignore`). Releases are created as drafts and published only after the signed APK is attached. If the secrets are missing or the build fails, the release stays an unpublished draft (visible only to maintainers) and the workflow says why.
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peakears)
 
 ## Disclaimer
 
@@ -233,11 +144,9 @@ This project is not affiliated with, endorsed by, or connected to the National H
 
 This is a free, non-commercial project for personal use.
 
-## Support
+## Contributing
 
-Hat Trick is free, with no ads or paid features. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peakears).
-
-[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peakears)
+Building the app, how the code is laid out, commits, adding a league and release signing are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
