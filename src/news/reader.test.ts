@@ -28,14 +28,14 @@ function fakeFetch(fail: Record<string, number | "network" | "html"> = {}): type
 }
 
 describe("NewsReader", () => {
-  it("reads and merges every NHL feed, and has none for other leagues yet", async () => {
+  it("reads and merges every NHL feed, and has none for a league without sources", async () => {
     const reader = new NewsReader({ fetch: fakeFetch(), now: () => RECORDED });
     const stories = await reader.read("nhl", { onWarning: () => {} });
     expect(stories.length).toBeGreaterThan(50);
     expect(new Set(stories.map((s) => s.lead.sourceId)).size).toBe(newsSourcesFor("nhl").length);
     expect(reader.hasNews("nhl")).toBe(true);
-    expect(reader.hasNews("nba")).toBe(false);
-    expect(await reader.read("nba")).toEqual([]);
+    expect(reader.hasNews("mlb")).toBe(false);
+    expect(await reader.read("mlb")).toEqual([]);
   });
 
   it("leaves out a feed that fails, with a warning naming it, and shows the rest", async () => {
@@ -98,6 +98,6 @@ describe("SportsData news", () => {
     expect(offline.data).toEqual(first.data);
     expect(offline.meta.error).toMatch(/No news feed could be read/);
     expect(data.hasNews("nhl")).toBe(true);
-    expect(data.hasNews("nba")).toBe(false);
+    expect(data.hasNews("mlb")).toBe(false);
   });
 });
