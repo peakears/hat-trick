@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game } from "../../domain";
-import { attendanceLabel, awayShare, periodSpoken, teamStatSpoken } from "./game-page";
+import { attendanceLabel, awayShare, periodSpoken, tallySpoken, teamStatSpoken } from "./game-page";
 
 const team = (name: string) => ({ id: name, league: "nba", name, abbrev: name });
 const game = { away: { team: team("Nuggets"), score: 151 }, home: { team: team("Bulls"), score: 145 } } as Game;
@@ -18,6 +18,21 @@ describe("game page helpers", () => {
     );
     expect(periodSpoken("OT", 20, 14, game)).toBe("OT: Nuggets 20, Bulls 14");
     expect(periodSpoken("3rd", null, null, game)).toBe("3rd: not played yet");
+  });
+
+  it("says a tally by period with the team names and the total", () => {
+    const tally = {
+      label: "Shots on goal",
+      periods: [
+        { label: "1st", away: 7, home: 6 },
+        { label: "OT", away: 0, home: 2 },
+      ],
+      away: 7,
+      home: 8,
+    };
+    expect(tallySpoken(tally, game)).toBe(
+      "Shots on goal by period. 1st: Nuggets 7, Bulls 6. OT: Nuggets 0, Bulls 2. Total: Nuggets 7, Bulls 8",
+    );
   });
 
   it("separates thousands in the attendance", () => {

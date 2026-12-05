@@ -14,6 +14,7 @@ import { PlayByPlayCard } from "../../../src/ui/components/PlayByPlayCard";
 import { PenaltySummary } from "../../../src/ui/components/PenaltySummary";
 import { GameInfoLines } from "../../../src/ui/components/GameInfoLines";
 import { PeriodTable } from "../../../src/ui/components/PeriodTable";
+import { PeriodTallies } from "../../../src/ui/components/PeriodTallies";
 import { TeamStatsCard } from "../../../src/ui/components/TeamStatsCard";
 import { TopPerformers } from "../../../src/ui/components/TopPerformers";
 import { GameVideos } from "../../../src/ui/components/GameVideos";
@@ -173,6 +174,10 @@ export default function GameScreen() {
         )}
 
         {!hidden && goals && <GoalSummary goals={goals} />}
+        {/* Shots by period, worked out from the play-by-play (same cache entry as the card above). */}
+        {!hidden && (live || game.status === "final") && sports.supports(league, "plays") && (
+          <PeriodTallies game={game} />
+        )}
         {!hidden && scoringPlays && <ScoringPlays plays={scoringPlays} game={game} />}
 
         {!hidden && penalties && (

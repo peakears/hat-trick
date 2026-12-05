@@ -13,7 +13,9 @@ import type {
   GameStatus,
   GameVideo,
   Goal,
+  PeriodCount,
   PeriodScore,
+  PeriodTally,
   GoalStrength,
   LeaderBoard,
   SpecialEvents,
@@ -1020,7 +1022,34 @@ export function mapPlayByPlay(raw: RawPlayByPlay): GamePlays {
     }
     plays.push(play);
   }
-  return { game, plays };
+  return { game, plays, periodTallies: [shotsByPeriod(raw)] };
+}
+
+/**
+ * Each team's shots on goal per period: its "shot-on-goal" and "goal" plays (a goal is a shot on goal). Their totals
+ * match the box score's `sog` in both recorded games. Every period with a play is listed, even with no shots; a
+ * shootout is left out, as its attempts are not shots on goal.
+ */
+export function shotsByPeriod(raw: RawPlayByPlay): PeriodTally {
+  const periods = new Map<number, PeriodCount>();
+  const total = { away: 0, home: 0 };
+  for (const p of raw.plays ?? []) {
+    const pd = p.periodDescriptor;
+    if (pd.periodType === "SO") continue;
+    let period = periods.get(pd.number);
+    if (!period) {
+      period = { label: periodLabel(pd.number, pd), away: 0, home: 0 };
+      periods.set(pd.number, period);
+    }
+    if (p.typeDescKey !== "shot-on-goal" && p.typeDescKey !== "goal") continue;
+    const owner = p.details?.eventOwnerTeamId;
+    const side = owner === raw.homeTeam.id ? "home" : owner === raw.awayTeam.id ? "away" : undefined;
+    if (owner === undefined || !side) continue;
+    period[side]++;
+    total[side]++;
+  }
+  const inOrder = [...periods].sort(([a], [b]) => a - b).map(([, period]) => period);
+  return { label: "Shots on goal", periods: inOrder, ...total };
 }
 
 const MARKERS = new Set(["period-start", "period-end", "game-end", "shootout-complete"]);
