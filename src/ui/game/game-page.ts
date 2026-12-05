@@ -34,3 +34,11 @@ export function tallySpoken(tally: PeriodTally, game: Game): string {
   const periods = tally.periods.map((p) => periodSpoken(p.label, p.away, p.home, game));
   return [`${tally.label} by period`, ...periods, `Total: ${away} ${tally.away}, ${home} ${tally.home}`].join(". ");
 }
+
+/** How many periods a by-period table fits across before they scroll: 1st to 3rd, OT and 2OT. */
+export const PERIODS_ACROSS = 5;
+
+/** Whether a by-period table's periods scroll sideways: past `PERIODS_ACROSS`, and never on the Scores card. */
+export function periodsScroll(periods: number, compact: boolean): boolean {
+  return !compact && periods > PERIODS_ACROSS;
+}
