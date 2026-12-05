@@ -35,6 +35,7 @@ const TEAMS = [
   team("DET", "Detroit Red Wings", "Red Wings"),
   team("VGK", "Vegas Golden Knights", "Golden Knights"),
   team("MIN", "Minnesota Wild", "Wild"),
+  team("CBJ", "Columbus Blue Jackets", "Blue Jackets"),
 ];
 const terms = (id: string) =>
   teamTerms(
@@ -48,6 +49,7 @@ describe("teamTerms", () => {
     expect(terms("TOR")).toEqual(["Maple Leafs", "Leafs", "Toronto"]);
     expect(terms("MTL")).toEqual(["Canadiens", "Montréal", "Habs"]);
     expect(terms("DET")).toEqual(["Red Wings", "Wings", "Detroit"]);
+    expect(terms("CBJ")).toEqual(["Blue Jackets", "Jackets", "Columbus"]);
     // Two teams in New York: neither is named by the city.
     expect(terms("NYR")).toEqual(["Rangers"]);
     expect(terms("NYI")).toEqual(["Islanders", "Isles"]);

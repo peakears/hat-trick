@@ -128,7 +128,6 @@ export const NEWS_TEAM_ALIASES: Partial<Record<LeagueId, Record<string, readonly
     NSH: ["Preds"],
     COL: ["Avs"],
     NYI: ["Isles"],
-    CBJ: ["CBJ"],
     VGK: ["Vegas"],
   },
   nba: {
