@@ -2,6 +2,7 @@
 // selected. On Scores each chip also counts that day's games and how many are live, so you can see where the action
 // is before switching.
 import type { Game, LeagueId, Tournament } from "../../domain";
+import { isTournamentLive } from "../tournament/tournament";
 
 /** A day's games in one league, as a chip shows them. */
 export interface DayCount {
@@ -29,7 +30,7 @@ export function dayCount(
   if (games.length === 0 && tournaments && tournaments.length > 0) {
     return {
       games: tournaments.length,
-      live: tournaments.filter((t) => t.status === "live").length,
+      live: tournaments.filter(isTournamentLive).length,
       tournaments: true,
     };
   }
