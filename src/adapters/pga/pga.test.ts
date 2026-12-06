@@ -265,7 +265,13 @@ describe("PGA adapter", () => {
       });
       const t = await adapter.getTournament("401850982");
       expect(warnings).toEqual([]);
-      expect(t).toMatchObject({ status: "live", currentRound: 2, detail: "Round 2 - Play Complete" });
+      // On, but nobody on the course: not shown as live.
+      expect(t).toMatchObject({
+        status: "live",
+        currentRound: 2,
+        roundComplete: true,
+        detail: "Round 2 - Play Complete",
+      });
       expect(t.cut).toBeUndefined(); // the Hero has no cut
       expect(t.leaderboard.every((e) => e.state === "scheduled" && e.teeTime?.startsWith("2026-12-05"))).toBe(true);
       expect(t.leaderboard[0]).toMatchObject({
@@ -332,6 +338,7 @@ describe("PGA adapter", () => {
       const t = await adapter.getTournament("401850982");
       expect(warnings).toEqual([]);
       expect(t).toMatchObject({ status: "live", currentRound: 3 });
+      expect(t.roundComplete).toBeUndefined();
       expect(t.leaderboard.filter((e) => e.state === "finished")).toHaveLength(7);
       const macintyre = t.leaderboard.find((e) => e.player.id === "11378")!;
       expect(macintyre).toMatchObject({ state: "finished", position: "18", toPar: 3, today: "+1", thru: 18 });

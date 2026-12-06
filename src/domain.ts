@@ -575,6 +575,11 @@ export interface Tournament {
   status: GameStatus;
   /** The round being played, or the last one played; absent before the first. */
   currentRound?: number;
+  /**
+   * The tournament is on but `currentRound`'s play is over and the next round has not started (overnight, tee times
+   * posted): nobody is on the course, so it is not shown as live.
+   */
+  roundComplete?: boolean;
   /** Rounds in the event (4 on the PGA Tour). */
   rounds: number;
   /** The status in words, from the league ("Round 2 - In Progress", "Final"). */

@@ -13,6 +13,7 @@ import {
   roundNines,
   toParLabel,
   tournamentInfo,
+  isTournamentLive,
   tournamentStatusLabel,
   tournamentsSummary,
 } from "./tournament";
@@ -75,6 +76,14 @@ describe("tournament labels", () => {
     expect(tournamentStatusLabel(tournament({ status: "scheduled" }))).toBe("Dec 3–6");
     expect(tournamentStatusLabel(tournament({ currentRound: 2 }))).toBe("Round 2 of 4");
     expect(tournamentStatusLabel(tournament({ status: "final" }))).toBe("Final");
+    // Between rounds, tee times posted: the round is over, not live.
+    expect(tournamentStatusLabel(tournament({ currentRound: 3, roundComplete: true }))).toBe("Round 3 of 4 complete");
+  });
+
+  it("is live only while players are on the course", () => {
+    expect(isTournamentLive(tournament({ currentRound: 2 }))).toBe(true);
+    expect(isTournamentLive(tournament({ currentRound: 3, roundComplete: true }))).toBe(false);
+    expect(isTournamentLive(tournament({ status: "final" }))).toBe(false);
   });
 
   it("reads a player's line out", () => {

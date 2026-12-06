@@ -16,6 +16,7 @@ import {
   progressColumnWidth,
   progressLabel,
   toParLabel,
+  isTournamentLive,
   tournamentStatusLabel,
 } from "../tournament/tournament";
 import { Flag } from "./Flag";
@@ -32,7 +33,7 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
   const router = useRouter();
   const spoilers = useSpoilers();
   const hidden = spoilers.isTournamentHidden(tournament);
-  const live = tournament.status === "live";
+  const live = isTournamentLive(tournament);
   const { settings } = useSettings();
   const favoriteIds = favoritePlayerIds(tournament.league, settings.favoritePlayers);
   const { top, favorites } = cardEntries(tournament, undefined, favoriteIds);

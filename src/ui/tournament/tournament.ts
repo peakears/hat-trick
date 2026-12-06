@@ -72,15 +72,24 @@ export function dateRangeLabel(start: string, end: string): string {
   return `${MONTHS[sm - 1]} ${sd} – ${MONTHS[em - 1]} ${ed}`;
 }
 
-/** The tournament's status in a few words: its days before the start, "Round 2 of 4" while on, "Final". */
+/** Whether players are on the course: on, and not between rounds. */
+export function isTournamentLive(t: Pick<Tournament, "status" | "roundComplete">): boolean {
+  return t.status === "live" && !t.roundComplete;
+}
+
+/**
+ * The tournament's status in a few words: its days before the start, "Round 2 of 4" while on, "Round 2 of 4
+ * complete" between rounds, "Final".
+ */
 export function tournamentStatusLabel(
-  t: Pick<Tournament, "status" | "startDate" | "endDate" | "currentRound" | "rounds">,
+  t: Pick<Tournament, "status" | "startDate" | "endDate" | "currentRound" | "rounds" | "roundComplete">,
 ): string {
   switch (t.status) {
     case "scheduled":
       return dateRangeLabel(t.startDate, t.endDate);
     case "live":
-      return t.currentRound ? `Round ${t.currentRound} of ${t.rounds}` : "Live";
+      if (!t.currentRound) return "Live";
+      return `Round ${t.currentRound} of ${t.rounds}${t.roundComplete ? " complete" : ""}`;
     case "final":
       return "Final";
     case "postponed":
