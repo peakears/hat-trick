@@ -527,6 +527,16 @@ describe("SportsData with optional features", () => {
     expect(core.calls).toBe(0);
   });
 
+  it("answers tournaments for a league of games with none, and no request; their pages fail plainly", async () => {
+    const result = await data.getTournaments("core", "2026-11-17");
+    expect(result.data).toEqual([]);
+    expect(result.meta.stale).toBe(false);
+    expect(Date.parse(result.meta.staleAt) - NOW).toBe(FRESHNESS.noGames);
+    await expect(data.getTournament("core", "1")).rejects.toBeInstanceOf(UnsupportedFeatureError);
+    await expect(data.getScorecard("core", "1", "2")).rejects.toBeInstanceOf(UnsupportedFeatureError);
+    expect(core.calls).toBe(0);
+  });
+
   it("still loads scores, standings and leaders for it", async () => {
     await data.getScores("core", "2026-11-17");
     await data.getStandings("core");

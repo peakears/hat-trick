@@ -1,0 +1,1793 @@
+<rss version="2.0" 
+xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+xmlns:wfw="http://wellformedweb.org/CommentAPI/" 
+xmlns:dc="http://purl.org/dc/elements/1.1/" 
+xmlns:atom="http://www.w3.org/2005/Atom" 
+xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" 
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/" 
+xmlns:media="http://search.yahoo.com/mrss/" 
+>	<channel>
+	<title>Sportsnet.ca</title>
+	<atom:link href="http://sportsnet.ca/basketball/nba/feed/" rel="self" type="application/rss+xml" />
+	<link>http://sportsnet.ca/basketball/nba/feed/</link>
+	
+	<lastBuildDate>Sat, 05 Dec 2026 04:54:47 EST</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+
+	<item  importance="normal">
+		<title>NBA Featured</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-top-collection-july-7 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-top-collection-july-7/#comments ]]></comments>
+		<pubDate>Mon, 07 Jul 2025 11:32:51 EDT</pubDate>
+		<modifiedDate>Mon, 01 Sep 2025 14:29:54 EDT</modifiedDate >
+		<dc:creator>Mike Koreen</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6360212&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6360212" /><newsItemLayout>four_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-6.jpg">
+<media:title>spurs</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-6.jpg" length="4415" type="image/jpeg" />
+</media:content>		<title>NBA Cup Live Tracker: Spurs vs. Mavericks</title>
+		<headline><![CDATA[NBA Cup Live Tracker: Spurs vs. Mavericks]]></headline>
+		<collectionId>6360212</collectionId>
+		<newsItemLayout>full_width</newsItemLayout>
+		<imageLabel><![CDATA[]]></imageLabel>
+		<link><![CDATA[ https://www.sportsnet.ca/basketball/nba/games/291c57bd-bee7-4742-bac6-d791409c5293 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/basketball/nba/games/291c57bd-bee7-4742-bac6-d791409c5293/#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 21:39:29 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:28:00 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764916&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard>
+			<gameId>291c57bd-bee7-4742-bac6-d791409c5293</gameId>
+		</gameCard>
+
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame><![CDATA[ nowatch ]]></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-3.jpg">
+<media:title>76ers</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-3.jpg" length="4223" type="image/jpeg" />
+</media:content>		<title>Hawks rally to beat 76ers in NBA Cup quarterfinals</title>
+		<headline><![CDATA[Hawks down 76ers in NBA Cup quarterfinals]]></headline>
+		<collectionId>6360212</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/hawks-rally-to-beat-76ers-in-nba-cup-quarterfinals/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/hawks-rally-to-beat-76ers-in-nba-cup-quarterfinals//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 22:07:22 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:10:53 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765370&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1170">ATL</team>
+			<team id="1192">PHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|atlanta hawks ; philadelphia 76ers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-52.jpg">
+<media:title>Allen Graves</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-52.jpg" length="4067" type="image/jpeg" />
+</media:content>		<title>Graves&#8217; emergence among positives as Raptors hit the quarter mark</title>
+		<headline><![CDATA[Graves' emergence among positives as Raptors hit the quarter mark]]></headline>
+		<collectionId>6360212</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/graves-emergence-among-positives-as-raptors-hit-the-quarter-mark/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/graves-emergence-among-positives-as-raptors-hit-the-quarter-mark//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 16:45:14 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 17:05:35 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[opinion]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764319&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409285856112.jpg">
+<media:title>17964217876765213</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409285856112.jpg" length="3083" type="image/jpeg" />
+</media:content>		<title>&#8216;Ramping up&#8217;: ESPN&#8217;s Charania gives update on Raptors&#8217; Leonard</title>
+		<headline><![CDATA['Ramping up': ESPN's Charania gives update on Raptors' Leonard]]></headline>
+		<collectionId>6360212</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/ramping-up-espns-charania-gives-update-on-raptors-leonard/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/ramping-up-espns-charania-gives-update-on-raptors-leonard//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:05:18 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:05:18 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765213&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+<type>video</type><strip catid="13461"><![CDATA[ Basketball News ]]></strip><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13563"><![CDATA[ Raptors News ]]></strip><strip catid="13413"><![CDATA[ Toronto Raptors ]]></strip><brightcove id="6409285856112"/><image>https://sportsnet-cdn.akamaized.net/image/v1/static/1704050871/d26bd799-1936-4dc4-8749-e9f711c0baa0/53d5bdd7-30fd-4250-afd5-67fce7f51ae5/160x90/match/image.jpg?akamai_token=exp=1796444318~acl=/image/v1/static/1704050871/d26bd799-1936-4dc4-8749-e9f711c0baa0/53d5bdd7-30fd-4250-afd5-67fce7f51ae5/160x90/match/image.jpg*~hmac=54c8e52289d0d5cf202aaf2297b397915500351e94d81e56405e81719ef3c1ca</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NBA Featured 2 Items</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-featured-2-items ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-featured-2-items/#comments ]]></comments>
+		<pubDate>Wed, 01 Jul 2026 08:39:33 EDT</pubDate>
+		<modifiedDate>Wed, 01 Jul 2026 08:39:33 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6656297&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6656297" /><newsItemLayout>two_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Toronto-Raptors-Scottie-Barnes-4-shoots-as-Houston-Rockets-Alperen-Sengun-28.jpg">
+<media:credit>David J. Phillip/AP</media:credit>
+<media:title>Toronto Raptors&#8217; Scottie Barnes (4) shoots as Houston Rockets&#8217; Alperen Sengun (28)</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Toronto-Raptors-Scottie-Barnes-4-shoots-as-Houston-Rockets-Alperen-Sengun-28.jpg" length="3685" type="image/jpeg" />
+</media:content>		<title>Raptors&#8217; Rajakovic stands up for Barnes amidst foul disparity</title>
+		<headline><![CDATA[Raptors' Rajakovic stands up for Barnes amidst foul disparity]]></headline>
+		<collectionId>6656297</collectionId>
+		<newsItemLayout>two_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-rajakovic-stands-up-for-barnes-amidst-foul-disparity/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-rajakovic-stands-up-for-barnes-amidst-foul-disparity//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 01:41:12 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 01:46:51 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763164&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/New-York-Knicks-center-Karl-Anthony-Towns-32-celebrates-with-teammates-after-his-teams-victory-against-the-San-Antonio-Spurs.jpg">
+<media:credit>Ian Maule/AP</media:credit>
+<media:title>New York Knicks center Karl-Anthony Towns (32) celebrates with teammates after his team&#8217;s victory against the San Antonio Spurs</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/New-York-Knicks-center-Karl-Anthony-Towns-32-celebrates-with-teammates-after-his-teams-victory-against-the-San-Antonio-Spurs.jpg" length="4110" type="image/jpeg" />
+</media:content>		<title>2026 NBA Cup: Schedule, scores, standings</title>
+		<headline><![CDATA[NBA Cup: Schedule, scores, standings]]></headline>
+		<collectionId>6656297</collectionId>
+		<newsItemLayout>two_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/2026-nba-cup-schedule-scores-standings/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/2026-nba-cup-schedule-scores-standings//#comments ]]></comments>
+		<pubDate>Fri, 30 Oct 2026 21:14:37 EDT</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:39:23 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6736482&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NBA Headlines</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-visual-headlines ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-visual-headlines/#comments ]]></comments>
+		<pubDate>Fri, 15 Dec 2023 15:20:30 EST</pubDate>
+		<modifiedDate>Tue, 22 Jul 2025 12:26:59 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=5831758&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="5831758" /><newsItemLayout>headlines_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-2.jpg">
+<media:title>dort</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-2.jpg" length="3948" type="image/jpeg" />
+</media:content>		<title>Hawks&#8217; Dort exits vs. 76ers with left shoulder contusion</title>
+		<headline><![CDATA[Hawks' Dort exits vs. 76ers with injury ]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/hawks-dort-exits-vs-76ers-with-left-shoulder-contusion/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/hawks-dort-exits-vs-76ers-with-left-shoulder-contusion//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 20:25:32 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 23:25:59 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765316&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1170">ATL</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|atlanta hawks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Golden-State-Warriors-guard-Stephen-Curry.jpg">
+<media:credit>Jed Jacobsohn/AP</media:credit>
+<media:title>Golden State Warriors guard Stephen Curry</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Golden-State-Warriors-guard-Stephen-Curry.jpg" length="3355" type="image/jpeg" />
+</media:content>		<title>Warriors&#8217; Stephen Curry returns to practice, goes through scrimmage to test torn abdominal</title>
+		<headline><![CDATA[Warriors' Steph Curry returns to practice]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/warriors-stephen-curry-returns-to-practice-goes-through-scrimmage-to-test-torn-abdominal/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/warriors-stephen-curry-returns-to-practice-goes-through-scrimmage-to-test-torn-abdominal//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:18:42 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:18:48 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765231&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1179">GS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|golden state warriors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Untitled-design-4.jpg">
+<media:title>generic basketball</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Untitled-design-4.jpg" length="7177" type="image/jpeg" />
+</media:content>		<title>Trail Blazers president of business operations Dewayne Hankins stepping down</title>
+		<headline><![CDATA[Blazers pres of business ops stepping down]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/trail-blazers-president-of-business-operations-dewayne-hankins-stepping-down/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/trail-blazers-president-of-business-operations-dewayne-hankins-stepping-down//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 20:02:47 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 20:02:53 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765309&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1194">POR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|portland trail blazers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384987.jpg">
+<media:credit>(Lynne Sladky/AP)</media:credit>
+<media:title>CP177384987</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384987.jpg" length="5141" type="image/jpeg" />
+</media:content>		<title>Heat&#8217;s Klay Thompson passes Ray Allen for third on all-time three-point list</title>
+		<headline><![CDATA[Thompson moves into third on 3-point list]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/heats-klay-thompson-passes-ray-allen-for-third-on-all-time-three-point-list/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/heats-klay-thompson-passes-ray-allen-for-third-on-all-time-three-point-list//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 21:22:36 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 22:48:41 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764520&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1185">MIA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|miami heat|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/doug-christie.jpg">
+<media:title>doug christie</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/doug-christie.jpg" length="3885" type="image/jpeg" />
+</media:content>		<title>Kings fire head coach Doug Christie after 2-19 start</title>
+		<headline><![CDATA[Kings fire coach Doug Christie]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/report-kings-fire-head-coach-doug-christie-after-2-19-start/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/report-kings-fire-head-coach-doug-christie-after-2-19-start//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 12:17:47 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 15:01:10 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764146&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1195">SAC</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|sacramento kings|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/ae1ec7e1486d38667a016b48ac43fc47b48cfec7dcd64456fa17cc7786fe3d0c.jpg">
+<media:credit>(Lynne Sladky/AP)</media:credit>
+<media:title>ae1ec7e1486d38667a016b48ac43fc47b48cfec7dcd64456fa17cc7786fe3d0c</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/ae1ec7e1486d38667a016b48ac43fc47b48cfec7dcd64456fa17cc7786fe3d0c.jpg" length="3943" type="image/jpeg" />
+</media:content>		<title>Heat erase 16-point deficit to beat Wizards for 14th win in 17 games</title>
+		<headline><![CDATA[Heat erase 16-point deficit to top Wizards]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/heat-erase-16-point-deficit-to-beat-wizards-for-14th-win-in-17-games/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/heat-erase-16-point-deficit-to-beat-wizards-for-14th-win-in-17-games//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 22:28:30 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 22:32:55 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764592&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1185">MIA</team>
+			<team id="1199">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|miami heat ; washington wizards|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2024/10/Murray-1.jpg">
+<media:credit>(Eric Christian Smith/AP Photo)</media:credit>
+<media:title>Murray</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2024/10/Murray-1.jpg" length="3175" type="image/jpeg" />
+</media:content>		<title>Report: Suns trading Jalen Green to Pelicans for Dejounte Murray</title>
+		<headline><![CDATA[Report: Suns, Pels swap Green and Murray]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/report-suns-trading-jalen-green-to-pelicans-for-dejounte-murray/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/report-suns-trading-jalen-green-to-pelicans-for-dejounte-murray//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 00:10:02 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 00:55:39 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763905&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="11025">NO</team>
+			<team id="1193">PHO</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|new orleans pelicans ; phoenix suns|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177295202.jpg">
+<media:credit>(Nathan Denette/CP)</media:credit>
+<media:title>CP177295202</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177295202.jpg" length="3905" type="image/jpeg" />
+</media:content>		<title>Raptors coach Darko Rajakovic fined $25K for criticizing officials</title>
+		<headline><![CDATA[Rajakovic fined for criticizing officials]]></headline>
+		<collectionId>5831758</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-coach-darko-rajakovic-fined-25k-for-criticizing-officials/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-coach-darko-rajakovic-fined-25k-for-criticizing-officials//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 18:24:10 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 19:03:44 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763679&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NBA Top Videos</title>
+		<headline><![CDATA[Top Videos ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-top-videos-2 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nba-top-videos-2/#comments ]]></comments>
+		<pubDate>Fri, 26 Sep 2025 13:25:25 EDT</pubDate>
+		<modifiedDate>Fri, 26 Sep 2025 13:27:50 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6414058&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6414058" /><newsItemLayout>carousel_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409294981112.jpg">
+<media:title>17964339086765323</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409294981112.jpg" length="3266" type="image/jpeg" />
+</media:content>		<title>LeBron James punishes Hawks with back-to-back towering dunks</title>
+		<headline><![CDATA[LeBron James punishes Hawks with back-to-back towering dunks]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/lebron-james-punishes-the-hawks-with-back-to-back-towering-dunks/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/lebron-james-punishes-the-hawks-with-back-to-back-towering-dunks//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 20:32:09 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 20:32:48 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765323&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1192">PHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|philadelphia 76ers|na ]]>		</contentTags>
+<type>video</type><strip catid="13461"><![CDATA[ Basketball News ]]></strip><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13459"><![CDATA[ NBA Game Highlights ]]></strip><strip catid="20160"><![CDATA[ NBA Top Plays ]]></strip><brightcove id="6409294981112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/9b88c468-3910-4366-8012-7fa67787e71d/eb4c5f1e-893e-4997-a0fe-f0584307c1ca/160x90/match/image.jpg</image><authors><author id="858">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="400" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409298265112.jpg">
+<media:title>17964400296765375</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409298265112.jpg" length="2412" type="image/jpeg" />
+</media:content>		<title>Gafford climbs for rare poster dunk over Wembanyama</title>
+		<headline><![CDATA[Gafford climbs for rare poster dunk over Wembanyama]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/gafford-climbs-for-rare-poster-dunk-over-wembanyama/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/gafford-climbs-for-rare-poster-dunk-over-wembanyama//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 22:09:54 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:09:54 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765375&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1176">DAL</team>
+			<team id="1196">SA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|dallas mavericks ; san antonio spurs|na ]]>		</contentTags>
+<type>video</type><strip catid="13461"><![CDATA[ Basketball News ]]></strip><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13459"><![CDATA[ NBA Game Highlights ]]></strip><strip catid="20160"><![CDATA[ NBA Top Plays ]]></strip><brightcove id="6409298265112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/6812df38-2415-4fc5-bbba-ca82ae298a80/5e69b180-3dda-48eb-9c85-37b2f4ed668f/160x90/match/image.jpg</image><authors><author id="858">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409294160112.jpg">
+<media:title>17964316296765305</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409294160112.jpg" length="3303" type="image/jpeg" />
+</media:content>		<title>76ers’ Edgecombe soars for athletic finish in transition</title>
+		<headline><![CDATA[76ers’ Edgecombe soars for athletic finish in transition]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/76ers-edgecombe-soars-for-athletic-finish-in-transition/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/76ers-edgecombe-soars-for-athletic-finish-in-transition//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 19:48:06 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 19:48:06 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765305&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1170">ATL</team>
+			<team id="1192">PHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|atlanta hawks ; philadelphia 76ers|na ]]>		</contentTags>
+<type>video</type><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13459"><![CDATA[ NBA Game Highlights ]]></strip><brightcove id="6409294160112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/17a77dfe-2d2d-4dcf-8a5f-e42bca2a6038/c3dbf55b-f74e-4003-bbb7-5c286c914245/160x90/match/image.jpg</image><authors><author id="860">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177143346-1.jpg">
+<media:title>Raptors Wizards Basketball</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177143346-1.jpg" length="7754" type="image/jpeg" />
+</media:content>		<title>&#8216;Ignite the city&#8217;: Green on Leonard&#8217;s decision to return to Raptors</title>
+		<headline><![CDATA['Ignite the city': Green on Leonard's decision to return to Raptors]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/ignite-the-city-green-on-leonards-decision-to-return-to-raptors/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/ignite-the-city-green-on-leonards-decision-to-return-to-raptors//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:01:03 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:01:51 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764959&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+<type>video</type><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><strip catid="20443"><![CDATA[ Raptors Show ]]></strip><strip catid="13413"><![CDATA[ Toronto Raptors ]]></strip><brightcove id="6409272815112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/96286faf-2ce6-4a81-80c0-83fe311e0434/98d2432e-5db1-4a60-ade2-5f1bf4f5c77f/1920x1080/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409273891112.jpg">
+<media:title>17964042686764984</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409273891112.jpg" length="1899" type="image/jpeg" />
+</media:content>		<title>&#8216;Right there&#8217;: Green on Lakers&#8217; hot start, where they fit in West</title>
+		<headline><![CDATA['Right there': Green on Lakers' hot start, where they fit in West]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/right-there-green-on-lakers-hot-start-where-they-fit-in-west/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/right-there-green-on-lakers-hot-start-where-they-fit-in-west//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:15:46 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:15:46 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764984&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1183">LAL</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|los angeles lakers|na ]]>		</contentTags>
+<type>video</type><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><strip catid="20443"><![CDATA[ Raptors Show ]]></strip><brightcove id="6409273891112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/49f155b7-be10-4ff9-896a-a684a0306b06/8fd5bc27-fd28-48b9-9950-3a732c1dfb45/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Klay.jpg">
+<media:title>Wizards Heat Basketball</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Klay.jpg" length="6606" type="image/jpeg" />
+</media:content>		<title>Klay Thompson passes Ray Allen for third on all-time three-pointers list</title>
+		<headline><![CDATA[Klay Thompson passes Ray Allen for third on all-time three-pointers list]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/klay-thompson-passes-ray-allen-for-third-on-all-time-three-pointers-list/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/klay-thompson-passes-ray-allen-for-third-on-all-time-three-pointers-list//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 21:37:34 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 21:38:33 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764529&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1185">MIA</team>
+			<team id="1199">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|miami heat ; washington wizards|na ]]>		</contentTags>
+<type>video</type><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="20160"><![CDATA[ NBA Top Plays ]]></strip><brightcove id="6409244842112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/aa7a93b3-4e12-4bba-9716-0f33a17ae0ff/1f98819c-8216-4deb-9bae-4f1778013ab3/160x90/match/image.jpg</image><authors><author id="848">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409248687112.jpg">
+<media:title>17963559156764628</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409248687112.jpg" length="3199" type="image/jpeg" />
+</media:content>		<title>&#8216;I&#8217;ll never forget this night&#8217;: Heat&#8217;s Thompson on passing Allen in threes</title>
+		<headline><![CDATA['I'll never forget this night': Heat's Thompson on passing Allen in threes]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/ill-never-forget-this-night-heats-thompson-on-passing-allen-in-threes/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/ill-never-forget-this-night-heats-thompson-on-passing-allen-in-threes//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 22:47:14 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 22:47:14 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764628&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1185">MIA</team>
+			<team id="1199">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|miami heat ; washington wizards|na ]]>		</contentTags>
+<type>video</type><strip catid="13461"><![CDATA[ Basketball News ]]></strip><strip catid="13375"><![CDATA[ NBA ]]></strip><brightcove id="6409248687112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/f674e157-86ad-425f-a23f-c0c651bb9772/e5177566-34f2-41fa-bb28-ddd293e3b8c3/160x90/match/image.jpg</image><authors><author id="698">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409219939112.jpg">
+<media:title>17963184686764167</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409219939112.jpg" length="2637" type="image/jpeg" />
+</media:content>		<title>How Timberwolves have maintained contention in West amid star injuries</title>
+		<headline><![CDATA[How Timberwolves have maintained contention in West amid star injuries]]></headline>
+		<collectionId>6414058</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/how-timberwolves-have-maintained-contention-in-west-amid-star-injuries/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/how-timberwolves-have-maintained-contention-in-west-amid-star-injuries//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 12:24:07 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 12:24:07 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764167&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1187">MIN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|minnesota timberwolves|na ]]>		</contentTags>
+<type>video</type><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><strip catid="20443"><![CDATA[ Raptors Show ]]></strip><brightcove id="6409219939112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/6048be05-a3ad-4217-8f2a-c26962c35ad1/da4304b2-32fa-47fd-8afc-34255e06d93f/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409216395112.jpg">
+<media:title>17963145096764103</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409216395112.jpg" length="3590" type="image/jpeg" />
+</media:content>		<title>Could Raptors&#8217; Barnes be the best player in the East this season?</title>
+		<headline><![CDATA[Could Raptors' Barnes be the best player in the East this season?]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/video/could-raptors-barnes-be-the-best-player-in-the-east-this-season/ ]]></link>
+		<newsItemLayout>full_width</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/video/could-raptors-barnes-be-the-best-player-in-the-east-this-season//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 11:18:56 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 11:18:56 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764103&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+<type>video</type><strip catid="21579"><![CDATA[ JD Bunkis Podcast ]]></strip><strip catid="13375"><![CDATA[ NBA ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><strip catid="13413"><![CDATA[ Toronto Raptors ]]></strip><brightcove id="6409216395112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/5b161b0f-8095-4894-abc8-9610ddce658a/7dbee0e9-62d8-4617-9418-b18ed6284217/160x90/match/image.jpg</image><authors><author id="859">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/IQ.jpg">
+<media:credit>Bailey Hillesheim/AP</media:credit>
+<media:title>IQ</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/IQ.jpg" length="3271" type="image/jpeg" />
+</media:content>		<title>Why more risk from Quickley could lead to more reward for Raptors</title>
+		<headline><![CDATA[Why more risk from Quickley could lead to more reward for Raptors]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/why-more-risk-from-quickley-could-lead-to-more-reward-for-raptors/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/why-more-risk-from-quickley-could-lead-to-more-reward-for-raptors//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 09:36:55 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 09:39:52 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762137&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/kahwi.jpg">
+<media:credit>Terrance Williams/AP</media:credit>
+<media:title>kahwi</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/kahwi.jpg" length="6062" type="image/jpeg" />
+</media:content>		<title>Raptors&#8217; Kawhi Leonard to be cleared for live contact this week</title>
+		<headline><![CDATA[Raptors' Leonard to be cleared for contact]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-kawhi-leonard-to-be-cleared-for-live-contact-this-week/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-kawhi-leonard-to-be-cleared-for-live-contact-this-week//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 19:23:52 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 19:05:17 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762771&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-30.jpg">
+<media:title>wemby</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-30.jpg" length="3088" type="image/jpeg" />
+</media:content>		<title>NBA Power Rankings: Every team&#8217;s MVP through first quarter of season</title>
+		<headline><![CDATA[Power Rankings: Every team's MVP so far]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/nba-power-rankings-every-teams-mvp-through-first-quarter-of-season/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/nba-power-rankings-every-teams-mvp-through-first-quarter-of-season//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 11:28:38 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 11:49:39 EST</modifiedDate >
+		<dc:creator>Joseph Luca Casciaro</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<category><![CDATA[List]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6760975&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Wemby.jpg">
+<media:title>Wemby</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Wemby.jpg" length="4011" type="image/jpeg" />
+</media:content>		<title>Undermanned Raptors bring out Wembanyama&#8217;s best in scrappy loss</title>
+		<headline><![CDATA[Undermanned Raptors bring out Wembanyama's best in scrappy loss]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/undermanned-raptors-bring-out-wembanyamas-best-in-scrappy-loss/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/undermanned-raptors-bring-out-wembanyamas-best-in-scrappy-loss//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 00:59:42 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 15:25:26 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763913&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2025/06/zach.jpg">
+<media:credit>Brandon Dill/AP</media:credit>
+<media:title>zach</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2025/06/zach.jpg" length="3305" type="image/jpeg" />
+</media:content>		<title>Canada&#8217;s Zach Edey ejected vs. Pistons</title>
+		<headline><![CDATA[Canada's Zach Edey ejected vs. Pistons]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/canadas-zach-edey-ejected-vs-pistons/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/canadas-zach-edey-ejected-vs-pistons//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 22:07:29 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 22:08:45 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763764&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1184">MEM</team>
+			<team id="19818">Montana Grizzlies</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|memphis grizzlies ; montana grizzlies|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/07/Untitled-design-1-1.jpg">
+<media:title>duren</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/07/Untitled-design-1-1.jpg" length="6697" type="image/jpeg" />
+</media:content>		<title>Pistons&#8217; Jalen Duren sprains ankle in practice, delaying return</title>
+		<headline><![CDATA[Jalen Duren sprains ankle, return delayed]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/pistons-jalen-duren-sprains-ankle-in-practice-delaying-return/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/pistons-jalen-duren-sprains-ankle-in-practice-delaying-return//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 15:07:48 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 15:08:12 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763567&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1178">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|detroit pistons|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-2.jpg">
+<media:title>Luka Doncic</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-2.jpg" length="3619" type="image/jpeg" />
+</media:content>		<title>Lakers&#8217; Redick blasts officiating for Doncic calls</title>
+		<headline><![CDATA[Redick blasts officiating on Doncic]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/lakers-redick-blasts-officiating-for-doncic-calls/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/lakers-redick-blasts-officiating-for-doncic-calls//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 09:48:12 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 09:55:02 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762278&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1183">LAL</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|los angeles lakers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/luka-3.jpg">
+<media:credit>Darren Abate/AP</media:credit>
+<media:title>luka (3)</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/luka-3.jpg" length="3772" type="image/jpeg" />
+</media:content>		<title>Report: Fan who shoved Doncic won&#8217;t be banned after Lakers star reaches out</title>
+		<headline><![CDATA[Report: No ban for fan who shoved Doncic]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/report-fan-who-shoved-doncic-wont-be-banned-after-lakers-star-reaches-out/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/report-fan-who-shoved-doncic-wont-be-banned-after-lakers-star-reaches-out//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 20:46:30 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 20:46:59 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762002&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1183">LAL</team>
+			<team id="1196">SA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|los angeles lakers ; san antonio spurs|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/03/Jamal.jpg">
+<media:credit>David Zalubowski/AP</media:credit>
+<media:title>Jamal</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/03/Jamal.jpg" length="3372" type="image/jpeg" />
+</media:content>		<title>Canadian point guard Jamal Murray having a career year for Denver Nuggets</title>
+		<headline><![CDATA[Murray having a career year with Nuggets]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/canadian-point-guard-jamal-murray-having-a-career-year-for-denver-nuggets/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/canadian-point-guard-jamal-murray-having-a-career-year-for-denver-nuggets//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 17:12:04 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 17:12:05 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762662&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1177">DEN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|na|nba|sports|denver nuggets|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Spo.jpg">
+<media:credit>Phil Long/AP</media:credit>
+<media:title>Spo</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Spo.jpg" length="2494" type="image/jpeg" />
+</media:content>		<title>USA Basketball clinches spot at 2027 World Cup</title>
+		<headline><![CDATA[USA clinches spot at 2027 FIBA World Cup]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/usa-basketball-clinches-spot-at-2027-world-cup/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/usa-basketball-clinches-spot-at-2027-world-cup//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 22:17:26 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 22:17:28 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762086&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-20-1.jpg">
+<media:title>Kaseya Center</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-20-1.jpg" length="3196" type="image/jpeg" />
+</media:content>		<title>Miami to host 2028 NBA All-Star Game</title>
+		<headline><![CDATA[Miami to host 2028 NBA All-Star Game]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/miami-to-host-2028-nba-all-star-game/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/miami-to-host-2028-nba-all-star-game//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 15:40:32 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 18:07:01 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761726&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1185">MIA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|miami heat|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/wiz.jpg">
+<media:credit>Nell Redmond/AP</media:credit>
+<media:title>wiz</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/wiz.jpg" length="3059" type="image/jpeg" />
+</media:content>		<title>Wizards interim coach Adam Caporn remains encouraged despite losing debut</title>
+		<headline><![CDATA[Wizards' Caporn encouraged after debut]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/wizards-interim-coach-adam-caporn-remains-encouraged-despite-losing-debut/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/wizards-interim-coach-adam-caporn-remains-encouraged-despite-losing-debut//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 00:53:05 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 00:53:08 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762217&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1199">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|washington wizards|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/scott-1.jpg">
+<media:credit>Frank Gunn/CP</media:credit>
+<media:title>scott</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/scott-1.jpg" length="4676" type="image/jpeg" />
+</media:content>		<title>Scottie Barnes finding another gear just as Raptors need it most</title>
+		<headline><![CDATA[Barnes finding another gear just as Raptors need it most]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/scottie-barnes-finding-another-gear-just-as-raptors-need-it-most/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/scottie-barnes-finding-another-gear-just-as-raptors-need-it-most//#comments ]]></comments>
+		<pubDate>Sun, 29 Nov 2026 23:57:11 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 00:41:43 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761118&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/silver.jpg">
+<media:credit>Marta Lavandier/AP</media:credit>
+<media:title>silver</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/silver.jpg" length="2842" type="image/jpeg" />
+</media:content>		<title>NBA commissioner Adam Silver talks All-Star format, expansion, Europe plans</title>
+		<headline><![CDATA[Silver talks all-star, expansion, Europe]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/nba-commissioner-adam-silver-talks-all-star-format-expansion-europe-plans/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/nba-commissioner-adam-silver-talks-all-star-format-expansion-europe-plans//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 18:15:51 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 19:33:45 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761885&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2025/04/Evan-Mobley.jpg">
+<media:credit>Brandon Dill/AP</media:credit>
+<media:title>Evan Mobley</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2025/04/Evan-Mobley.jpg" length="4270" type="image/jpeg" />
+</media:content>		<title>Cavaliers&#8217; Evan Mobley to remain out one to two weeks</title>
+		<headline><![CDATA[Cavs' Mobley to remain out 1-2 weeks]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/mlb/article/cavaliers-evan-mobley-to-remain-out-one-to-two-weeks/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/mlb/article/cavaliers-evan-mobley-to-remain-out-one-to-two-weeks//#comments ]]></comments>
+		<pubDate>Mon, 30 Nov 2026 13:38:13 EST</pubDate>
+		<modifiedDate>Mon, 30 Nov 2026 13:38:42 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761548&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1131" url="https://www.sportsnet.ca/baseball/">Baseball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1175">CLE</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|baseball|nba|sports|cleveland cavaliers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-23.jpg">
+<media:title>canada</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-23.jpg" length="4490" type="image/jpeg" />
+</media:content>		<title>Canada, with spot secured, falls to Argentina at FIBA Americas World Cup qualifying</title>
+		<headline><![CDATA[Canada falls to Argentina in FIBA qualifying]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/basketball/article/canada-with-spot-secured-falls-to-argentina-at-fiba-americas-world-cup-qualifying/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/basketball/article/canada-with-spot-secured-falls-to-argentina-at-fiba-americas-world-cup-qualifying//#comments ]]></comments>
+		<pubDate>Sun, 29 Nov 2026 18:36:29 EST</pubDate>
+		<modifiedDate>Sun, 29 Nov 2026 19:22:28 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6760832&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|na|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-22.jpg">
+<media:title>giannis</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Untitled-Design-10-22.jpg" length="3835" type="image/jpeg" />
+</media:content>		<title>Greece fails to qualify for FIBA World Cup for first time since 2002</title>
+		<headline><![CDATA[Greece fails to qualify for FIBA World Cup]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/basketball/article/greece-fails-to-qualify-for-fiba-world-cup-for-first-time-since-2002/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/basketball/article/greece-fails-to-qualify-for-fiba-world-cup-for-first-time-since-2002//#comments ]]></comments>
+		<pubDate>Sun, 29 Nov 2026 18:30:57 EST</pubDate>
+		<modifiedDate>Sun, 29 Nov 2026 18:31:03 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6760808&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|na|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/raptors-bucks.jpg">
+<media:title>raptors-bucks</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/raptors-bucks.jpg" length="4626" type="image/jpeg" />
+</media:content>		<title>Raptors to play Bucks, Hornets after being eliminated from NBA Cup</title>
+		<headline><![CDATA[Raptors add games vs. Bucks, Hornets]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-to-play-bucks-hornets-after-being-eliminated-from-nba-cup/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-to-play-bucks-hornets-after-being-eliminated-from-nba-cup//#comments ]]></comments>
+		<pubDate>Sat, 28 Nov 2026 10:02:03 EST</pubDate>
+		<modifiedDate>Sat, 28 Nov 2026 22:44:52 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6759516&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1173">CHA</team>
+			<team id="1186">MIL</team>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors ; milwaukee bucks ; charlotte hornets|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-16-2.jpg">
+<media:title>Brian Keefe</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-16-2.jpg" length="3294" type="image/jpeg" />
+</media:content>		<title>Wizards cite lack of effort, accountability as reason for coaching change</title>
+		<headline><![CDATA[Wiz cite effort as reason for Keefe firing]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nfl/article/wizards-cite-lack-of-effort-accountability-as-reason-for-coaching-change/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nfl/article/wizards-cite-lack-of-effort-accountability-as-reason-for-coaching-change//#comments ]]></comments>
+		<pubDate>Sun, 29 Nov 2026 13:56:33 EST</pubDate>
+		<modifiedDate>Sun, 29 Nov 2026 18:53:40 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6760581&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1199">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|washington wizards|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/barnes-2.jpg">
+<media:title>barnes (2)</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/barnes-2.jpg" length="4502" type="image/jpeg" />
+</media:content>		<title>Scottie Barnes shines in win, but Raptors eliminated from NBA Cup</title>
+		<headline><![CDATA[Barnes shines in win, but Raptors eliminated from NBA Cup]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/scottie-barnes-shines-in-win-but-raptors-eliminated-from-nba-cup/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/scottie-barnes-shines-in-win-but-raptors-eliminated-from-nba-cup//#comments ]]></comments>
+		<pubDate>Sat, 28 Nov 2026 00:30:41 EST</pubDate>
+		<modifiedDate>Sat, 28 Nov 2026 08:51:28 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Game coverage - story]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6759416&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Nate-Bittle-Raptors.jpg">
+<media:credit>Saxon Lane/Toronto Raptors</media:credit>
+<media:title>Nate Bittle Raptors</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Nate-Bittle-Raptors.jpg" length="4070" type="image/jpeg" />
+</media:content>		<title>Raptors&#8217; Nate Bittle ready to return, build on Summer League buzz</title>
+		<headline><![CDATA[Raptors' Bittle ready to return, build on Summer League]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-nate-bittle-ready-to-return-build-on-summer-league-buzz/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-nate-bittle-ready-to-return-build-on-summer-league-buzz//#comments ]]></comments>
+		<pubDate>Fri, 27 Nov 2026 09:15:18 EST</pubDate>
+		<modifiedDate>Fri, 27 Nov 2026 09:15:24 EST</modifiedDate >
+		<dc:creator>Blake Murphy</dc:creator>
+		<category><![CDATA[Feature]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6758380&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Rajakovic-and-Leonard.jpg">
+<media:credit>Frank Gunn/CANADIAN PRESS</media:credit>
+<media:title>Rajakovic and Leonard</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Rajakovic-and-Leonard.jpg" length="2934" type="image/jpeg" />
+</media:content>		<title>Raptors aiming to remain steady through weight of expectations</title>
+		<headline><![CDATA[Raptors aiming to remain steady through weight of expectations]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-aiming-to-remain-steady-through-weight-of-expectations/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-aiming-to-remain-steady-through-weight-of-expectations//#comments ]]></comments>
+		<pubDate>Thu, 26 Nov 2026 08:42:29 EST</pubDate>
+		<modifiedDate>Thu, 26 Nov 2026 08:43:30 EST</modifiedDate >
+		<dc:creator>Michael Grange</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6758200&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Leonard.jpg">
+<media:credit>(Frank Franklin II/AP)</media:credit>
+<media:title>Leonard</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Leonard.jpg" length="3041" type="image/jpeg" />
+</media:content>		<title>Raptors&#8217; Kawhi Leonard begins individual on-court workouts</title>
+		<headline><![CDATA[Kawhi Leonard begins on-court workouts]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-kawhi-leonard-begins-individual-on-court-workouts/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-kawhi-leonard-begins-individual-on-court-workouts//#comments ]]></comments>
+		<pubDate>Tue, 24 Nov 2026 16:26:25 EST</pubDate>
+		<modifiedDate>Tue, 24 Nov 2026 16:48:06 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6756864&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Ball-1.jpg">
+<media:credit>Frank Franklin II/AP</media:credit>
+<media:title>Ball (1)</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Ball-1.jpg" length="6310" type="image/jpeg" />
+</media:content>		<title>Timberwolves&#8217; LaMelo Ball helped off court after rolling ankle vs. Thunder</title>
+		<headline><![CDATA[Wolves' Ball helped off court vs. Thunder]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/timberwolves-lamelo-ball-helped-off-court-after-rolling-ankle-vs-thunder/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/timberwolves-lamelo-ball-helped-off-court-after-rolling-ankle-vs-thunder//#comments ]]></comments>
+		<pubDate>Wed, 25 Nov 2026 22:10:13 EST</pubDate>
+		<modifiedDate>Wed, 25 Nov 2026 23:34:44 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6757864&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1187">MIN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|minnesota timberwolves|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Graves.jpg">
+<media:credit>(Bailey Hillesheim/AP)</media:credit>
+<media:title>Graves</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Graves.jpg" length="2750" type="image/jpeg" />
+</media:content>		<title>How Raptors’ young depth is handling injury-sparked opportunity</title>
+		<headline><![CDATA[How Raptors’ young depth is handling injury-sparked opportunity]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/how-raptors-young-depth-is-handling-injury-sparked-opportunity/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/how-raptors-young-depth-is-handling-injury-sparked-opportunity//#comments ]]></comments>
+		<pubDate>Mon, 23 Nov 2026 08:30:20 EST</pubDate>
+		<modifiedDate>Mon, 23 Nov 2026 08:33:03 EST</modifiedDate >
+		<dc:creator>Ian Finlayson</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6754249&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	</channel>
+</rss>

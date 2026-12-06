@@ -30,7 +30,7 @@ npx expo run:android --variant release
 
 This builds the native project into `android/` (not committed) and installs the app. The release build is signed with a debug key, which is fine for your own devices. Android will not install it over an APK from the releases page (different key), so uninstall that first.
 
-The NHL, the NBA and the NFL need no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
+The NHL, the NBA, the NFL, the PGA Tour and the news feeds need no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
 
 ## How it works
 
@@ -42,6 +42,7 @@ flowchart BT
         direction LR
         nhlapi["NHL API<br/>api-web.nhle.com"]
         espnapi["ESPN site API"]
+        feeds["News outlets'<br/>RSS and Atom feeds"]
     end
 
     subgraph adapters["League adapters · the only code that knows raw API shapes"]
@@ -50,9 +51,13 @@ flowchart BT
         espn["<b>src/adapters/espn/</b><br/>shared fetch and validation"]
         nba["<b>src/adapters/nba/</b><br/>map"]
         nfl["<b>src/adapters/nfl/</b><br/>map"]
+        pga["<b>src/adapters/pga/</b><br/>map (golf)"]
         espn --> nba
         espn --> nfl
+        espn --> pga
     end
+
+    newsrc["<b>src/news/</b><br/>read feeds → merge into stories"]
 
     domain["<b>src/domain.ts</b><br/>league-agnostic types and the LeagueAdapter contract<br/><i>every adapter passes src/contract/</i>"]
 
@@ -67,12 +72,14 @@ flowchart BT
     nhl --> domain
     nba --> domain
     nfl --> domain
+    pga --> domain
+    feeds --> newsrc --> data
     domain --> data
     data <--> store
     data --> ui --> app
 
     classDef ext fill:#1f6feb22,stroke:#1f6feb,stroke-width:1.5px
-    class nhlapi,espnapi ext
+    class nhlapi,espnapi,feeds ext
     style adapters fill:#a371f718,stroke:#a371f7,stroke-width:1.5px
     style sources fill:none,stroke:#1f6feb,stroke-dasharray:4 3
 ```
@@ -80,12 +87,13 @@ flowchart BT
 - `src/domain.ts`: league-agnostic types and the `LeagueAdapter` contract
 - `src/registry.ts`: looks up an adapter by league id
 - `src/adapters/nhl/`: the NHL adapter
-- `src/adapters/nba/` and `src/adapters/nfl/`: the NBA and NFL adapters, which share ESPN's client in `src/adapters/espn/`
+- `src/adapters/nba/`, `src/adapters/nfl/` and `src/adapters/pga/`: the NBA, NFL and PGA Tour adapters, which share ESPN's client in `src/adapters/espn/`
+- `src/news/`: News, read from the outlets' RSS and Atom feeds listed in `sources.ts` and merged into one row per story (beside the adapters, as it is not a league's API)
 - `src/data/`: on-device cache; refreshes live games every 20 seconds, keeps finished games for days, and serves the last known data when offline
-- `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, notifications, updates and more) plus shared components
-- `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings and Leaders tabs, Settings (the gear at the top right), and the game page
+- `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, tournament, news, notifications, updates and more) plus shared components
+- `app/`: the screens, using [Expo Router](https://docs.expo.dev/router/introduction/) (one file per route): the Scores, Standings, Leaders and News tabs, Settings (the gear at the top right), and the game, team, player and tournament pages
 
-Settings (including favourite teams) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device, and live scores are checked by the app itself while a followed game is on. What the app sends over the network, and to whom, is in [Privacy](README.md#privacy).
+Settings (including favourite teams and players) are stored on the device, separately from cached data. Game start reminders are local notifications scheduled on the device, and live scores are checked by the app itself while a followed game is on. What the app sends over the network, and to whom, is in [Privacy](README.md#privacy).
 
 Adding a league means writing a new adapter that implements `LeagueAdapter` and passes the shared contract tests in `src/contract/`. Nothing above it changes: see [Adding a league](#adding-a-league) for the steps.
 
@@ -136,7 +144,7 @@ Tests never call the live API. They run on recorded responses (fixtures) in the 
 
 ### 3. Write the adapter
 
-One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's and NFL's do.
+One folder, `src/adapters/<league>/`, with the same files as the NHL's. A league from ESPN's site API skips `client.ts`, `errors.ts` and `validate.ts`: its adapter makes requests through `EspnSource` in [`src/adapters/espn/`](src/adapters/espn/), as the NBA's, NFL's and PGA Tour's do.
 
 | File               | What it does                                                                                              |
 | ------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -162,7 +170,7 @@ How strict to be with each field:
 Every adapter must pass [`src/contract/league-adapter.contract.ts`](src/contract/league-adapter.contract.ts). In your test file, call `runLeagueAdapterContract()` with an adapter served from your fixtures, one whose requests always fail, and the dates and ids you recorded.
 
 - **Required:** `getScores`, `getStandings`, `getLeaders`, and a `name` ("National Basketball Association").
-- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`. Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
+- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`, `getTournaments` (with `getTournament`; pass `tournamentDates` covering a tournament before, during and after) and `getScorecard` (pass `scorecards`). Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
 - Start with the three required screens, ship, then add the pages one at a time.
 
 ### 5. Describe the league's differences as data
@@ -175,12 +183,14 @@ These are the places a league differs. Each is a field the adapter fills, never 
 - **Game page:** `teamStats`, `scoringPlays` (each score as a play, for a league whose scores are not goals), `performers` (each team's top performer, for a league without three stars) and `standout` (the top performer on a live Scores card), with their lines worded by the adapter ("31 PTS, 8 REB", "2 G, 1 A").
 - **Box scores and team stats:** `StatTable` columns are the adapter's, so any sport's stats fit.
 - **Positions:** `PlayerDetail.positionName`, in words.
-- If a sport needs something the domain cannot say (golf has no home and away), add a domain type first and bump `CACHE_VERSION` in `src/data/sports-data.ts`.
+- **A sport without teams playing games** (golf): the adapter answers `getScores` with no games and has the `tournaments` feature instead (`getTournaments` for a day, `getTournament` for the leaderboard page; `scorecard` for a player's holes). Scores draws a tournament card in place of game cards, and the Standings tab a points list of players (`Standings.points`, with `bands`) in place of groups of teams. Leader entries leave out `team`; the player's `flagUrl` and `country` stand in. Such a league's players can be favourites (setup picks them from the points list; reminders use their tee times, live scores the leaderboard), and a player page can fill `recentTournaments`, `ranks` and `seasonSplits` in place of games and seasons. The PGA Tour ([`src/adapters/pga/`](src/adapters/pga)) is the worked example.
+- If a sport needs something the domain cannot say, add a domain type first and bump `CACHE_VERSION` in `src/data/sports-data.ts`.
 
 ### 6. Register it and give it a colour
 
 - Register the adapter in `getServices()` in [`src/ui/data/sports-data-context.tsx`](src/ui/data/sports-data-context.tsx). It then appears in the league row on Scores, Standings and Leaders, and in the All view.
 - Add its colour to `LEAGUE_TINTS` in [`src/ui/theme/palette.ts`](src/ui/theme/palette.ts): one shade for light and one for dark and pure black. `npm test` checks it reads on cards, the page and sunken panels in every scheme. It marks the league's name and bars only, never a fill under text.
+- News: add the league's outlets to `NEWS_SOURCES` in [`src/news/sources.ts`](src/news/sources.ts) (public RSS or Atom feeds, checked from a phone's network), each recorded as a fixture in `src/news/__fixtures__/` with its article text removed, and name them in the README's Features and Privacy. Until then the News tab says the league has none.
 - Team ids only need to be unique within the league: favourites are stored as `league:team`, so a `BOS` in two leagues is fine.
 - Game start reminders work for every league: set `gameStartTerm` on the adapter ("Puck drop", "Tip-off") for the reminder's words, or it reads "Game start". Live scores work for every league too: `liveAlerts` says what to announce, each score (with the scorer, from the game page's goal list) or, for a sport that scores too often, late lead changes and overtime from the scores alone (with `regulationPeriods`), or each score named by its points from the scores alone (`pointScores`: football's touchdowns, with `bonus` for the conversion that follows one).
 

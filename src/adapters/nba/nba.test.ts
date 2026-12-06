@@ -4,7 +4,8 @@ import { runLeagueAdapterContract } from "../../contract/league-adapter.contract
 import type { AdapterWarning, Game } from "../../domain";
 import { NbaAdapter, EspnApiError, EspnResponseError } from ".";
 import { LEADER_CATEGORIES } from "./constants";
-import { birthDate, draft, periodLabel, positionName } from "./mappers";
+import { birthDate } from "../espn/athlete";
+import { draft, periodLabel, positionName } from "./mappers";
 
 // Recorded from ESPN on 2026-11-22 (about 10:20 pm ET); the game summaries and the team's files on 2026-11-23 (just
 // after midnight ET). All but the scoreboards and standings are trimmed of fields the adapter does not read, to keep

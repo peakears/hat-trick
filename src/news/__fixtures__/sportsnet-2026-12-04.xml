@@ -1,0 +1,1942 @@
+<rss version="2.0" 
+xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+xmlns:wfw="http://wellformedweb.org/CommentAPI/" 
+xmlns:dc="http://purl.org/dc/elements/1.1/" 
+xmlns:atom="http://www.w3.org/2005/Atom" 
+xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" 
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/" 
+xmlns:media="http://search.yahoo.com/mrss/" 
+>	<channel>
+	<title>Sportsnet.ca</title>
+	<atom:link href="http://sportsnet.ca/hockey/nhl/feed/" rel="self" type="application/rss+xml" />
+	<link>http://sportsnet.ca/hockey/nhl/feed/</link>
+	
+	<lastBuildDate>Sat, 05 Dec 2026 04:04:04 EST</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+
+	<item  importance="normal">
+		<title>NHL Page Featured</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-top-collection-july-7 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-top-collection-july-7/#comments ]]></comments>
+		<pubDate>Fri, 27 Nov 2026 08:00:34 EST</pubDate>
+		<modifiedDate>Fri, 27 Nov 2026 17:18:38 EST</modifiedDate >
+		<dc:creator>Mike Koreen</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6360287&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6360287" /><newsItemLayout>four_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-5.jpg">
+<media:title>canucks</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-5.jpg" length="4410" type="image/jpeg" />
+</media:content>		<title>Canucks on Sportsnet: Vancouver vs. Buffalo</title>
+		<headline><![CDATA[Canucks on Sportsnet: Vancouver vs. Buffalo]]></headline>
+		<collectionId>6360287</collectionId>
+		<newsItemLayout>full_width</newsItemLayout>
+		<imageLabel><![CDATA[]]></imageLabel>
+		<link><![CDATA[ https://www.sportsnet.ca/hockey/nhl/games/bfcd48a7-47e0-44e1-ac7a-6340db1f1797 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/hockey/nhl/games/bfcd48a7-47e0-44e1-ac7a-6340db1f1797/#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 20:51:04 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:09:56 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764850&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard>
+			<gameId>bfcd48a7-47e0-44e1-ac7a-6340db1f1797</gameId>
+		</gameCard>
+
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-24.jpg">
+<media:title>William Nylander</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/Sportsnet-frame-24.jpg" length="3445" type="image/jpeg" />
+</media:content>		<title>Maple Leafs’ Nylander assured he won’t be traded amid slump</title>
+		<headline><![CDATA[Maple Leafs’ Nylander assured he won’t be traded amid slump]]></headline>
+		<collectionId>6360287</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-nylander-assured-he-wont-be-traded-amid-slump/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-nylander-assured-he-wont-be-traded-amid-slump//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 16:12:13 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:18:38 EST</modifiedDate >
+		<dc:creator>Sonny Sachdeva</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765144&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1262">CAR</team>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|carolina hurricanes ; toronto maple leafs|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/oilers-1.jpg">
+<media:title>oilers</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/oilers-1.jpg" length="6282" type="image/jpeg" />
+</media:content>		<title>Oilers&#8217; depth aiming to defend, defer as top guns drive offence</title>
+		<headline><![CDATA[Oilers’ depth aiming to defend, defer as top guns drive offence]]></headline>
+		<collectionId>6360287</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-depth-aiming-to-defend-defer-as-top-guns-drive-offence/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-depth-aiming-to-defend-defer-as-top-guns-drive-offence//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:37:15 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:41:57 EST</modifiedDate >
+		<dc:creator>Mark Spector</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765225&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|edmonton oilers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177067678.jpg">
+<media:credit>(David Zalubowski/AP)</media:credit>
+<media:title>CP177067678</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177067678.jpg" length="5286" type="image/jpeg" />
+</media:content>		<title>Friday Four: How significant UFA signings are performing</title>
+		<headline><![CDATA[How significant UFA signings are performing]]></headline>
+		<collectionId>6360287</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/friday-four-how-significant-ufa-signings-are-performing/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/friday-four-how-significant-ufa-signings-are-performing//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 09:00:41 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 09:13:00 EST</modifiedDate >
+		<dc:creator>Michael Amato</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764666&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1282">SJ</team>
+			<team id="1284">TB</team>
+			<team id="1285">TOR</team>
+			<team id="1287">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|san jose sharks ; tampa bay lightning ; toronto maple leafs ; washington capitals|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NHL Page Featured 2 Items</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-page-featured-2-items ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-page-featured-2-items/#comments ]]></comments>
+		<pubDate>Tue, 21 Oct 2025 18:16:33 EDT</pubDate>
+		<modifiedDate>Tue, 21 Oct 2025 18:31:47 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6436912&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6436912" /><newsItemLayout>two_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-3.jpg">
+<media:title>Untitled-3</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-3.jpg" length="3745" type="image/jpeg" />
+</media:content>		<title>Scout&#8217;s Analysis: Key takeaways from the CHL-USA Prospects Challenge</title>
+		<headline><![CDATA[Scout's Analysis: Key takeaways from the CHL-USA Prospects Challenge]]></headline>
+		<collectionId>6436912</collectionId>
+		<newsItemLayout>two_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/scouts-analysis-key-takeaways-from-the-chl-usa-prospects-challenge/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/scouts-analysis-key-takeaways-from-the-chl-usa-prospects-challenge//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 14:24:03 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 14:24:04 EST</modifiedDate >
+		<dc:creator>Jason Bukala</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764906&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1289" url="https://www.sportsnet.ca/hockey/juniors/">Jr Hockey</league>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|jr hockey ; nhl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hensler.jpg">
+<media:title>hensler</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hensler.jpg" length="2927" type="image/jpeg" />
+</media:content>		<title>Prospects Report: Why Senators pick Hensler feels like &#8216;a kid again&#8217; at Wisconsin</title>
+		<headline><![CDATA[Why Sens pick Logan Hensler feels like 'a kid again']]></headline>
+		<collectionId>6436912</collectionId>
+		<newsItemLayout>two_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/prospects-report-why-senators-pick-hensler-feels-like-a-kid-again-at-wisconsin/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/prospects-report-why-senators-pick-hensler-feels-like-a-kid-again-at-wisconsin//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 08:51:08 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 09:05:51 EST</modifiedDate >
+		<dc:creator>Mike Koreen</dc:creator>
+		<category><![CDATA[NCAA Hockey]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762482&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1289" url="https://www.sportsnet.ca/hockey/juniors/">Jr Hockey</league>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1278">OTT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|jr hockey ; nhl|sports|ottawa senators|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NHL Headlines</title>
+		<headline><![CDATA[Headlines ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-headlines-3 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-headlines-3/#comments ]]></comments>
+		<pubDate>Tue, 23 Jun 2026 16:11:36 EDT</pubDate>
+		<modifiedDate>Tue, 23 Jun 2026 16:11:48 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6648603&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6648603" /><newsItemLayout>headlines_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-4.jpg">
+<media:title>sharks</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-10-4.jpg" length="4144" type="image/jpeg" />
+</media:content>		<title>Marchment scores twice to help Sharks beat Islanders</title>
+		<headline><![CDATA[Marchment scores twice, Sharks beat Isles]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/marchment-scores-twice-to-help-sharks-beat-islanders/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/marchment-scores-twice-to-help-sharks-beat-islanders//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 21:52:47 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 21:57:27 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765348&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1276">NYI</team>
+			<team id="1282">SJ</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|new york islanders ; san jose sharks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Chicago-Blackhawks-defenseman-Kevin-Korchinski.jpg">
+<media:credit>Erin Hooley/AP</media:credit>
+<media:title>Chicago Blackhawks defenseman Kevin Korchinski</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Chicago-Blackhawks-defenseman-Kevin-Korchinski.jpg" length="3793" type="image/jpeg" />
+</media:content>		<title>Blackhawks&#8217; Korchinski injured on big hit vs. Blues</title>
+		<headline><![CDATA[Blackhawks' Korchinski injured vs. Blues]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/blackhawks-korchinski-injured-on-big-hit-vs-blues/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/blackhawks-korchinski-injured-on-big-hit-vs-blues//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 22:23:47 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 23:04:04 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[Game coverage - story]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765384&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1264">CHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|chicago blackhawks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2022/10/sabres-samuelsson.jpg">
+<media:title>sabres-samuelsson</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2022/10/sabres-samuelsson.jpg" length="" type="image/jpeg" />
+</media:content>		<title>Sabres&#8217; Samuelsson out at least a month with lower-body injury</title>
+		<headline><![CDATA[Sabres' Samuelsson out at least a month ]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/sabres-samuelsson-out-at-least-a-month-with-lower-body-injury/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/sabres-samuelsson-out-at-least-a-month-with-lower-body-injury//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 20:51:41 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 20:51:48 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765330&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1261">BUF</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|buffalo sabres|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2024/04/CP169284404.jpg">
+<media:credit>(Mark Zaleski/AP)</media:credit>
+<media:title>CP169284404</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2024/04/CP169284404.jpg" length="4058" type="image/jpeg" />
+</media:content>		<title>Jets acquire Lyubushkin from Predators for Niederreiter</title>
+		<headline><![CDATA[Jets acquire Lyubushkin from Predators]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/jets-acquire-lyubushkin-from-predators-for-niederreiter/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/jets-acquire-lyubushkin-from-predators-for-niederreiter//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 18:17:11 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 18:26:26 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765274&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1275">NSH</team>
+			<team id="1288">WPG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|nashville predators ; winnipeg jets|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Simon-Edvinsson.jpg">
+<media:title>Simon Edvinsson</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Simon-Edvinsson.jpg" length="5140" type="image/jpeg" />
+</media:content>		<title>Red Wings GM Horcoff on Edvinsson&#8217;s future: &#8216;We have 12 months to change his mind&#8217;</title>
+		<headline><![CDATA[Horcoff talks next steps for Edvinsson]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/red-wings-gm-horcoff-on-edvinssons-future-we-have-12-months-to-change-his-mind/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/red-wings-gm-horcoff-on-edvinssons-future-we-have-12-months-to-change-his-mind//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 11:52:41 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:03:33 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764911&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Toronto-Maple-Leafs-Gavin-McKenna.jpg">
+<media:credit>Sammy Kogan/CP</media:credit>
+<media:title>Toronto Maple Leafs&#8217; Gavin McKenna</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Toronto-Maple-Leafs-Gavin-McKenna.jpg" length="3410" type="image/jpeg" />
+</media:content>		<title>Maple Leafs&#8217; Gavin McKenna absent from practice</title>
+		<headline><![CDATA[Maple Leafs' McKenna absent from practice]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-gavin-mckenna-absent-from-practice/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-gavin-mckenna-absent-from-practice//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:11:28 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:14:15 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764958&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/05/WP-photo-template.jpg">
+<media:credit>Barry McCluskey/Toronto Marlies</media:credit>
+<media:title>Danford Marlies</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/05/WP-photo-template.jpg" length="4011" type="image/jpeg" />
+</media:content>		<title>Marlies&#8217; Danford returns to lineup after missing a month due to injury</title>
+		<headline><![CDATA[Danford returns to Marlies lineup ]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/ahl/article/marlies-danford-returns-to-lineup-after-missing-a-month-due-to-injury/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/ahl/article/marlies-danford-returns-to-lineup-after-missing-a-month-due-to-injury//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 19:25:33 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:31:35 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765293&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+			<team id="1341">Toronto Marlies</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs ; toronto marlies|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/05/tarasenko.jpg">
+<media:title>tarasenko</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/05/tarasenko.jpg" length="3351" type="image/jpeg" />
+</media:content>		<title>Vladimir Tarasenko joins Rangers on one-year deal</title>
+		<headline><![CDATA[Tarasenko joins Rangers on one-year deal]]></headline>
+		<collectionId>6648603</collectionId>
+		<newsItemLayout>headlines</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/vladimir-tarasenko-joins-rangers-on-one-year-deal/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/vladimir-tarasenko-joins-rangers-on-one-year-deal//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:38:59 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:39:06 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765237&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1277">NYR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|new york rangers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>NHL Top Videos</title>
+		<headline><![CDATA[Top Videos ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-top-videos ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=nhl-top-videos/#comments ]]></comments>
+		<pubDate>Tue, 23 Jun 2026 16:10:56 EDT</pubDate>
+		<modifiedDate>Tue, 23 Jun 2026 16:10:56 EDT</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6648604&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6648604" /><newsItemLayout>carousel_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409297867112.jpg">
+<media:title>17964394296765363</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409297867112.jpg" length="2685" type="image/jpeg" />
+</media:content>		<title>Canucks&#8217; Rossi taps home go-ahead goal against Sabres</title>
+		<headline><![CDATA[Canucks' Rossi taps home go-ahead goal against Sabres]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/canucks-rossi-taps-home-go-ahead-goal-against-sabres/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/canucks-rossi-taps-home-go-ahead-goal-against-sabres//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 22:04:40 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 22:04:40 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765363&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1261">BUF</team>
+			<team id="1286">VAN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|buffalo sabres ; vancouver canucks|na ]]>		</contentTags>
+<type>video</type><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13721"><![CDATA[ NHL Top Plays ]]></strip><strip catid="13545"><![CDATA[ Top Plays ]]></strip><strip catid="13403"><![CDATA[ Vancouver Canucks ]]></strip><brightcove id="6409297867112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/21d4093c-0298-41fc-9e08-3afadcec9054/c80531ed-14ed-4429-94f1-ff1b772ad8bc/160x90/match/image.jpg</image><authors><author id="839">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409297268112.jpg">
+<media:title>17964388296765344</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409297268112.jpg" length="2865" type="image/jpeg" />
+</media:content>		<title>Canucks&#8217; Ohgren converts on Sabres turnover with lethal wrist shot</title>
+		<headline><![CDATA[Canucks' Ohgren converts on Sabres turnover with lethal wrist shot]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/canucks-ohgren-converts-on-sabres-turnover-with-lethal-wrist-shot/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/canucks-ohgren-converts-on-sabres-turnover-with-lethal-wrist-shot//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 21:48:14 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 21:48:14 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765344&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1261">BUF</team>
+			<team id="1286">VAN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|buffalo sabres ; vancouver canucks|na ]]>		</contentTags>
+<type>video</type><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13721"><![CDATA[ NHL Top Plays ]]></strip><strip catid="13545"><![CDATA[ Top Plays ]]></strip><strip catid="13403"><![CDATA[ Vancouver Canucks ]]></strip><brightcove id="6409297268112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/12afe464-68ab-4c80-897e-36bbf6a91875/5ac295fa-d8f7-49dc-b32a-d8f9df0b8d8c/160x90/match/image.jpg</image><authors><author id="794">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409295136112.jpg">
+<media:title>17964365486765336</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409295136112.jpg" length="3138" type="image/jpeg" />
+</media:content>		<title>Why has the NHL seen so many more fights than usual this year?</title>
+		<headline><![CDATA[Why has the NHL seen so many more fights than usual this year?]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/why-has-the-nhl-seen-so-many-more-fights-than-usual-this-year/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/why-has-the-nhl-seen-so-many-more-fights-than-usual-this-year//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 21:19:33 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 21:19:33 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765336&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|na|na ]]>		</contentTags>
+<type>video</type><strip catid="13411"><![CDATA[ Hockey Central ]]></strip><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><brightcove id="6409295136112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/b4f2cd9b-5939-4aa8-853d-a1a887ba1924/3dc4fcc4-ee68-4065-a1a6-5a3f48a9b9f5/160x90/match/image.jpg</image><authors><author id="858">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409279442112.jpg">
+<media:title>17964129086765091</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409279442112.jpg" length="3454" type="image/jpeg" />
+</media:content>		<title>Maple Leafs&#8217; Nylander on getting back on track, trade speculation</title>
+		<headline><![CDATA[Maple Leafs' Nylander on getting back on track, trade speculation]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/maple-leafs-nylander-on-getting-back-on-track-trade-speculation/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/maple-leafs-nylander-on-getting-back-on-track-trade-speculation//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 14:58:35 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 14:58:35 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765091&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13539"><![CDATA[ Leafs News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13401"><![CDATA[ Toronto Maple Leafs ]]></strip><brightcove id="6409279442112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/9dd73acb-4283-47d4-a3ad-0691994def4b/651addae-82ca-4fac-b314-a793f3039ddf/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409285857112.jpg">
+<media:title>17964221486765222</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409285857112.jpg" length="2515" type="image/jpeg" />
+</media:content>		<title>&#8216;Coming to be a pro&#8217;: Arniel on Jets&#8217; prospects added to Team Sweden</title>
+		<headline><![CDATA['Coming to be a pro': Arniel on Jets' prospects added to Team Sweden]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/coming-to-be-a-pro-arniel-on-jets-prospects-added-to-team-sweden/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/coming-to-be-a-pro-arniel-on-jets-prospects-added-to-team-sweden//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:11:30 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:11:30 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765222&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1288">WPG</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|winnipeg jets|na ]]>		</contentTags>
+<type>video</type><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13407"><![CDATA[ Winnipeg Jets ]]></strip><brightcove id="6409285857112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/dda74981-11de-43e1-a54e-45f81013e0ee/48701762-d38b-43f8-807e-956b5bef02b9/160x90/match/image.jpg</image><authors><author id="859">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409283787112.jpg">
+<media:title>17964196286765177</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409283787112.jpg" length="2128" type="image/jpeg" />
+</media:content>		<title>Huska on Flames rewarding both Kerins and Nylander with AHL call-ups</title>
+		<headline><![CDATA[Huska on Flames rewarding both Kerins and Nylander with AHL call-ups]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/huska-on-flames-rewarding-both-kerins-and-nylander-with-ahl-call-ups/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/huska-on-flames-rewarding-both-kerins-and-nylander-with-ahl-call-ups//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 16:27:56 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:29:34 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765177&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1263">CGY</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|calgary flames|na ]]>		</contentTags>
+<type>video</type><strip catid="13391"><![CDATA[ Calgary Flames ]]></strip><strip catid="13457"><![CDATA[ Flames News ]]></strip><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><brightcove id="6409283787112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/85d0a1ab-e683-4cf1-bb4f-0f235986b013/4bb25a8c-a1c0-47ea-b49c-ad1e8d7d97fd/160x90/match/image.jpg</image><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Screenshot-2026-12-04-at-3.40.04-PM.jpg">
+<media:title>Screenshot 2026-12-04 at 3.40.04 PM</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Screenshot-2026-12-04-at-3.40.04-PM.jpg" length="2490" type="image/jpeg" />
+</media:content>		<title>&#8216;He brings a lot to our group&#8217;: Babcock on Andersen nearing return</title>
+		<headline><![CDATA[ 'He brings a lot to our group': Babcock on Andersen nearing return]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/he-brings-a-lot-to-our-group-babcock-on-andersen-nearing-return/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/he-brings-a-lot-to-our-group-babcock-on-andersen-nearing-return//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 15:28:27 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 15:44:41 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765135&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|edmonton oilers|na ]]>		</contentTags>
+<type>video</type><strip catid="13671"><![CDATA[ Edmonton Oilers ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><brightcove id="6409281959112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/9c684032-16ce-4af6-84a8-a9f10a41faa0/0d958d57-678b-46e4-8b95-350c2b746632/160x90/match/image.jpg</image><authors><author id="859">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409279870112.jpg">
+<media:title>17964141086765103</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409279870112.jpg" length="3728" type="image/jpeg" />
+</media:content>		<title>Maple Leafs&#8217; Tavares, Raddysh on talks with Nylander</title>
+		<headline><![CDATA[Maple Leafs' Tavares, Raddysh on talks with Nylander]]></headline>
+		<collectionId>6648604</collectionId>
+		<newsItemLayout>carousel</newsItemLayout>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/maple-leafs-tavares-raddysh-on-talks-with-nylander/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/maple-leafs-tavares-raddysh-on-talks-with-nylander//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 15:02:01 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 15:02:01 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765103&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13539"><![CDATA[ Leafs News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13401"><![CDATA[ Toronto Maple Leafs ]]></strip><brightcove id="6409279870112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/9ec6fe70-d0a3-4271-b253-c5dd085087be/4eb876ce-2d9b-402a-9023-ac52e5721713/160x90/match/image.jpg</image><authors><author id="844">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+		<title>Red Wings Match Offer Sheet (NHL Page, Dec. 4)</title>
+		<headline><![CDATA[Red Wings Match Offer Sheet ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=red-wings-match-offer-sheet-nhl-page-dec-4 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=red-wings-match-offer-sheet-nhl-page-dec-4/#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 16:25:31 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:25:31 EST</modifiedDate >
+		<dc:creator>Josh Beneteau</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6765173&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6765173" /><newsItemLayout>four_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/edvinsson2.jpg">
+<media:title>edvinsson2</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/edvinsson2.jpg" length="3274" type="image/jpeg" />
+</media:content>		<title>‘There is definite value’: Friedman on Red Wings matching offer so early</title>
+		<headline><![CDATA[‘There is definite value’: Friedman on Red Wings matching offer so early]]></headline>
+		<collectionId>6765173</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel><![CDATA[]]></imageLabel>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/there-is-definite-value-friedman-on-red-wings-matching-offer-so-early/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/there-is-definite-value-friedman-on-red-wings-matching-offer-so-early//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:57:58 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:57:58 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6765023&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+			<team id="19548">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings ; seattle kraken|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13607"><![CDATA[ Our Shows ]]></strip><strip catid="21371"><![CDATA[ The FAN Hockey Show ]]></strip><strip catid="13561"><![CDATA[ Top Videos ]]></strip><brightcove id="6409273957112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/8dc8c43c-7a81-4fe5-92ef-f5274d48ac69/98ee08a9-a835-4c3d-bb94-3236a678406e/160x90/match/image.jpg</image><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409272032112.jpg">
+<media:title>17964031946764950</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409272032112.jpg" length="3707" type="image/jpeg" />
+</media:content>		<title>Red Wings&#8217; Horcoff talks timeline for Simon Edvinsson&#8217;s first game back</title>
+		<headline><![CDATA[Red Wings' Horcoff talks timeline for Simon Edvinsson's first game back]]></headline>
+		<collectionId>6765173</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/red-wings-horcoff-talks-timeline-for-simon-edvinssons-first-game-back/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/red-wings-horcoff-talks-timeline-for-simon-edvinssons-first-game-back//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 11:59:07 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:12:07 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764950&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13561"><![CDATA[ Top Videos ]]></strip><brightcove id="6409272032112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/68313ebd-6b15-46e3-9807-bed455d9b3b0/8d192083-dcd9-4b86-90fd-cf35c380118b/160x90/match/image.jpg</image><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/horcoff-screen.jpg">
+<media:title>horcoff-screen</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/horcoff-screen.jpg" length="2722" type="image/jpeg" />
+</media:content>		<title>‘Was an easy match’: Horcoff lays out process that lead to Edvinsson signing</title>
+		<headline><![CDATA[‘Was an easy match’: Horcoff lays out process that led to Edvinsson signing]]></headline>
+		<collectionId>6765173</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/was-an-easy-match-horcoff-lays-out-process-that-lead-to-edvinsson-signing/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/was-an-easy-match-horcoff-lays-out-process-that-lead-to-edvinsson-signing//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 11:57:53 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 12:12:58 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764948&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13561"><![CDATA[ Top Videos ]]></strip><brightcove id="6409272033112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/jit/1704050871/0405b3e1-a9f6-49bb-ab64-2d333df7bdec/main/160x90/1m21s362ms/match/image.jpg</image><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409254786112.jpg">
+<media:title>17963659876764789</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409254786112.jpg" length="3538" type="image/jpeg" />
+</media:content>		<title>‘We’ll address it when he gets here’: Red Wings on Edvinsson&#8217;s return</title>
+		<headline><![CDATA[‘We’ll address it when he gets here’: Red Wings on Edvinsson's return]]></headline>
+		<collectionId>6765173</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/well-address-it-when-he-gets-here-red-wings-on-edvinssons-return/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/well-address-it-when-he-gets-here-red-wings-on-edvinssons-return//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 01:34:17 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 01:34:17 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764789&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings|na ]]>		</contentTags>
+<type>video</type><strip catid="13443"><![CDATA[ Hockey News ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><brightcove id="6409254786112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/7fc2b12a-e4f2-4332-9c85-a008c7d2d1f4/43d3e7c3-f5f2-4b0f-b01c-244c60e2a6ab/160x90/match/image.jpg</image><authors><author id="105">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409254272112.jpg">
+<media:title>17963643086764759</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409254272112.jpg" length="3201" type="image/jpeg" />
+</media:content>		<title>Gotta See It: Wild&#8217;s Wallstedt scores goalie goal vs. Kings</title>
+		<headline><![CDATA[Gotta See It: Wild's Wallstedt scores goalie goal vs. Kings]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/gotta-see-it-wilds-wallstedt-scores-empty-netter-late-in-third/ ]]></link>
+		<newsItemLayout>full_width</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/gotta-see-it-wilds-wallstedt-scores-empty-netter-late-in-third//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 01:06:42 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 01:35:52 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<category><![CDATA[NHLGottaseeit]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764759&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1271">LA</team>
+			<team id="1272">MIN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|los angeles kings ; minnesota wild|na ]]>		</contentTags>
+<type>video</type><strip catid="20170"><![CDATA[ Gotta See It ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13721"><![CDATA[ NHL Top Plays ]]></strip><brightcove id="6409254272112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/bb6e0228-ba54-4722-b8dd-2754c9731505/2665c8a0-416c-4e9a-b3c6-96115be603fa/160x90/match/image.jpg</image><tags><tag>NHLGottaseeit</tag></tags><authors><author id="848">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/04/hyman.jpg">
+<media:credit>Jason Franson/CP</media:credit>
+<media:title>hyman</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/04/hyman.jpg" length="3607" type="image/jpeg" />
+</media:content>		<title>Oilers&#8217; Zach Hyman will not travel with team on road trip</title>
+		<headline><![CDATA[Oilers' Hyman will not go on road trip]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-zach-hyman-will-not-travel-with-team-on-road-trip/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-zach-hyman-will-not-travel-with-team-on-road-trip//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 15:06:16 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 15:07:16 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765098&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|edmonton oilers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/07/andersen.jpg">
+<media:title>Frederik Andersen</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/07/andersen.jpg" length="4992" type="image/jpeg" />
+</media:content>		<title>Oilers goalie Frederik Andersen returns to practice</title>
+		<headline><![CDATA[Oilers' Andersen returns to practice]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-goalie-frederik-andersen-returns-to-practice/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/oilers-goalie-frederik-andersen-returns-to-practice//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 15:55:55 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 15:57:53 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765143&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|edmonton oilers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Minnesota-Wild-goaltender-Jesper-Wallstedt.jpg">
+<media:credit>William Liang/AP</media:credit>
+<media:title>Minnesota Wild goaltender Jesper Wallstedt</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Minnesota-Wild-goaltender-Jesper-Wallstedt.jpg" length="4584" type="image/jpeg" />
+</media:content>		<title>Jesper Wallstedt scores goalie goal as Wild beat Kings</title>
+		<headline><![CDATA[Wild's Wallstedt scores goalie goal in win]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/jesper-wallstedt-scores-goalie-goal-as-wild-beat-kings/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/jesper-wallstedt-scores-goalie-goal-as-wild-beat-kings//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 01:28:56 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 08:29:58 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764778&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1202" url="https://www.sportsnet.ca/football/">Football</sport>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1271">LA</team>
+			<team id="1272">MIN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|football ; hockey|nhl|sports|los angeles kings ; minnesota wild|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/david-pastrnak.jpg">
+<media:credit>Jeff Roberson/AP</media:credit>
+<media:title>david-pastrnak</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/david-pastrnak.jpg" length="4433" type="image/jpeg" />
+</media:content>		<title>Bruins&#8217; David Pastrnak could return to lineup Saturday</title>
+		<headline><![CDATA[Bruins' Pastrnak could return Saturday]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/bruins-david-pastrnak-could-return-to-lineup-saturday/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/bruins-david-pastrnak-could-return-to-lineup-saturday//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 14:18:02 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 14:18:27 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765063&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1260">BOS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|boston bruins|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-12-1.jpg">
+<media:title>Rory Kerins</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-12-1.jpg" length="3874" type="image/jpeg" />
+</media:content>		<title>Flames recall Rory Kerins, Alex Nylander from AHL</title>
+		<headline><![CDATA[Flames recall Kerins, Nylander from AHL]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/flames-recall-rory-kerins-alex-nylander-from-ahl/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/flames-recall-rory-kerins-alex-nylander-from-ahl//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 12:16:23 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:30:33 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764929&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1263">CGY</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|calgary flames|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Detroit-Red-Wings-Simon-Edvinsson.jpg">
+<media:credit>Karl DeBlaker/AP</media:credit>
+<media:title>Detroit Red Wings&#8217; Simon Edvinsson</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Detroit-Red-Wings-Simon-Edvinsson.jpg" length="4171" type="image/jpeg" />
+</media:content>		<title>What NHL can learn from Edvinsson offer sheet as Red Wings match</title>
+		<headline><![CDATA[What NHL can learn from Edvinsson offer sheet as Red Wings match]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/what-nhl-can-learn-from-edvinsson-offer-sheet-as-red-wings-match/ ]]></link>
+		<newsItemLayout>full_width</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/what-nhl-can-learn-from-edvinsson-offer-sheet-as-red-wings-match//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 20:41:35 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 09:43:57 EST</modifiedDate >
+		<dc:creator>Frank Seravalli</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764456&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+			<team id="19548">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings ; seattle kraken|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2023/03/Arizona-Coyotes-arena.jpg">
+<media:credit>Ross D. Franklin/AP</media:credit>
+<media:title>Arizona Coyotes arena</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2023/03/Arizona-Coyotes-arena.jpg" length="3456" type="image/jpeg" />
+</media:content>		<title>Parents of Arizona State hockey player who collapsed intend to sue university</title>
+		<headline><![CDATA[Parents of ASU player who collapsed to sue]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/juniors/article/parents-of-arizona-state-hockey-player-who-collapsed-intend-to-sue-university/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/juniors/article/parents-of-arizona-state-hockey-player-who-collapsed-intend-to-sue-university//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 17:54:41 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 17:54:48 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765263&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1289" url="https://www.sportsnet.ca/hockey/juniors/">Jr Hockey</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|jr hockey|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384548.jpg">
+<media:credit>(Frank Gunn/CP)</media:credit>
+<media:title>CP177384548</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384548.jpg" length="5382" type="image/jpeg" />
+</media:content>		<title>Maple Leafs&#8217; McKenna, Marchenko show promising chemistry</title>
+		<headline><![CDATA[Maple Leafs' McKenna, Marchenko show promising chemistry]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-mckenna-marchenko-show-promising-chemistry/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/maple-leafs-mckenna-marchenko-show-promising-chemistry//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 00:19:42 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 00:22:38 EST</modifiedDate >
+		<dc:creator>Sonny Sachdeva</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764706&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Montreal-Canadiens-head-coach-Martin-St.-Louis.jpg">
+<media:credit>Christinne Muschi/CP</media:credit>
+<media:title>Montreal Canadiens head coach Martin St. Louis</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Montreal-Canadiens-head-coach-Martin-St.-Louis.jpg" length="5102" type="image/jpeg" />
+</media:content>		<title>Canadiens lean on St. Louis&#8217; experience as scoring woes mount</title>
+		<headline><![CDATA[Canadiens lean on St. Louis amid slump]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/canadiens-lean-on-st-louis-experience-as-scoring-woes-mount/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/canadiens-lean-on-st-louis-experience-as-scoring-woes-mount//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 16:21:46 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 16:21:48 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6765161&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1273">MON</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|montreal canadiens|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/bouchard.jpg">
+<media:title>bouchard</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/bouchard.jpg" length="4987" type="image/jpeg" />
+</media:content>		<title>NHL Power Rankings: Each team&#8217;s top minute-munchers </title>
+		<headline><![CDATA[Power Rankings: Each team's top minute-munchers]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/nhl-power-rankings-each-teams-top-minute-munchers/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/nhl-power-rankings-each-teams-top-minute-munchers//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 11:30:29 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 11:32:25 EST</modifiedDate >
+		<dc:creator>Emily Sadler</dc:creator>
+		<category><![CDATA[List]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764082&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384643.jpg">
+<media:title>HKN NHL Devils Senators 20261203</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177384643.jpg" length="7243" type="image/jpeg" />
+</media:content>		<title>Jack Hughes and Arseny Gritsyuk lead Devils past Senators</title>
+		<headline><![CDATA[Sens fans boo Hellebuyck in loss to Devils]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/jack-hughes-and-arseny-gritsyuk-lead-devils-past-senators/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/jack-hughes-and-arseny-gritsyuk-lead-devils-past-senators//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 21:56:52 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 08:26:49 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764549&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1274">NJ</team>
+			<team id="1278">OTT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|new jersey devils ; ottawa senators|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409247166112.jpg">
+<media:title>17963547086764594</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/6409247166112.jpg" length="2831" type="image/jpeg" />
+</media:content>		<title>Oilers&#8217; McDavid shows off speed to score slick goal</title>
+		<headline><![CDATA[Oilers' McDavid shows off speed to score slick goal]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/video/oilers-mcdavid-shows-off-speed-to-score-slick-goal/ ]]></link>
+		<newsItemLayout>full_width</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/video/oilers-mcdavid-shows-off-speed-to-score-slick-goal//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 22:27:44 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 22:27:44 EST</modifiedDate >
+		<dc:creator>Sportsnet Video</dc:creator>
+		<category><![CDATA[Top Videos]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=bc-video&#038;p=6764594&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+			<team id="1287">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|edmonton oilers ; washington capitals|na ]]>		</contentTags>
+<type>video</type><strip catid="13671"><![CDATA[ Edmonton Oilers ]]></strip><strip catid="13373"><![CDATA[ NHL ]]></strip><strip catid="13721"><![CDATA[ NHL Top Plays ]]></strip><strip catid="13469"><![CDATA[ Top Plays ]]></strip><strip catid="13561"><![CDATA[ Top Videos ]]></strip><brightcove id="6409247166112"/><image>https://cf-images.us-east-1.prod.boltdns.net/v1/static/1704050871/041e62e4-fc67-4182-a1e7-c781a01e9704/953b8384-a6c6-4b03-975a-ad24c1cf7780/160x90/match/image.jpg</image><tags><tag>Top Videos</tag></tags><authors><author id="697">Sportsnet Video</author></authors>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>bc-video</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Detroit-Red-Wings-defenseman-Simon-Edvinsson-77-is-congratulated-by-teammates.jpg">
+<media:credit>Adam Hunger/AP</media:credit>
+<media:title>Detroit Red Wings defenseman Simon Edvinsson (77) is congratulated by teammates</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Detroit-Red-Wings-defenseman-Simon-Edvinsson-77-is-congratulated-by-teammates.jpg" length="4226" type="image/jpeg" />
+</media:content>		<title>Red Wings players react to Edvinsson&#8217;s offer sheet being matched</title>
+		<headline><![CDATA[Wings players react to Edvinsson's return]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/red-wings-players-react-to-edvinssons-offer-sheet-being-matched/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/red-wings-players-react-to-edvinssons-offer-sheet-being-matched//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 22:26:57 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 02:05:30 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[Game coverage - story]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764560&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1268">DET</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|detroit red wings|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hensler.jpg">
+<media:title>hensler</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/hensler.jpg" length="2927" type="image/jpeg" />
+</media:content>		<title>Prospects Report: Why Senators pick Hensler feels like &#8216;a kid again&#8217; at Wisconsin</title>
+		<headline><![CDATA[Why Sens pick Logan Hensler feels like 'a kid again']]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/prospects-report-why-senators-pick-hensler-feels-like-a-kid-again-at-wisconsin/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/prospects-report-why-senators-pick-hensler-feels-like-a-kid-again-at-wisconsin//#comments ]]></comments>
+		<pubDate>Fri, 04 Dec 2026 08:51:08 EST</pubDate>
+		<modifiedDate>Fri, 04 Dec 2026 09:05:51 EST</modifiedDate >
+		<dc:creator>Mike Koreen</dc:creator>
+		<category><![CDATA[NCAA Hockey]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6762482&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1289" url="https://www.sportsnet.ca/hockey/juniors/">Jr Hockey</league>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1278">OTT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|jr hockey ; nhl|sports|ottawa senators|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Untitled-design-52.jpg">
+<media:title>Macklin Celebrini</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/Untitled-design-52.jpg" length="7191" type="image/jpeg" />
+</media:content>		<title>Macklin Celebrini is considered Crosby 2.0. Here&#8217;s one major reason why</title>
+		<headline><![CDATA[Why Macklin Celebrini is considered Crosby 2.0]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/macklin-celebrini-is-considered-crosby-2-0-heres-one-major-reason-why/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/macklin-celebrini-is-considered-crosby-2-0-heres-one-major-reason-why//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 09:32:22 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 09:33:04 EST</modifiedDate >
+		<dc:creator>John Matisz</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763555&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|na|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/michkov.jpg">
+<media:title>michkov</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/michkov.jpg" length="4171" type="image/jpeg" />
+</media:content>		<title>How Michkov&#8217;s clear talent further complicates Flyers&#8217; situation</title>
+		<headline><![CDATA[How Michkov's clear talent further complicates Flyers' situation]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/how-michkovs-clear-talent-further-complicates-flyers-situation/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/how-michkovs-clear-talent-further-complicates-flyers-situation//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 12:02:55 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 13:34:39 EST</modifiedDate >
+		<dc:creator>Adam Vingan</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764133&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1279">PHI</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|philadelphia flyers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/elias-pettersson.jpg">
+<media:title>elias pettersson</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/elias-pettersson.jpg" length="4591" type="image/jpeg" />
+</media:content>		<title>Canucks&#8217; injury issues continue as Pettersson, Chytil, Buium remain out</title>
+		<headline><![CDATA[Canucks provide updates on injured players]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/canucks-injury-issues-continue-as-pettersson-chytil-buium-remain-out/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/canucks-injury-issues-continue-as-pettersson-chytil-buium-remain-out//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 14:31:57 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 16:31:35 EST</modifiedDate >
+		<dc:creator>Iain MacIntyre</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764225&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1286">VAN</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|vancouver canucks|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-15.jpg">
+<media:title>Sam O&#8217;Reilly</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Sportsnet-frame-15.jpg" length="4514" type="image/jpeg" />
+</media:content>		<title>Canadiens&#8217; Xhekaj fined for hit to Lightning&#8217;s O&#8217;Reilly</title>
+		<headline><![CDATA[Habs' Xhekaj fined for hit on O'Reilly]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/canadiens-xhekaj-fined-for-hit-to-lightnings-oreilly/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/canadiens-xhekaj-fined-for-hit-to-lightnings-oreilly//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 11:44:26 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 15:42:16 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764090&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1273">MON</team>
+			<team id="1284">TB</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|montreal canadiens ; tampa bay lightning|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177026301.jpg">
+<media:credit>(Gene J. Puskar/AP)</media:credit>
+<media:title>CP177026301</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/CP177026301.jpg" length="5209" type="image/jpeg" />
+</media:content>		<title>Penguins&#8217; Crosby, Malkin and Letang tie record for most games played by trio</title>
+		<headline><![CDATA[Penguins' star trio ties NHL record]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/penguins-crosby-malkin-and-letang-tie-record-for-most-games-played-by-trio/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/penguins-crosby-malkin-and-letang-tie-record-for-most-games-played-by-trio//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 20:28:09 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 23:15:21 EST</modifiedDate >
+		<dc:creator>Associated Press</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763733&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1281">PIT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|pittsburgh penguins|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/11/catton.jpg">
+<media:title>catton</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/11/catton.jpg" length="4688" type="image/jpeg" />
+</media:content>		<title>Kraken&#8217;s Berkly Catton out at least five months</title>
+		<headline><![CDATA[Kraken's Catton out at least five months]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/krakens-berkly-catton-out-at-least-five-months/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/krakens-berkly-catton-out-at-least-five-months//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 14:03:32 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 14:03:39 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763497&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="19548">SEA</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|seattle kraken|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Washington-Capitals-left-wing-Alex-Ovechkin.jpg">
+<media:credit>Nick Wass/AP</media:credit>
+<media:title>Washington Capitals left wing Alex Ovechkin</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Washington-Capitals-left-wing-Alex-Ovechkin.jpg" length="3376" type="image/jpeg" />
+</media:content>		<title>Capitals&#8217; Alex Ovechkin opens farewell tour of Western Canada against Oilers</title>
+		<headline><![CDATA[Ovechkin makes final trip to Western Canada]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/capitals-alex-ovechkin-opens-farewell-tour-of-western-canada-against-oilers/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/capitals-alex-ovechkin-opens-farewell-tour-of-western-canada-against-oilers//#comments ]]></comments>
+		<pubDate>Thu, 03 Dec 2026 17:44:12 EST</pubDate>
+		<modifiedDate>Thu, 03 Dec 2026 17:44:20 EST</modifiedDate >
+		<dc:creator>Canadian Press</dc:creator>
+		<category><![CDATA[Preview]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6764360&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1269">EDM</team>
+			<team id="1287">WAS</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|washington capitals ; edmonton oilers|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/hedman.jpg">
+<media:credit>Chris O'Meara/AP</media:credit>
+<media:title>hedman</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/hedman.jpg" length="7545" type="image/jpeg" />
+</media:content>		<title>Lightning place captain Victor Hedman on injured reserve</title>
+		<headline><![CDATA[Lightning place Victor Hedman on IR]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/lightning-place-captain-victor-hedman-on-injured-reserve/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/lightning-place-captain-victor-hedman-on-injured-reserve//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 11:28:41 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 13:06:19 EST</modifiedDate >
+		<dc:creator>Sportsnet Staff</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763360&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1284">TB</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|tampa bay lightning|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-49.jpg">
+<media:title>Sidney Crosby</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/12/Untitled-Design-49.jpg" length="3744" type="image/jpeg" />
+</media:content>		<title>Why difficult start to 2026-27 season means end of Penguins era</title>
+		<headline><![CDATA[Why difficult start to season spells end of Penguins era]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/why-difficult-start-to-2026-27-season-means-end-of-penguins-era/ ]]></link>
+		<newsItemLayout>feed_column</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/why-difficult-start-to-2026-27-season-means-end-of-penguins-era//#comments ]]></comments>
+		<pubDate>Wed, 02 Dec 2026 11:54:17 EST</pubDate>
+		<modifiedDate>Wed, 02 Dec 2026 12:00:13 EST</modifiedDate >
+		<dc:creator>Sonny Sachdeva</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6763376&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1281">PIT</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|pittsburgh penguins|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	<item  importance="normal">
+
+<media:content medium="image" width="600" height="338" url="https://www.sportsnet.ca/wp-content/uploads/2026/10/McKenna.jpg">
+<media:credit>Nathan Denette/CP</media:credit>
+<media:title>McKenna</media:title>
+<enclosure url="https://www.sportsnet.ca/wp-content/uploads/2026/10/McKenna.jpg" length="4357" type="image/jpeg" />
+</media:content>		<title>Real Kyper vs. Bourne: Should McKenna be on Matthews&#8217; line for Maple Leafs?</title>
+		<headline><![CDATA[Real Kyper vs. Bourne: Should McKenna be on Matthews' line?]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/nhl/article/real-kyper-vs-bourne-should-mckenna-be-on-matthews-line-for-maple-leafs/ ]]></link>
+		<newsItemLayout>full_width</newsItemLayout>
+		<comments><![CDATA[ https://www.sportsnet.ca/nhl/article/real-kyper-vs-bourne-should-mckenna-be-on-matthews-line-for-maple-leafs//#comments ]]></comments>
+		<pubDate>Tue, 01 Dec 2026 13:53:05 EST</pubDate>
+		<modifiedDate>Tue, 01 Dec 2026 15:46:05 EST</modifiedDate >
+		<dc:creator>Justin Bourne</dc:creator>
+		<category><![CDATA[Analysis]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6761388&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1247" url="https://www.sportsnet.ca/hockey/">Hockey</sport>
+		</sports>
+		<leagues>
+			<league id="1248" url="https://www.sportsnet.ca/hockey/nhl/">NHL</league>
+		</leagues>
+		<teams>
+			<team id="1285">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|hockey|nhl|sports|toronto maple leafs|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	</channel>
+</rss>

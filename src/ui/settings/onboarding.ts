@@ -87,28 +87,38 @@ export function shouldShowOnboarding(loaded: boolean, onboardingComplete: boolea
   return loaded && !onboardingComplete;
 }
 
-/** What the reminders switch in setup says: reminders follow favourite teams, so it needs one first. */
-export function reminderHint(favoriteCount: number, permissionDenied: boolean): string {
+/**
+ * What the reminders switch in setup says: reminders follow favourite teams (their games) and favourite players
+ * (their tee times), so it needs one first.
+ */
+export function reminderHint(favoriteCount: number, permissionDenied: boolean, playerCount = 0): string {
   if (permissionDenied) return "Notifications are blocked. Allow them for Hat Trick in your phone's settings.";
-  if (favoriteCount === 0) return "Pick a favourite team first. Reminders are for their games.";
-  return favoriteCount === 1
-    ? "A notification before your team's games."
-    : `A notification before your ${favoriteCount} teams' games.`;
+  if (favoriteCount === 0 && playerCount === 0) return "Pick a favourite team first. Reminders are for their games.";
+  const players = playerCount === 1 ? "your player's tee times" : `your ${playerCount} players' tee times`;
+  if (favoriteCount === 0) return `A notification before ${players}.`;
+  const teams = favoriteCount === 1 ? "your team's games" : `your ${favoriteCount} teams' games`;
+  return playerCount === 0 ? `A notification before ${teams}.` : `A notification before ${teams} and ${players}.`;
 }
 
 /**
- * What the live scores switch in setup says: like reminders, it follows favourite teams. The spoiler shield (on the
- * same step) holds back scoring alerts, so with it on the hint says so, as Settings does.
+ * What the live scores switch in setup says: like reminders, it follows favourite teams and players. The spoiler
+ * shield (on the same step) holds back scoring alerts, so with it on the hint says so, as Settings does.
  */
 export function liveHint(
   favoriteCount: number,
   available: boolean,
   permissionDenied: boolean,
   spoilerShield = false,
+  playerCount = 0,
 ): string {
   if (!available) return "Available in the installed Android app (not in Expo Go).";
   if (permissionDenied) return "Notifications are blocked. Allow them for Hat Trick in your phone's settings.";
-  if (favoriteCount === 0) return "Pick a favourite team first. Live scores follow their games.";
+  if (favoriteCount === 0 && playerCount === 0) return "Pick a favourite team first. Live scores follow their games.";
+  if (favoriteCount === 0) {
+    return spoilerShield
+      ? "Your players' rounds in a notification, even with the app closed. No scores while the spoiler shield is on."
+      : "Your players' scores in a notification while they play, even with the app closed, and their finished rounds.";
+  }
   return spoilerShield
     ? "Their game in a notification, even with the app closed. No scores or scoring alerts while the spoiler shield is on."
     : "Their score in a notification during their games, even with the app closed, and scoring alerts.";
@@ -130,7 +140,7 @@ export function keptLeagues(favorites: readonly string[], followed: readonly Lea
 /** "Your NBA teams are kept, with their reminders and live scores." for Done, or nothing with none kept. */
 export function keptNote(leagues: readonly LeagueId[]): string | undefined {
   if (leagues.length === 0) return undefined;
-  return `Your ${leaguesSentence(leagues.map((l) => l.toUpperCase()))} teams are kept, with their reminders and live scores. Remove them in Settings › Favourite teams.`;
+  return `Your ${leaguesSentence(leagues.map((l) => l.toUpperCase()))} teams are kept, with their reminders and live scores. Remove them in Settings › Favourites.`;
 }
 
 export interface TeamGroup {

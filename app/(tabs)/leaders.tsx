@@ -8,6 +8,7 @@ import { Segmented } from "../../src/ui/components/Segmented";
 import { ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { TeamLogo } from "../../src/ui/components/TeamLogo";
+import { Flag } from "../../src/ui/components/Flag";
 import { statValue } from "../../src/ui/common/format";
 import {
   LEADERS_MAX,
@@ -15,6 +16,7 @@ import {
   leaderBarShare,
   leaderSectionKey,
   leaderValue,
+  leaderAffiliation,
   visibleLeaders,
 } from "../../src/ui/leaders/leaders";
 import { PlayerHeadshot } from "../../src/ui/components/PlayerHeadshot";
@@ -146,13 +148,13 @@ export default function LeadersScreen() {
                   onPress={open}
                   disabled={!opensPlayer}
                   accessibilityRole={opensPlayer ? "button" : undefined}
-                  accessibilityLabel={`${item.rank}. ${item.player.name}, ${item.team.abbrev}, ${value}${lead ? `. ${lead}` : ""}${opensPlayer ? ". Open player page" : ""}`}
+                  accessibilityLabel={`${item.rank}. ${item.player.name}, ${leaderAffiliation(item)}, ${value}${lead ? `. ${lead}` : ""}${opensPlayer ? ". Open player page" : ""}`}
                   style={[styles.hero, { backgroundColor: colors.card, borderBottomColor: colors.border }]}
                 >
                   <PlayerHeadshot player={item.player} size={56} />
                   <View style={styles.who}>
                     <Text style={[styles.heroTeam, { color: tint }]}>
-                      {item.rank === 1 ? "1st" : item.rank} · {item.team.abbrev}
+                      {[item.rank === 1 ? "1st" : item.rank, leaderAffiliation(item)].filter(Boolean).join(" · ")}
                     </Text>
                     <Text numberOfLines={1} style={[styles.heroName, { color: colors.text }]}>
                       {item.player.name}
@@ -169,16 +171,16 @@ export default function LeadersScreen() {
                 onPress={open}
                 disabled={!opensPlayer}
                 accessibilityRole={opensPlayer ? "button" : undefined}
-                accessibilityLabel={`${item.rank}. ${item.player.name}, ${item.team.abbrev}, ${value}${opensPlayer ? ". Open player page" : ""}`}
+                accessibilityLabel={`${item.rank}. ${item.player.name}, ${leaderAffiliation(item)}, ${value}${opensPlayer ? ". Open player page" : ""}`}
                 style={[styles.row, { backgroundColor: colors.card, borderBottomColor: colors.border }]}
               >
                 <Text style={[styles.rank, tabular, { color: colors.muted }]}>{item.rank}</Text>
-                <TeamLogo team={item.team} size={24} />
+                {item.team ? <TeamLogo team={item.team} size={24} /> : <Flag player={item.player} />}
                 <View style={styles.who}>
                   <View style={styles.nameLine}>
                     <Text numberOfLines={1} style={[styles.name, { color: colors.text }]}>
                       {item.player.name}
-                      <Text style={{ color: colors.muted, fontSize: 12 }}> {item.team.abbrev}</Text>
+                      <Text style={{ color: colors.muted, fontSize: 12 }}> {item.team?.abbrev ?? ""}</Text>
                     </Text>
                     <Text style={[styles.value, scoreFontSemiBold, { color: colors.text }]}>{value}</Text>
                   </View>

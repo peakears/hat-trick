@@ -171,6 +171,7 @@ const LEAGUE_TINTS: Record<string, { light: string; dark: string }> = {
   nhl: { light: "#0369a1", dark: "#7dd3fc" },
   nba: { light: "#b93d0b", dark: "#fb923c" },
   nfl: { light: "#166534", dark: "#4ade80" },
+  pga: { light: "#7e22ce", dark: "#c084fc" },
 };
 
 /** The leagues that have their own colour. */

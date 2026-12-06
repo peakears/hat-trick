@@ -1,15 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Game } from "../../domain";
+import type { Game, Tournament } from "../../domain";
 import { useSettings } from "../settings/settings-context";
 import {
   NO_REVEALS,
   isGameHidden,
+  isTournamentHidden,
   revealAllGames,
   revealGame,
   statusLabelFor,
+  tournamentRevealKey,
   type Reveals,
   type ShieldedGame,
 } from "./spoilers";
+import { playerKey } from "../player/favorite-players";
 
 interface SpoilerContextValue {
   /** The Settings switch. */
@@ -22,6 +25,9 @@ interface SpoilerContextValue {
   allRevealed: boolean;
   reveal: (gameId: string) => void;
   revealAll: () => void;
+  /** True while this tournament's leaderboard (positions, scores) should be hidden. */
+  isTournamentHidden: (tournament: Pick<Tournament, "id" | "status" | "league" | "leaderboard">) => boolean;
+  revealTournament: (tournamentId: string) => void;
 }
 
 const SpoilerContext = createContext<SpoilerContextValue | null>(null);
@@ -32,6 +38,10 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
   const enabled = settings.spoilerShield;
   // Only the favourites' games, when the shield covers just them; undefined covers every game.
   const only = settings.spoilerScope === "favorites" ? settings.favoriteTeams : undefined;
+  const onlyPlayers = useMemo(
+    () => (settings.spoilerScope === "favorites" ? settings.favoritePlayers.map(playerKey) : undefined),
+    [settings.spoilerScope, settings.favoritePlayers],
+  );
   const [reveals, setReveals] = useState<Reveals>(NO_REVEALS);
 
   // Turning the shield on (again) starts from everything hidden.
@@ -42,6 +52,11 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
   const isHidden = useCallback(
     (game: ShieldedGame) => isGameHidden(game, enabled, reveals, only),
     [enabled, reveals, only],
+  );
+  const tournamentHidden = useCallback(
+    (t: Pick<Tournament, "id" | "status" | "league" | "leaderboard">) =>
+      isTournamentHidden(t, enabled, reveals, onlyPlayers),
+    [enabled, reveals, onlyPlayers],
   );
   const statusLabel = useCallback(
     (game: Game) => statusLabelFor(game, isGameHidden(game, enabled, reveals, only)),
@@ -56,8 +71,10 @@ export function SpoilerProvider({ children }: { children: ReactNode }) {
       allRevealed: reveals.all,
       reveal: (gameId) => setReveals((r) => revealGame(r, gameId)),
       revealAll: () => setReveals((r) => revealAllGames(r)),
+      isTournamentHidden: tournamentHidden,
+      revealTournament: (id) => setReveals((r) => revealGame(r, tournamentRevealKey(id))),
     }),
-    [enabled, reveals, isHidden, statusLabel],
+    [enabled, reveals, isHidden, statusLabel, tournamentHidden],
   );
   return <SpoilerContext.Provider value={value}>{children}</SpoilerContext.Provider>;
 }

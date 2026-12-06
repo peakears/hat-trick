@@ -80,6 +80,11 @@ describe("reminderHint", () => {
     expect(reminderHint(3, false)).toBe("A notification before your 3 teams' games.");
     expect(reminderHint(2, true)).toMatch(/blocked/);
   });
+
+  it("names tee times for favourite players", () => {
+    expect(reminderHint(0, false, 1)).toBe("A notification before your player's tee times.");
+    expect(reminderHint(2, false, 3)).toBe("A notification before your 2 teams' games and your 3 players' tee times.");
+  });
 });
 
 describe("teamsByDivision", () => {
@@ -177,6 +182,11 @@ describe("leagues", () => {
     expect(liveHint(1, true, false, true)).toMatch(/No scores or scoring alerts while the spoiler shield is on/);
   });
 
+  it("follows favourite players' rounds", () => {
+    expect(liveHint(0, true, false, false, 2)).toMatch(/players' scores/);
+    expect(liveHint(0, true, false, true, 2)).toMatch(/No scores while the spoiler shield is on/);
+  });
+
   it("counts only the followed leagues' teams, and keeps the others with a note", () => {
     const favorites = ["nhl:TOR", "nba:BOS", "MTL"]; // a bare id is the NHL's
     expect(followedFavorites(favorites, ["nhl"])).toEqual(["nhl:TOR", "MTL"]);
@@ -184,7 +194,7 @@ describe("leagues", () => {
     expect(keptLeagues(favorites, ["nhl"])).toEqual(["nba"]);
     expect(keptLeagues(favorites, ["nhl", "nba"])).toEqual([]);
     expect(keptNote(["nba"])).toBe(
-      "Your NBA teams are kept, with their reminders and live scores. Remove them in Settings › Favourite teams.",
+      "Your NBA teams are kept, with their reminders and live scores. Remove them in Settings › Favourites.",
     );
     expect(keptNote([])).toBeUndefined();
   });
