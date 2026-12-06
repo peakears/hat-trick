@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.14.0](https://github.com/peakears/hat-trick/compare/v1.13.0...v1.14.0) (2026-12-06)
+
+
+### Features
+
+* **game:** shootout card with each round's shooters, the winner and videos ([#184](https://github.com/peakears/hat-trick/issues/184)) ([95eccb6](https://github.com/peakears/hat-trick/commit/95eccb6498b279cefd30538719521b1abcbaebad))
+* **game:** shots on goal by period on the NHL game page ([#183](https://github.com/peakears/hat-trick/issues/183)) ([2c051d5](https://github.com/peakears/hat-trick/commit/2c051d58cce461ed8baf7b184a85df232328056a)), closes [#58](https://github.com/peakears/hat-trick/issues/58)
+* **news:** a photo on big stories, from whichever outlet sent one ([#193](https://github.com/peakears/hat-trick/issues/193)) ([649a9c1](https://github.com/peakears/hat-trick/commit/649a9c17ae4e82afc0980e7f395ac7cf52b95851))
+* **news:** add a news tab with NHL headlines from six outlets, one row per story ([#190](https://github.com/peakears/hat-trick/issues/190)) ([099b7ae](https://github.com/peakears/hat-trick/commit/099b7ae5c27d8c9d9fe3509dd39e443c3ef8d85d))
+* **news:** add NBA and NFL news from six outlets each ([#192](https://github.com/peakears/hat-trick/issues/192)) ([47b06c8](https://github.com/peakears/hat-trick/commit/47b06c806f5a00a0a6f04d984b87edddb014e02f))
+* **news:** add team news: a news card on team pages and a your teams filter ([#191](https://github.com/peakears/hat-trick/issues/191)) ([51160b0](https://github.com/peakears/hat-trick/commit/51160b02b049835fd7251dcb5ece7ec7fb9f9154))
+* **pga:** add the PGA Tour: tournaments, leaderboards, scorecards, FedEx Cup, leaders ([#181](https://github.com/peakears/hat-trick/issues/181)) ([c71708c](https://github.com/peakears/hat-trick/commit/c71708c501cb7a08f614fd7361ac449ae244d609))
+* **settings:** open Settings from a gear in the league bar instead of a tab ([#188](https://github.com/peakears/hat-trick/issues/188)) ([f27f40d](https://github.com/peakears/hat-trick/commit/f27f40db109cc5b09baa4bc4fde35f1e9fa83d9f))
+
 ## [1.13.0](https://github.com/peakears/hat-trick/compare/v1.12.0...v1.13.0) (2026-12-03)
 
 
