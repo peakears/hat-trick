@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { Game, GameSide } from "../../domain";
+import type { Game, GameSide, Probables } from "../../domain";
 import { useSportsData } from "../data/sports-data-context";
 import { favoritesFor, isFavorite } from "../team/favorites";
 import { winner } from "../common/format";
@@ -8,11 +8,12 @@ import { gameRoute } from "../common/routes";
 import { channelsFor, channelsLabel, showsChannelsOnCard } from "../game/broadcasts";
 import { useSettings } from "../settings/settings-context";
 import { useSpoilers } from "../spoilers/spoiler-context";
-import { tabular, useColors, useScheme } from "../theme/theme";
+import { DIVIDER, tabular, useColors, useScheme } from "../theme/theme";
 import { leagueTint } from "../theme/palette";
 import { scoreFont } from "../theme/fonts";
 import { useTvRegion } from "../game/use-tv-region";
 import { showLiveDetail, situationText, standoutText } from "../scores/game-card";
+import { probablesFor, probablesLine } from "../probables/probables";
 import { ChannelLine } from "./ChannelLine";
 import { FlashScore } from "./FlashScore";
 import { PeriodTable } from "./PeriodTable";
@@ -23,9 +24,18 @@ import { TeamLogo } from "./TeamLogo";
 
 /**
  * One game in the scores list: away team on top, home below, status on the right. `showLeague` names the league
- * above the teams, for a list that mixes leagues ("Your teams" in the All view).
+ * above the teams, for a list that mixes leagues ("Your teams" in the All view). `probables`, the day's probable
+ * starters for the game's league, adds a line naming them before the game.
  */
-export function GameCard({ game, showLeague = false }: { game: Game; showLeague?: boolean }) {
+export function GameCard({
+  game,
+  showLeague = false,
+  probables,
+}: {
+  game: Game;
+  showLeague?: boolean;
+  probables?: Probables;
+}) {
   const colors = useColors();
   const scheme = useScheme();
   const router = useRouter();
@@ -51,6 +61,8 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
   const detail = showLiveDetail(game, hidden);
   const standout = detail && game.standout ? standoutText(game.standout) : undefined;
   const situation = detail && game.situation ? situationText(game.situation, game) : undefined;
+  const starters = probablesFor(game, probables);
+  const startersLine = starters && probables ? probablesLine(game, starters, probables.title) : undefined;
 
   const row = (side: GameSide, which: "home" | "away") => {
     const dim = won !== undefined && won !== which;
@@ -101,7 +113,7 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
         { backgroundColor: colors.card, borderColor: colors.cardBorder, opacity: pressed ? 0.7 : 1 },
       ]}
       accessibilityRole={opens ? "button" : undefined}
-      accessibilityLabel={`${game.specialEvent ? `${game.specialEvent}. ` : ""}${game.away.team.name} at ${game.home.team.name}, ${statusLabel}${hidden ? ". Score hidden" : ""}${favoriteNote}${situation ? `. ${situation.spoken}` : ""}${standout ? `. ${standout.spoken}` : ""}${channels.length > 0 ? `. On TV: ${channelsLabel(channels)}` : ""}`}
+      accessibilityLabel={`${game.specialEvent ? `${game.specialEvent}. ` : ""}${game.away.team.name} at ${game.home.team.name}, ${statusLabel}${hidden ? ". Score hidden" : ""}${favoriteNote}${situation ? `. ${situation.spoken}` : ""}${standout ? `. ${standout.spoken}` : ""}${startersLine ? `. ${startersLine.spoken}` : ""}${channels.length > 0 ? `. On TV: ${channelsLabel(channels)}` : ""}`}
     >
       <View style={styles.main}>
         <View style={styles.teams}>
@@ -129,6 +141,19 @@ export function GameCard({ game, showLeague = false }: { game: Game; showLeague?
               {standout.shown}
             </Text>
           )}
+        </View>
+      )}
+      {startersLine && probables && (
+        // Styled as the TV line under it. Part of the card's spoken label, so hidden from readers.
+        <View
+          style={[styles.starters, { borderTopColor: colors.border }]}
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+        >
+          <Text numberOfLines={1} style={[styles.startersText, { color: colors.text }]}>
+            <Text style={{ color: colors.muted }}>{probables.title} · </Text>
+            {startersLine.shown}
+          </Text>
         </View>
       )}
       <ChannelLine channels={channels} />
@@ -166,5 +191,7 @@ const styles = StyleSheet.create({
   league: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5, marginBottom: -4 },
   detail: { gap: 8, paddingHorizontal: 14, paddingBottom: 12 },
   standout: { fontSize: 13 },
+  starters: { borderTopWidth: DIVIDER, paddingHorizontal: 14, paddingVertical: 7 },
+  startersText: { fontSize: 12 },
   statusText: { fontSize: 13, fontWeight: "600", textAlign: "center" },
 });

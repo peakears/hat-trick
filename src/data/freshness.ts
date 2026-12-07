@@ -42,6 +42,8 @@ export const FRESHNESS = {
   spotlight: 6 * HOUR,
   /** Special events are set when the schedule is made. */
   specialEvents: 12 * HOUR,
+  /** Probable goalies are named a few days ahead and change a few times a day at most (morning skate). */
+  probables: 30 * MINUTE,
   /** A tournament round is on: positions change with every hole, but more slowly than a game's score. */
   tournamentLive: 1 * MINUTE,
   /** A tournament between rounds (overnight, or before the first tee time of the day). */

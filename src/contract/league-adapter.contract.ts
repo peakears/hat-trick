@@ -43,6 +43,8 @@ export interface ContractInputs {
   goalies?: boolean;
   /** Week start dates (YYYY-MM-DD) with recorded special event fixtures. */
   specialEventDates: string[];
+  /** Dates (YYYY-MM-DD) with recorded probable starter fixtures: at least one with starters named. */
+  probableDates?: string[];
   /**
    * Dates (YYYY-MM-DD) with recorded tournament fixtures (golf). Together they should cover a tournament before it
    * starts, during a round and final.
@@ -300,6 +302,41 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
       });
     });
 
+    describe.runIf(has("probables"))("getProbables", () => {
+      it.each(inputs.probableDates ?? [])(
+        "returns starters by matchup, in the league's team ids, for %s",
+        async (date) => {
+          const adapter = makeAdapter();
+          const probables = await adapter.getProbables!(date);
+          expectNonEmptyString(probables.title, "probables.title");
+          // The source may be another site with team codes of its own: the matchups must use the league's ids.
+          const standings = await adapter.getStandings();
+          const teamIds = new Set(standings.groups.flatMap((g) => g.rows.map((r) => r.team.id)));
+          for (const game of probables.games) {
+            expect(teamIds, `away team "${game.awayId}"`).toContain(game.awayId);
+            expect(teamIds, `home team "${game.homeId}"`).toContain(game.homeId);
+            expect(game.awayId).not.toBe(game.homeId);
+            expect(game.away ?? game.home, "a game listed has a starter named").toBeDefined();
+            for (const starter of [game.away, game.home]) {
+              if (!starter) continue;
+              expectNonEmptyString(starter.name, "starter.name");
+              expectNonEmptyString(starter.shortName, "starter.shortName");
+              expect(typeof starter.confirmed).toBe("boolean");
+              if (starter.sweaterNumber !== undefined) expect(Number.isInteger(starter.sweaterNumber)).toBe(true);
+            }
+          }
+          const matchups = probables.games.map((g) => `${g.awayId}@${g.homeId}`);
+          expect(new Set(matchups).size, "each matchup once").toBe(matchups.length);
+          expectJsonSafe(probables);
+        },
+      );
+
+      it("names starters on at least one recorded date", async () => {
+        const days = await Promise.all((inputs.probableDates ?? []).map((d) => makeAdapter().getProbables!(d)));
+        expect(days.some((p) => p.games.length > 0)).toBe(true);
+      });
+    });
+
     describe.runIf(has("spotlight"))("getSpotlight", () => {
       it("returns featured players, each once", async () => {
         const entries = await makeAdapter().getSpotlight!();
@@ -499,6 +536,7 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
         if (has("plays")) await expect(adapter.getPlays!(inputs.playGameIds[0])).rejects.toThrow();
         if (has("team")) await expect(adapter.getTeam!(inputs.teamIds[0])).rejects.toThrow();
         if (has("player")) await expect(adapter.getPlayer!(inputs.playerIds[0])).rejects.toThrow();
+        if (has("probables")) await expect(adapter.getProbables!(inputs.probableDates![0])).rejects.toThrow();
         if (has("tournaments")) await expect(adapter.getTournaments!(inputs.tournamentDates![0])).rejects.toThrow();
       });
     });

@@ -669,6 +669,35 @@ export interface SpotlightEntry {
 /** Special event names by game id ("Original 6 Series"), for games that are part of one. */
 export type SpecialEvents = Record<string, string>;
 
+// ---------- Probable starters ----------
+
+/** A player a team is expected to start (hockey's goalie), as named before the game. */
+export interface ProbableStarter {
+  name: string; // "Jacob Fowler"
+  shortName: string; // "J. Fowler"
+  sweaterNumber?: number;
+  /** The team has confirmed the start; otherwise it is only expected. */
+  confirmed: boolean;
+}
+
+/**
+ * One game's probable starters, found by its teams (Team.id) rather than a game id, as the source may be another
+ * site with ids of its own. A team named without a starter has none known yet.
+ */
+export interface MatchupProbables {
+  awayId: string;
+  homeId: string;
+  away?: ProbableStarter;
+  home?: ProbableStarter;
+}
+
+/** A day's probable starters. `title` is the league's word for them, worded by the adapter: "Probable goalies". */
+export interface Probables {
+  title: string;
+  /** Only games with at least one starter named; empty until they are (usually a few days before). */
+  games: MatchupProbables[];
+}
+
 // ---------- Adapter contract ----------
 
 /** Leader boards shown together under one choice on the Leaders tab (the NHL's Skaters and Goalies). */
@@ -701,11 +730,20 @@ export interface RequestOptions {
  * leaders only.
  */
 export type LeagueFeature =
-  "specialEvents" | "spotlight" | "gameDetail" | "plays" | "team" | "player" | "tournaments" | "scorecard";
+  | "specialEvents"
+  | "probables"
+  | "spotlight"
+  | "gameDetail"
+  | "plays"
+  | "team"
+  | "player"
+  | "tournaments"
+  | "scorecard";
 
 /** The adapter method behind each optional feature. */
 export const FEATURE_METHODS = {
   specialEvents: "getSpecialEvents",
+  probables: "getProbables",
   spotlight: "getSpotlight",
   gameDetail: "getGameDetail",
   plays: "getPlays",
@@ -775,6 +813,12 @@ export interface LeagueAdapter {
    * none or the league has no such thing. The scores do not always carry them, so the UI asks for these separately.
    */
   getSpecialEvents?(date: string, options?: RequestOptions): Promise<SpecialEvents>;
+
+  /**
+   * Who each team is expected to start in the games on a date (YYYY-MM-DD): hockey's goalies. Listed by matchup, so
+   * the league can take them from another source than its scores; a league plays each pair of teams once a day.
+   */
+  getProbables?(date: string, options?: RequestOptions): Promise<Probables>;
 
   /** The players the league is featuring, in its order. Empty when the league has no such list. */
   getSpotlight?(options?: RequestOptions): Promise<SpotlightEntry[]>;

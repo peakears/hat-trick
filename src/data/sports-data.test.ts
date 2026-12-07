@@ -11,6 +11,7 @@ import type {
   RequestOptions,
   Standings,
   TeamDetail,
+  Probables,
   SpecialEvents,
   SpotlightEntry,
 } from "../domain";
@@ -75,6 +76,9 @@ class FakeAdapter implements LeagueAdapter {
   }
   getSpecialEvents(_date: string, options?: RequestOptions): Promise<SpecialEvents> {
     return this.run(() => ({ g1: "Winter Classic" }), options);
+  }
+  getProbables(_date: string, options?: RequestOptions): Promise<Probables> {
+    return this.run(() => ({ title: "Probable goalies", games: [] }), options);
   }
   getSpotlight(options?: RequestOptions): Promise<SpotlightEntry[]> {
     return this.run(() => [], options);
@@ -223,6 +227,18 @@ describe("SportsData", () => {
     now += FRESHNESS.specialEvents - 1;
     expect((await data.getSpecialEvents("test", "2026-11-16")).meta.source).toBe("cache");
     expect(adapter.calls).toBe(1);
+  });
+
+  it("caches a day's probable starters under their own key, apart from the scores", async () => {
+    await data.getScores("test", "2026-11-17");
+    const first = await data.getProbables("test", "2026-11-17");
+    expect(first.meta.key).toBe("test:probables:2026-11-17");
+    expect(Date.parse(first.meta.staleAt) - Date.parse(first.meta.fetchedAt)).toBe(FRESHNESS.probables);
+    // A live game's scores go stale in seconds; the probables do not ride along with them.
+    now += FRESHNESS.live + 1;
+    await data.getScores("test", "2026-11-17");
+    expect((await data.getProbables("test", "2026-11-17")).meta.source).toBe("cache");
+    expect(adapter.calls).toBe(3);
   });
 
   it("serves fresh data from the cache without a network call", async () => {
@@ -503,7 +519,15 @@ describe("SportsData with optional features", () => {
     // A league without its own word for the start of a game gets the neutral one.
     expect(data.gameStartTerm("core")).toBe("Game start");
     expect(data.gameStartTerm("test")).toBe("Opening whistle");
-    for (const feature of ["specialEvents", "spotlight", "gameDetail", "plays", "team", "player"] as const) {
+    for (const feature of [
+      "specialEvents",
+      "probables",
+      "spotlight",
+      "gameDetail",
+      "plays",
+      "team",
+      "player",
+    ] as const) {
       expect(data.supports("test", feature), feature).toBe(true);
       expect(data.supports("core", feature), feature).toBe(false);
     }
@@ -524,6 +548,13 @@ describe("SportsData with optional features", () => {
     expect(result.data).toEqual({});
     expect(result.meta.stale).toBe(false);
     expect(Date.parse(result.meta.staleAt) - NOW).toBe(FRESHNESS.specialEvents);
+    expect(core.calls).toBe(0);
+  });
+
+  it("answers probable starters for a league without them with none, and no request", async () => {
+    const result = await data.getProbables("core", "2026-11-17");
+    expect(result.data.games).toEqual([]);
+    expect(result.meta.stale).toBe(false);
     expect(core.calls).toBe(0);
   });
 
