@@ -26,6 +26,7 @@ import {
   progressLabel,
   toParLabel,
   tournamentInfo,
+  isTournamentLive,
   tournamentStatusLabel,
   type LeaderboardSection,
 } from "../../src/ui/tournament/tournament";
@@ -182,7 +183,7 @@ export default function TournamentScreen() {
 
 function Header({ tournament: t }: { tournament: Tournament }) {
   const colors = useColors();
-  const live = t.status === "live";
+  const live = isTournamentLive(t);
   return (
     <View style={[styles.card, { backgroundColor: colors.card }]}>
       <Text style={[styles.title, { color: colors.text }]} accessibilityRole="header">

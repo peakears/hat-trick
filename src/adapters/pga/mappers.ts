@@ -166,6 +166,8 @@ export function mapTournament(raw: RawLeaderboard): Tournament {
     endDate: day(event.endDate),
     status,
     currentRound,
+    // The event stays in progress between rounds; the competition says the round's play is over.
+    roundComplete: (status === "live" && competition.status.type.name === "STATUS_PLAY_COMPLETE") || undefined,
     rounds,
     detail: competition.status.type.detail ?? event.status.type.detail,
     course: course?.name,
