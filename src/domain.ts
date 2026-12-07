@@ -698,13 +698,25 @@ export interface RequestOptions {
 /**
  * Parts of the app a league may not have. An adapter leaves out the method for a feature it does not support
  * (see FEATURE_METHODS), and the UI hides what leads there: a second league can start with scores, standings and
- * leaders only.
+ * leaders only. Standings and leaders are optional too, for a league whose source has none (golf's LPGA and DP World
+ * tours): their tabs say so instead.
  */
 export type LeagueFeature =
-  "specialEvents" | "spotlight" | "gameDetail" | "plays" | "team" | "player" | "tournaments" | "scorecard";
+  | "standings"
+  | "leaders"
+  | "specialEvents"
+  | "spotlight"
+  | "gameDetail"
+  | "plays"
+  | "team"
+  | "player"
+  | "tournaments"
+  | "scorecard";
 
 /** The adapter method behind each optional feature. */
 export const FEATURE_METHODS = {
+  standings: "getStandings",
+  leaders: "getLeaders",
   specialEvents: "getSpecialEvents",
   spotlight: "getSpotlight",
   gameDetail: "getGameDetail",
@@ -721,7 +733,7 @@ export function adapterSupports(adapter: LeagueAdapter, feature: LeagueFeature):
 }
 
 /**
- * Every league has scores, standings and leaders; the other methods are optional (LeagueFeature). An optional
+ * Every league has scores; the other methods are optional (LeagueFeature). An optional
  * method, when present, behaves as described here.
  */
 /**
@@ -763,9 +775,10 @@ export interface LeagueAdapter {
   /** All games on a league calendar date, YYYY-MM-DD. Always empty for a league of tournaments (golf). */
   getScores(date: string, options?: RequestOptions): Promise<Game[]>;
 
-  getStandings(options?: RequestOptions): Promise<Standings>;
+  /** The league's table (or a points list for golf). Every team sport has it. */
+  getStandings?(options?: RequestOptions): Promise<Standings>;
 
-  getLeaders(query?: LeaderQuery, options?: RequestOptions): Promise<LeaderBoard[]>;
+  getLeaders?(query?: LeaderQuery, options?: RequestOptions): Promise<LeaderBoard[]>;
 
   /** How the Leaders tab groups boards. Absent: one group, the default boards, with no choice to make. */
   readonly leaderGroups?: readonly LeaderGroup[];

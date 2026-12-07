@@ -115,26 +115,28 @@ export class SportsData {
     );
   }
 
-  getStandings(league: LeagueId, options?: FetchOptions): Promise<Fetched<Standings>> {
+  async getStandings(league: LeagueId, options?: FetchOptions): Promise<Fetched<Standings>> {
+    const adapter = this.optional(league, "standings");
     return this.get(
       {
         league,
         key: `${league}:standings`,
-        load: (o) => this.registry.get(league).getStandings(o),
+        load: (o) => adapter.getStandings!(o),
         freshFor: () => FRESHNESS.standings,
       },
       options,
     );
   }
 
-  getLeaders(league: LeagueId, query: LeaderQuery = {}, options?: FetchOptions): Promise<Fetched<LeaderBoard[]>> {
+  async getLeaders(league: LeagueId, query: LeaderQuery = {}, options?: FetchOptions): Promise<Fetched<LeaderBoard[]>> {
+    const adapter = this.optional(league, "leaders");
     const category = query.category ?? "default";
     const limit = query.limit ?? "default";
     return this.get(
       {
         league,
         key: `${league}:leaders:${category}:${limit}`,
-        load: (o) => this.registry.get(league).getLeaders(query, o),
+        load: (o) => adapter.getLeaders!(query, o),
         freshFor: () => FRESHNESS.leaders,
       },
       options,

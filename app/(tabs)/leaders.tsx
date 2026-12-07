@@ -5,7 +5,7 @@ import { Pressable, SectionList, StyleSheet, Text, View } from "react-native";
 import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
 import type { FetchOptions } from "../../src/data";
 import { Segmented } from "../../src/ui/components/Segmented";
-import { ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
+import { Empty, ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { TeamLogo } from "../../src/ui/components/TeamLogo";
 import { Flag } from "../../src/ui/components/Flag";
@@ -29,7 +29,17 @@ import { tabular, useColors, useScheme, DIVIDER } from "../../src/ui/theme/theme
 import { usePolled } from "../../src/ui/data/use-polled";
 import { playerRoute } from "../../src/ui/common/routes";
 
+/** A league whose source has no leaders (golf's LPGA and DP World tours) gets a note in place of the tab. */
 export default function LeadersScreen() {
+  const sports = useSportsData();
+  const league = useLeague();
+  if (!sports.supports(league, "leaders")) {
+    return <Empty message={`Stat leaders aren't available for the ${sports.leagueName(league)}.`} />;
+  }
+  return <LeadersTab />;
+}
+
+function LeadersTab() {
   const sports = useSportsData();
   const league = useLeague();
   const colors = useColors();
