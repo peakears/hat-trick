@@ -32,6 +32,8 @@ export interface Colors {
   tabSelected: string;
   /** Good news in text: a win streak. */
   win: string;
+  /** The page behind a sheet (the league picker), dimmed: drawn at SCRIM_OPACITY. */
+  scrim: string;
 }
 
 export type Scheme = "light" | "dark" | "black";
@@ -55,6 +57,7 @@ const BASES: Record<Scheme, Base> = {
     chipSelectedText: "#ffffff",
     chipSelectedLive: "#f87171",
     win: "#15803d",
+    scrim: "#000000",
   },
   dark: {
     background: "#0e0f11",
@@ -72,6 +75,7 @@ const BASES: Record<Scheme, Base> = {
     chipSelectedText: "#0e0f11",
     chipSelectedLive: "#c81e1e",
     win: "#4ade80",
+    scrim: "#000000",
   },
   // Pure black for OLED screens: the page is #000 (those pixels are off), cards are a hair lighter
   // so they still read as cards.
@@ -92,8 +96,12 @@ const BASES: Record<Scheme, Base> = {
     chipSelectedText: "#000000",
     chipSelectedLive: "#c81e1e",
     win: "#4ade80",
+    scrim: "#000000",
   },
 };
+
+/** How much `scrim` covers the page behind a sheet. */
+export const SCRIM_OPACITY = 0.5;
 
 export const ACCENTS = ["blue", "teal", "green", "orange", "purple", "pink"] as const;
 export type AccentId = (typeof ACCENTS)[number];
@@ -172,6 +180,8 @@ const LEAGUE_TINTS: Record<string, { light: string; dark: string }> = {
   nba: { light: "#b93d0b", dark: "#fb923c" },
   nfl: { light: "#166534", dark: "#4ade80" },
   pga: { light: "#7e22ce", dark: "#c084fc" },
+  lpga: { light: "#0f766e", dark: "#2dd4bf" },
+  dpwt: { light: "#be123c", dark: "#fb7185" },
 };
 
 /** The leagues that have their own colour. */

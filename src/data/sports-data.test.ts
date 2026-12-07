@@ -503,6 +503,8 @@ describe("SportsData with optional features", () => {
     // A league without its own word for the start of a game gets the neutral one.
     expect(data.gameStartTerm("core")).toBe("Game start");
     expect(data.gameStartTerm("test")).toBe("Opening whistle");
+    expect(data.supports("core", "standings")).toBe(true);
+    expect(data.supports("core", "leaders")).toBe(true);
     for (const feature of ["specialEvents", "spotlight", "gameDetail", "plays", "team", "player"] as const) {
       expect(data.supports("test", feature), feature).toBe(true);
       expect(data.supports("core", feature), feature).toBe(false);
@@ -542,5 +544,25 @@ describe("SportsData with optional features", () => {
     await data.getStandings("core");
     await data.getLeaders("core");
     expect(core.calls).toBe(3);
+  });
+
+  it("fails standings and leaders for a league with only scores, before any request", async () => {
+    const registry = new AdapterRegistry();
+    let calls = 0;
+    registry.register({
+      league: "scores",
+      name: "Scores Only",
+      getScores: async () => {
+        calls++;
+        return [];
+      },
+    });
+    const only = new SportsData({ registry, store, now: () => NOW, log });
+    expect(only.supports("scores", "standings")).toBe(false);
+    expect(only.supports("scores", "leaders")).toBe(false);
+    await expect(only.getStandings("scores")).rejects.toThrow("scores has no standings");
+    await expect(only.getLeaders("scores")).rejects.toBeInstanceOf(UnsupportedFeatureError);
+    expect(calls).toBe(0);
+    expect(await log.list()).toEqual([]);
   });
 });

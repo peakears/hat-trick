@@ -48,6 +48,11 @@ export interface ContractInputs {
    * starts, during a round and final.
    */
   tournamentDates?: string[];
+  /**
+   * The tournament states the fixtures cover, when not all three: a tour recorded in its off-season had none live.
+   * Leave it out where it can be helped: a live leaderboard is where the mapping goes wrong.
+   */
+  tournamentStates?: ("scheduled" | "live" | "final")[];
   /** Tournament and player ids with recorded scorecard fixtures. */
   scorecards?: { tournamentId: string; playerId: string }[];
 }
@@ -231,9 +236,9 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
       });
     });
 
-    describe("getStandings", () => {
+    describe.runIf(has("standings"))("getStandings", () => {
       it("returns ranked groups of teams", async () => {
-        const standings = await makeAdapter().getStandings();
+        const standings = await makeAdapter().getStandings!();
         expect(standings.league).toBe(league);
         expect(Number.isNaN(Date.parse(standings.updatedAt))).toBe(false);
         // A sport without teams has a points list of players instead (golf's FedEx Cup).
@@ -272,11 +277,11 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
       });
     });
 
-    describe("getLeaders", () => {
+    describe.runIf(has("leaders"))("getLeaders", () => {
       it.each(inputs.leaderQueries.map((q) => [JSON.stringify(q), q] as const))(
         "returns valid leader boards for %s",
         async (_label, query) => {
-          const boards = await makeAdapter().getLeaders(query);
+          const boards = await makeAdapter().getLeaders!(query);
           expect(boards.length).toBeGreaterThan(0);
           if (query.category) expect(boards.map((b) => b.category)).toEqual([query.category]);
           for (const board of boards) {
@@ -447,7 +452,7 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
         const adapter = makeAdapter();
         const all = (await Promise.all((inputs.tournamentDates ?? []).map((d) => adapter.getTournaments!(d)))).flat();
         const seen = new Set(all.map((t) => t.status));
-        for (const status of ["scheduled", "live", "final"] as const) {
+        for (const status of inputs.tournamentStates ?? (["scheduled", "live", "final"] as const)) {
           expect(seen, `no ${status} tournament in the fixtures`).toContain(status);
         }
       });
@@ -493,8 +498,8 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
         const adapter = makeFailingAdapter();
         // A league of tournaments answers its (empty) scores with no request.
         if (!has("tournaments")) await expect(adapter.getScores(inputs.scoreDates[0])).rejects.toThrow();
-        await expect(adapter.getStandings()).rejects.toThrow();
-        await expect(adapter.getLeaders()).rejects.toThrow();
+        if (has("standings")) await expect(adapter.getStandings!()).rejects.toThrow();
+        if (has("leaders")) await expect(adapter.getLeaders!()).rejects.toThrow();
         if (has("gameDetail")) await expect(adapter.getGameDetail!(inputs.gameIds[0])).rejects.toThrow();
         if (has("plays")) await expect(adapter.getPlays!(inputs.playGameIds[0])).rejects.toThrow();
         if (has("team")) await expect(adapter.getTeam!(inputs.teamIds[0])).rejects.toThrow();

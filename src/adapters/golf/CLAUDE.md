@@ -1,10 +1,10 @@
-# PGA Tour adapter
+# Golf adapter (PGA Tour, LPGA Tour, DP World Tour)
 
 Facts about ESPN's golf data that the code depends on. Loaded only when working in this folder; the root CLAUDE.md has the rules (validation policy, fixtures first, CACHE_VERSION). The client, errors and validation are the shared `src/adapters/espn/` layer, as for the NBA and NFL.
 
 ESPN's golf API: unofficial and undocumented, no key, and **reachable from Claude sessions**, so fixtures are recorded here with curl. The core API (`sports.core.api.espn.com`) is blocked by the cloud network, and nothing here needs it.
 
-Golf is the first league that is not two teams playing a game: a tournament has a field of players. The adapter answers `getScores` with no games and has the `tournaments` feature (`getTournaments`, `getTournament`) and `scorecard` instead; standings are a points list of players (`Standings.points`, the FedEx Cup) with no `groups`; leader entries have no `team` (the player's `flagUrl` and `country` stand in).
+Golf is the first league that is not two teams playing a game: a tournament has a field of players. Each tour is a league of its own (`GolfTour` in `constants.ts`: the app's id, ESPN's slug, `pga`, `lpga`, `eur`), served by one `GolfAdapter`; every endpoint below takes the tour's slug in place of `pga`, except the stats, which are the PGA Tour's only (`PgaAdapter` adds standings and leaders). The adapter answers `getScores` with no games and has the `tournaments` feature (`getTournaments`, `getTournament`) and `scorecard` instead; standings are a points list of players (`Standings.points`, the FedEx Cup) with no `groups`; leader entries have no `team` (the player's `flagUrl` and `country` stand in).
 
 ## Which endpoint has what
 
@@ -17,6 +17,7 @@ Golf is the first league that is not two teams playing a game: a tournament has 
   - `statistics`: `scoreToPar`, `officialAmount` (prize money once final, "--" before), `cupPoints`. `movement`: places gained this round. `athlete`: `displayName`, `headshot.href`, `flag` (`href`, `alt` the country).
 - `site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/<event>/playersummary?player=<id>`: one player's card, 4 to 16 KB. `profile` (`headshot` is a plain URL here), `rounds[]` (every round of the event: `period`, `value` strokes, `displayValue` to par, `teeTime`, `linescores[]` one per hole played: `period` the hole number, `value` strokes, `par`, `scoreType.name` "BIRDIE", "TRIPLE_BOGEY"; the result is worked out from strokes and par instead). A round not started has `value` 0, "-" and no holes. 404 for a player not in the event (the error body names the core API's competitor URL).
 - `site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete?limit=N&sort=general.<stat>:<asc|desc>`: season stats, the FedEx Cup and every leader board. One group, `general`, with `names` amount, cupPoints, tournamentsPlayed, roundsPlayed, cutsMade, topTenFinishes, wins, scoringAverage, yardsPerDrive, driveAccuracyPct, greensInRegPct (both 0-100), strokesPerHole, sandSaves (always 0), savePct, birdiesPerRound; `values` (numbers, null for none) and `totals` (as shown: "$30,937,524"). 221 players; pages of `limit` (`pagination`). Sorting works on any stat (scoring average with `:asc`). Between seasons it is the season just played (`requestedSeason` 2026 on 2026-12-03; 2027 starts January 21).
+- **The LPGA and DP World tours (checked 2026-12-07):** the calendar, leaderboards, scorecards and athlete pages work under `lpga` and `eur`. The stats endpoint answers both with no `athletes` (LPGA's 500s without `season=2027`), and `apis/v2/sports/golf/<slug>/standings` has empty `children`: no points race, so those tours have no standings or leaders. `site/v3/sports/golf/lpga/leaders` has LPGA top-10 boards, of which only the money list, wins, top 10s and cuts made hold real numbers (#205); it is 404 for `eur`. **The DP World Tour's season starts the November before the year it is named for**: its 2027 calendar (`?dates=20270101`) opens with the November 26, 2026 event, and the 2026 one ends November 15, so a date past the end of its year's calendar is looked up in the next year's too. Its December 3 week had two events (the Australian Open and the Nedbank). The LPGA's 2027 Tournament of Champions has 3 rounds (`numberOfRounds`). Player overviews: an LPGA player's splits are "Majors" (with no `stats` for Nelly Korda, so `stats` is optional) and "LPGA"; a DP World Tour player's are "Majors" and "PGA Tour" (all zeros for one who plays only in Europe; a split with 0 events is left out), with `recentTournaments` under `eur`. `statsSummary` has the FedEx Cup's `cupPoints` with no rank for an LPGA player; the rank list names the race only for a tour with `pointsName`.
 - 404 or 500: `golf/pga/summary`, `golf/pga/leaderboard` (without the event path), `golf/pga/schedule`, `golf/pga/calendar`, `golf/pga/rankings` (no world ranking on ESPN), `athletes/<id>/stats`, `athletes/<id>/results`. `apis/v2/sports/golf/pga/standings` answers with empty `children`.
 - `site.web.api.espn.com/apis/common/v3/sports/golf/pga/athletes/<id>?region=us&lang=en` (player page, 2 to 3 KB once trimmed, 55 KB raw): `athlete` with `displayDOB` (**month first only with `region=us`**: without it "21/6/1996" came back), `displayBirthPlace` (padded with spaces: "Dallas, Texas "), `displayHeight` (`6' 3"`), `displayWeight` ("200 lbs"; absent for MacIntyre), `turnedPro`, `college.name`, `hand.abbreviation` ("L", "R"), `flag`, `status.type` ("active"), and `statsSummary.statistics` (scoring average, earnings, FedEx Cup points, each with `rankDisplayValue` "1st"); `season.year`.
 - `.../athletes/<id>/overview?region=us&lang=en` (the page's extra, 130 to 200 KB raw, most of it news): `statistics` (`labels` EVENTS, CUTS, TOP10, WINS, AVG, EARNINGS; `splits` "PGA Tour" and "Majors", values as strings), `recentTournaments` (one per tour played this season, `slug` "pga" or "eur", each with up to five `eventsStats`, newest first: `competitions[0].competitors[0]` is the player, `status` as on a leaderboard (STATUS_CUT with `shortDetail` "WD" for MacIntyre's St. Jude), `stats` by name: `scoreToPar`, `amount` ("--" unpaid), `cupPoints`), `seasonRankings.categories` (amount, birdiesPerRound, holesPerEagle, yardsPerDrive, puttsGirAvg, driveAccuracyPct, greensHit, sandSaves (always 0), totalDrives, each with `rankDisplayValue`), and `nextTournament` (the current event with its course's every hole; trimmed from the fixtures, not read).
@@ -26,7 +27,7 @@ Golf is the first league that is not two teams playing a game: a tournament has 
 Recorded 2026-12-03, trimmed with the script below (drops `links`, `uid`, `guid`, `$ref`, `news`, `logos`, broadcasts and highlights; written compactly) and the stat boards cut to 25 players (the FedEx Cup to 50):
 
 ```sh
-cd src/adapters/pga/__fixtures__
+cd src/adapters/golf/__fixtures__
 W=https://site.web.api.espn.com; A=https://site.api.espn.com/apis/site/v2/sports/golf/pga
 curl -s "$A/scoreboard?dates=20260101" -o scoreboard-20260101.json                           # the 2026 calendar
 # Hero World Challenge (20 players, no cut): before the first tee time; then 16:35 UTC, the first groups on holes 2-3
@@ -83,6 +84,23 @@ for path in sys.argv[1:]:
 
 The athlete files were trimmed with `"videos", "playerSwitcher", "quicklinks", "nextTournament", "courses"` added to `DROP`. Add them only for those: a leaderboard's `courses` is read.
 
+The LPGA and DP World Tour fixtures (`tours.test.ts`), recorded 2026-12-07 with the same trim (finals cut to the top 20 and anyone withdrawn); the LPGA was between seasons, so none is live:
+
+```sh
+W=https://site.web.api.espn.com; A=https://site.api.espn.com/apis/site/v2/sports/golf; L="$W/apis/site/v2/sports/golf/leaderboard"
+for t in lpga eur; do for y in 2026 2027; do curl -s "$A/$t/scoreboard?dates=${y}0101" -o scoreboard-$t-${y}0101.json; done; done
+curl -s "$L?league=lpga&event=401835177" -o leaderboard-lpga-401835177-final.json  # CME Group Tour Championship
+curl -s "$L?league=lpga&event=401929307" -o leaderboard-lpga-401929307-pre.json    # 2027 Tournament of Champions
+curl -s "$L?league=eur&event=401921633" -o leaderboard-eur-401921633-final.json    # Nedbank Golf Challenge
+curl -s "$L?league=eur&event=401921634" -o leaderboard-eur-401921634-pre.json      # Mauritius Open
+curl -s "$W/apis/site/v2/sports/golf/lpga/leaderboard/401835177/playersummary?player=10982" -o playersummary-lpga-401835177-10982-final.json
+curl -s "$W/apis/site/v2/sports/golf/eur/leaderboard/401921633/playersummary?player=10838" -o playersummary-eur-401921633-10838-final.json
+for x in "lpga 9012" "eur 10838"; do set -- $x  # Nelly Korda; Ewen Ferguson
+  curl -s "$W/apis/common/v3/sports/golf/$1/athletes/$2?region=us&lang=en" -o athlete-$1-$2.json
+  curl -s "$W/apis/common/v3/sports/golf/$1/athletes/$2/overview?region=us&lang=en" -o athlete-$1-$2-overview.json
+done
+```
+
 A tournament before its start is Q-School (401909147, December 10) in the tests: the Hero's pre-round leaderboard stands in for it, renamed and moved (`fixtureFor` in `pga.test.ts`).
 
 ## Still to see
@@ -90,3 +108,4 @@ A tournament before its start is Q-School (401909147, December 10) in the tests:
 - The last round: a player finished while others play it (`STATUS_FINISH`, as in round 3?), the moment the event turns final, a PGA Tour cut live (seen only on the DP World Tour), a playoff, a suspended round (weather), a disqualification.
 - An opposite-field week (two events on one day) and a major (`major: true`).
 - A full-field leaderboard live (size while 150 players are on the course).
+- An LPGA tournament live (none was when recorded), and an LPGA or DP World Tour points race anywhere on ESPN.

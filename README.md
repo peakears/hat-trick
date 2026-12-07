@@ -6,7 +6,7 @@
 [![Licence: MIT](https://img.shields.io/github/license/peakears/hat-trick)](LICENSE)
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#install)
 
-A clean, open-source sports scores app for Android: the NHL, the NBA, the NFL and the PGA Tour, with news from each league's outlets, and more leagues later.
+A clean, open-source sports scores app for Android: the NHL, the NBA, the NFL and golf's PGA Tour, LPGA Tour and DP World Tour, with news from each league's outlets, and more leagues later.
 
 Everything runs on your device: the app talks to public sports APIs directly (the NHL's and ESPN's), with no backend server to host.
 
@@ -23,7 +23,7 @@ I love sports, and I'm a developer learning to build software with agentic AI to
 
 ## Features
 
-Every league (NHL, NBA, NFL and PGA Tour, where the sport has it):
+Every league (NHL, NBA, NFL and the golf tours, where the sport has it):
 
 - **Scores** for any day, with live clocks, each period's score and the top performer so far
 - **Game pages** with the score by period and a box score
@@ -32,6 +32,7 @@ Every league (NHL, NBA, NFL and PGA Tour, where the sport has it):
 - **Team pages** with the next game, record, recent results and season stats
 - **Player pages** with this season, the last five games and career stats
 - **All leagues on one Scores screen**, or one at a time
+- **One league picker** at the top of every tab, with each league's games today; hide or reorder leagues in Settings
 - **Favourite teams** (and golfers), shown first on Scores and marked in Standings
 - **News** from six outlets per league (NHL, NBA, NFL), one row per story, with a photo on the big ones, and a News card on team pages
 - **Game start reminders** before your teams' games and your golfers' tee times, even with the app closed
@@ -46,7 +47,7 @@ By league:
 - **NHL:** three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
 - **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
-- **PGA Tour:** the week's tournament on Scores, full leaderboards with the cut, hole-by-hole scorecards, the FedEx Cup and stat leaders
+- **Golf (PGA Tour, LPGA Tour, DP World Tour):** the week's tournaments on Scores, full leaderboards with the cut, hole-by-hole scorecards and player pages; the FedEx Cup and stat leaders for the PGA Tour
 
 ## Install
 
@@ -73,7 +74,7 @@ flowchart TB
     end
 
     phone -- "scores and stats" --> nhl["<b>NHL public API</b><br/>NHL data, logos, photos"]
-    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA, NFL and PGA Tour data,<br/>logos, photos"]
+    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA, NFL and golf data,<br/>logos, photos"]
     phone -- "headlines, photos" --> news["<b>News outlets' public feeds</b><br/>only while News or a<br/>team page is open"]
     phone -. "update check,<br/>once a day at most" .-> gh["<b>GitHub Releases</b><br/>new versions of the app"]
 
@@ -89,7 +90,7 @@ No account, no ads, no analytics and no tracking. Your settings, favourite teams
 The app connects to only these places:
 
 - **The NHL's public API** and image server, for NHL data, logos and photos.
-- **ESPN's public API** and image server, for NBA, NFL and PGA Tour data, logos and photos, and only when you use those leagues (open them, or follow one of their teams or players).
+- **ESPN's public API** and image server, for NBA, NFL and golf data, logos and photos, and only when you use those leagues (open them, or follow one of their teams or players).
 - **The news outlets' public feeds** listed in the app (Daily Faceoff, ESPN, Sportsnet, Yahoo Sports and others), and the photos they link to, only while News or a team page is open. The app reads headlines, links and times only; tapping a story opens it on the outlet's own site in a browser tab.
 - **GitHub**, at most once a day, to see whether a newer release exists (you can turn this off in Settings). An update is downloaded only when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
 
@@ -104,13 +105,13 @@ Hat Trick is a free personal project, so for now it is shared as an APK on [GitH
 All the code is in this repository, and every release APK is built from it by GitHub Actions, not on someone's computer. Releases are signed with one key, so Android installs an update only if it comes from the same signer. The "unknown app" warning is normal for any app from outside the Play Store.
 
 **Why are some features only for the NHL?**
-The NHL's public API includes videos, play-by-play, three stars and TV listings. The NBA, NFL and PGA Tour come from ESPN's public API and are newer in the app, so some of these may come to them later.
+The NHL's public API includes videos, play-by-play, three stars and TV listings. The NBA, NFL and golf tours come from ESPN's public API and are newer in the app, so some of these may come to them later.
 
 **Will there be an iOS version?**
 Not planned. The app is built with Expo, so an iOS build is possible in principle, but it is only built and tested for Android.
 
 **Can you add my league?**
-More leagues are planned ([#8](https://github.com/peakears/hat-trick/issues/8)), with more golf tours next ([#182](https://github.com/peakears/hat-trick/issues/182)). To add one yourself, see [Adding a league](CONTRIBUTING.md#adding-a-league).
+More leagues are planned ([#8](https://github.com/peakears/hat-trick/issues/8)). To add one yourself, see [Adding a league](CONTRIBUTING.md#adding-a-league).
 
 **Why does the live score notification stay in my notification shade?**
 Live scores keep checking while the app is closed, and Android requires an app doing that to show an ongoing notification. It goes away once your teams' games and your golfers' rounds are over, or when you tap Stop.
@@ -144,7 +145,7 @@ Hat Trick is free, with no paid features. If you enjoy it, you can [buy me a cof
 
 ## Disclaimer
 
-This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, the PGA Tour, ESPN or any team. NHL, NBA, NFL, PGA Tour and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. News headlines and photos belong to the outlets that publish them. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos, news photos or other trademarked assets; these images are loaded from the API or the outlet at runtime.
+This project is not affiliated with, endorsed by, or connected to the National Hockey League, the National Basketball Association, the National Football League, the PGA Tour, the LPGA, the DP World Tour, ESPN or any team. NHL, NBA, NFL, PGA Tour, LPGA, DP World Tour and team names and logos are trademarks of their respective owners, and player photos belong to the NHL, the NBA, the NFL or ESPN. News headlines and photos belong to the outlets that publish them. The app uses unofficial public APIs (`api-web.nhle.com` and ESPN's) that may change or stop working without notice. The repository contains no league logos, player photos, news photos or other trademarked assets; these images are loaded from the API or the outlet at runtime.
 
 This is a free, non-commercial project for personal use.
 
