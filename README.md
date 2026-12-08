@@ -118,6 +118,9 @@ Live scores keep checking while the app is closed, and Android requires an app d
 **Are scores delayed?**
 A little. The app asks for new data rather than having it pushed (there is no server): open screens refresh live games about every 20 seconds and the live score notification about every 30, on top of any delay in the league's own data.
 
+**The NBA, NFL or PGA Tour won't load, or NHL probable goalies are missing. Why?**
+Those come from ESPN's public API, which refuses requests from some VPN servers (Settings › About › Diagnostics then shows "NBA API returned 403", or "ESPN NHL API" for the goalies). Turn the VPN off for the app, or switch to another server, then pull down to refresh. The rest of the NHL comes from the NHL's own API and is not affected.
+
 **Something isn't working. How do I report it?**
 In the app, open Settings (the gear at the top right), then **About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
 
