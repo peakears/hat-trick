@@ -4,6 +4,8 @@ import { runLeagueAdapterContract } from "../../contract/league-adapter.contract
 import { NhlAdapter, NhlApiError, NhlResponseError, type AdapterWarning } from ".";
 import { goalTag, infractionLabel, landingSpecialEvent, nhlVideoUrl } from "./mappers";
 import { RawLandingSchema } from "./raw-types";
+import { ESPN_SCOREBOARD_URL } from "./espn/constants";
+import { EspnResponseError } from "../espn/errors";
 
 // Real responses recorded from api-web.nhle.com on 2026-11-17 (club stats, the Toronto schedule and the landing: 2026-11-20;
 // the player spotlight and skater leaders, 20 per category: 2026-11-21).
@@ -30,11 +32,22 @@ const FIXTURES: [RegExp, string][] = [
   [/\/schedule\/2026-11-17$/, "schedule-2026-11-17.json"], // recorded 2026-11-21: the week of the 17th to the 23rd
 ];
 
-function loadFixture(file: string): any {
-  return JSON.parse(readFileSync(new URL(`./__fixtures__/${file}`, import.meta.url), "utf8"));
+// ESPN's NHL scoreboard, read for the probable goalies only (espn/). Recorded 2026-12-07 from site.api.espn.com.
+const ESPN_FIXTURES: Record<string, string> = {
+  "20261208": "scoreboard-2026-12-08.json", // ten games, every goalie named ("Expected")
+  "20261214": "scoreboard-2026-12-14.json", // a week ahead: five games, no goalie named yet
+};
+
+function loadFixture(file: string, folder = "./__fixtures__"): any {
+  return JSON.parse(readFileSync(new URL(`${folder}/${file}`, import.meta.url), "utf8"));
 }
 
 function fixtureFor(url: string): any {
+  if (url.startsWith(ESPN_SCOREBOARD_URL)) {
+    const file = ESPN_FIXTURES[new URL(url).searchParams.get("dates") ?? ""];
+    if (!file) throw new Error(`No fixture for ${url}`);
+    return loadFixture(file, "./espn/__fixtures__");
+  }
   const hit = FIXTURES.find(([pattern]) => pattern.test(url.split("?")[0]));
   if (!hit) throw new Error(`No fixture for ${url}`);
   const body = loadFixture(hit[1]);
@@ -88,6 +101,7 @@ runLeagueAdapterContract({
     playerIds: ["8474563", "8475311"], // Doughty (D), Kuemper (G)
     goalies: true,
     specialEventDates: ["2026-11-17"],
+    probableDates: ["2026-12-08", "2026-12-14"],
   },
 });
 
@@ -106,6 +120,8 @@ describe("NHL adapter", () => {
     await adapter.getTeam("TOR");
     await adapter.getPlayer("8474563");
     await adapter.getPlayer("8475311");
+    await adapter.getProbables("2026-12-08");
+    await adapter.getProbables("2026-12-14");
     expect(warnings).toEqual([]);
   });
 
@@ -521,6 +537,77 @@ describe("NHL adapter", () => {
       });
       expect((await adapter.getGameDetail("2026020333")).game.specialEvent).toBe("Original 6 Series");
       expect((await fixtureAdapter().adapter.getGameDetail("2026020333")).game.specialEvent).toBeUndefined();
+    });
+  });
+
+  describe("probable goalies (from ESPN)", () => {
+    it("names each team's goalie by matchup, in NHL team codes", async () => {
+      const { adapter, urls } = fixtureAdapter();
+      const probables = await adapter.getProbables("2026-12-08");
+      expect(urls).toEqual([`${ESPN_SCOREBOARD_URL}?dates=20261208`]);
+      expect(probables.title).toBe("Probable goalies");
+      expect(probables.games).toHaveLength(10);
+      expect(probables.games[0]).toEqual({
+        awayId: "VGK",
+        homeId: "MTL",
+        away: { name: "Adin Hill", shortName: "A. Hill", sweaterNumber: 33, confirmed: false },
+        home: { name: "Jacob Fowler", shortName: "J. Fowler", sweaterNumber: 32, confirmed: false },
+      });
+      // ESPN writes San Jose "SJ"; the app's team id is the NHL's "SJS".
+      expect(probables.games.find((g) => g.awayId === "SEA")?.homeId).toBe("SJS");
+    });
+
+    it("writes every ESPN team code that differs from the NHL's as the NHL's", async () => {
+      const codes = { LA: "LAK", NJ: "NJD", SJ: "SJS", TB: "TBL", UTAH: "UTA" };
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (!url.startsWith(ESPN_SCOREBOARD_URL)) return;
+        const teams = body.events.flatMap((e: any) => e.competitions[0].competitors.map((c: any) => c.team));
+        Object.keys(codes).forEach((espn, i) => (teams[i].abbreviation = espn));
+      });
+      const ids = (await adapter.getProbables("2026-12-08")).games.flatMap((g) => [g.awayId, g.homeId]);
+      expect(ids).toEqual(expect.arrayContaining(Object.values(codes)));
+      for (const espn of Object.keys(codes)) expect(ids).not.toContain(espn);
+    });
+
+    it("lists no game before any goalie is named", async () => {
+      expect((await fixtureAdapter().adapter.getProbables("2026-12-14")).games).toEqual([]);
+    });
+
+    it("counts a start as confirmed only when ESPN says so", async () => {
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (!url.startsWith(ESPN_SCOREBOARD_URL)) return;
+        const [home] = body.events[0].competitions[0].competitors;
+        home.probables[0].status = { id: "100", name: "Confirmed", type: "confirmed", abbreviation: "Confirmed" };
+      });
+      const [game] = (await adapter.getProbables("2026-12-08")).games;
+      expect(game.home?.confirmed).toBe(true);
+      expect(game.away?.confirmed).toBe(false);
+    });
+
+    it("drops a broken goalie on their own, and a game with neither", async () => {
+      const { adapter, warnings } = fixtureAdapter((url, body) => {
+        if (!url.startsWith(ESPN_SCOREBOARD_URL)) return;
+        const [home, away] = body.events[0].competitions[0].competitors;
+        delete home.probables[0].athlete; // MTL's goalie
+        delete body.events[1].competitions[0].competitors[0].probables;
+        delete body.events[1].competitions[0].competitors[1].probables;
+        away.probables.push({ name: "somethingElse", athlete: { displayName: "Not A Goalie" } });
+      });
+      const { games } = await adapter.getProbables("2026-12-08");
+      expect(games[0]).toMatchObject({ awayId: "VGK", homeId: "MTL", away: { name: "Adin Hill" } });
+      expect(games[0].home).toBeUndefined();
+      expect(games.some((g) => g.homeId === "OTT")).toBe(false);
+      expect(games).toHaveLength(9);
+      expect(warnings.some((w) => w.message.includes("competitor.probables[0] dropped"))).toBe(true);
+    });
+
+    it("fails with ESPN's own error, apart from the NHL API's", async () => {
+      const { adapter } = fixtureAdapter((url, body) => {
+        if (url.startsWith(ESPN_SCOREBOARD_URL)) delete body.events[0].competitions[0].competitors[0].team;
+      });
+      const error = await adapter.getProbables("2026-12-08").catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(EspnResponseError);
+      expect(String(error)).toContain("ESPN NHL API");
     });
   });
 

@@ -20,6 +20,7 @@ import type {
   RequestOptions,
   Standings,
   PlayerDetail,
+  Probables,
   TeamDetail,
   Scorecard,
   SpecialEvents,
@@ -153,6 +154,26 @@ export class SportsData {
         key,
         load: (o) => adapter.getSpecialEvents!(weekStart, o),
         freshFor: () => FRESHNESS.specialEvents,
+      },
+      options,
+    );
+  }
+
+  /**
+   * The probable starters (hockey's goalies) for the games on `date`, by matchup; none for a league without them.
+   * Its own key and TTL, so a live game's 20-second polls never ask for them, and a failure hides only them.
+   */
+  async getProbables(league: LeagueId, date: string, options?: FetchOptions): Promise<Fetched<Probables>> {
+    const key = `${league}:probables:${date}`;
+    if (!this.supports(league, "probables"))
+      return this.empty(league, key, { title: "", games: [] }, FRESHNESS.probables);
+    const adapter = this.optional(league, "probables");
+    return this.get(
+      {
+        league,
+        key,
+        load: (o) => adapter.getProbables!(date, o),
+        freshFor: () => FRESHNESS.probables,
       },
       options,
     );

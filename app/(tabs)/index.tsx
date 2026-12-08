@@ -95,6 +95,8 @@ export default function ScoresScreen() {
       d.scores.refresh();
       if (d.hasTournaments) d.tournaments.refresh();
     });
+  // Each league's probable starters, for its cards (best effort: if they fail, the cards just leave them out).
+  const probables = Object.fromEntries(days.map((d) => [d.league, d.probables.data]));
   const counts = Object.fromEntries(
     days.map((d) => [d.league, dayCount(d.scores.data, d.hasTournaments ? d.tournaments.data : undefined)]),
   );
@@ -119,7 +121,9 @@ export default function ScoresScreen() {
         <SectionList<Game, ListSection>
           sections={sections ?? []}
           keyExtractor={(g) => `${g.league}:${g.id}`}
-          renderItem={({ item, section }) => <GameCard game={item} showLeague={section.mixed === true} />}
+          renderItem={({ item, section }) => (
+            <GameCard game={item} showLeague={section.mixed === true} probables={probables[item.league]} />
+          )}
           renderSectionHeader={({ section }) =>
             section.league ? (
               <View style={styles.leagueHeader} accessible accessibilityRole="header">
