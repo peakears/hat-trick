@@ -4,7 +4,7 @@ import { Animated, Pressable, SectionList, StyleSheet, Text, useWindowDimensions
 import { PullToRefresh } from "../../src/ui/components/PullToRefresh";
 import type { StandingRow } from "../../src/domain";
 import { Segmented } from "../../src/ui/components/Segmented";
-import { ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
+import { Empty, ErrorView, OfflineBanner, UpdatedAt } from "../../src/ui/components/States";
 import { ListSkeleton } from "../../src/ui/components/Skeleton";
 import { TeamLogo } from "../../src/ui/components/TeamLogo";
 import { PointsStandings } from "../../src/ui/components/PointsStandings";
@@ -23,7 +23,17 @@ import { COLUMN_GAP, ROW_END_PADDING, standingsColumns, standingsLayout } from "
 import { tabular, useColors, DIVIDER } from "../../src/ui/theme/theme";
 import { usePolled } from "../../src/ui/data/use-polled";
 
+/** A league whose source has no standings (golf's LPGA and DP World tours) gets a note in place of the tab. */
 export default function StandingsScreen() {
+  const sports = useSportsData();
+  const league = useLeague();
+  if (!sports.supports(league, "standings")) {
+    return <Empty message={`Standings aren't available for the ${sports.leagueName(league)}.`} />;
+  }
+  return <StandingsTab />;
+}
+
+function StandingsTab() {
   const sports = useSportsData();
   const league = useLeague();
   const colors = useColors();

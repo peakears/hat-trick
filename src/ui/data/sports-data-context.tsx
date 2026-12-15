@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { NhlAdapter } from "../../adapters/nhl";
 import { NbaAdapter } from "../../adapters/nba";
 import { NflAdapter } from "../../adapters/nfl";
-import { PgaAdapter } from "../../adapters/pga";
+import { DpWorldTourAdapter, LpgaAdapter, PgaAdapter } from "../../adapters/golf";
 import { DiagnosticsLog, SportsData } from "../../data";
 import type { LeagueId } from "../../domain";
 import { NewsReader } from "../../news/reader";
@@ -34,6 +34,8 @@ export function getServices(): Services {
     registry.register(new NbaAdapter());
     registry.register(new NflAdapter());
     registry.register(new PgaAdapter());
+    registry.register(new LpgaAdapter());
+    registry.register(new DpWorldTourAdapter());
     const store = new AsyncStorageStore();
     const log = new DiagnosticsLog(store);
     services = { data: new SportsData({ registry, store, log, news: new NewsReader() }), log, store };

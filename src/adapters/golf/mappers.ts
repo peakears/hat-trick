@@ -7,6 +7,7 @@ import type {
   LeaderBoard,
   LeaderEntry,
   LeaderboardEntry,
+  LeagueId,
   Player,
   PlayerDetail,
   PlayerTournamentLine,
@@ -20,7 +21,7 @@ import type {
 } from "../../domain";
 import { birthDate, bodySize } from "../espn/athlete";
 import { compact } from "../espn/compact";
-import { DEFAULT_ROUNDS, LEAGUE, POINTS_BANDS } from "./constants";
+import { DEFAULT_ROUNDS, PGA_TOUR, POINTS_BANDS, type GolfTour } from "./constants";
 import { PLAYER_RANKS, PLAYER_SEASON_LABELS, RECENT_COLUMNS } from "./constants";
 import type {
   RawAthleteBio,
@@ -51,6 +52,12 @@ export function eventsOn(raw: RawCalendar, date: string): string[] {
   return calendar.filter((e) => day(e.startDate) <= date && date <= day(e.endDate)).map((e) => e.id);
 }
 
+/** The calendar's last day (YYYY-MM-DD), or undefined when it has no event. */
+export function calendarEnd(raw: RawCalendar): string | undefined {
+  const days = (raw.leagues[0].calendar ?? []).map((e) => day(e.endDate));
+  return days.length > 0 ? days.reduce((a, b) => (a > b ? a : b)) : undefined;
+}
+
 function eventStatus(type: { name: string; state: "pre" | "in" | "post" }): GameStatus {
   if (/POSTPONED|CANCELED|CANCELLED/.test(type.name)) return "postponed";
   return type.state === "pre" ? "scheduled" : type.state === "in" ? "live" : "final";
@@ -65,15 +72,18 @@ function entryState(c: RawCompetitor): EntryState {
   return type.state === "pre" ? "scheduled" : type.state === "in" ? "playing" : "finished";
 }
 
-function athlete(a: {
-  id: string;
-  displayName: string;
-  headshot?: { href: string };
-  flag?: { href: string; alt?: string };
-}): Player {
+function athlete(
+  a: {
+    id: string;
+    displayName: string;
+    headshot?: { href: string };
+    flag?: { href: string; alt?: string };
+  },
+  league: LeagueId,
+): Player {
   return {
     id: a.id,
-    league: LEAGUE,
+    league,
     name: a.displayName,
     headshotUrl: a.headshot?.href,
     country: a.flag?.alt,
@@ -92,7 +102,7 @@ function totalStrokes(c: RawCompetitor): number | undefined {
   return total > 0 ? total : undefined;
 }
 
-function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
+function mapEntry(c: RawCompetitor, rounds: number, league: LeagueId): LeaderboardEntry {
   const state = entryState(c);
   const period = c.status.period;
   const position = c.status.position?.displayName;
@@ -116,7 +126,7 @@ function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
   const earnings = stat("officialAmount");
   const onCourse = state === "playing" || state === "scheduled";
   return compact({
-    player: athlete(c.athlete),
+    player: athlete(c.athlete, league),
     position: position && position !== "-" ? position : undefined,
     state,
     toPar: started ? toPar : undefined,
@@ -135,7 +145,7 @@ function mapEntry(c: RawCompetitor, rounds: number): LeaderboardEntry {
 }
 
 /** The leaderboard in its order: players still in the event first, then those cut and withdrawn. */
-export function mapTournament(raw: RawLeaderboard): Tournament {
+export function mapTournament(raw: RawLeaderboard, league: LeagueId): Tournament {
   const event = raw.events[0];
   const competition = event.competitions[0];
   const status = eventStatus(event.status.type);
@@ -144,7 +154,7 @@ export function mapTournament(raw: RawLeaderboard): Tournament {
   const period = competition.status.period;
   const currentRound = status !== "scheduled" && period && period > 0 ? Math.min(period, rounds) : undefined;
   const competitors = [...(competition.competitors ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
-  const entries = competitors.map((c) => mapEntry(c, rounds));
+  const entries = competitors.map((c) => mapEntry(c, rounds, league));
   const leaderboard = [
     ...entries.filter((e) => !OUT.includes(e.state)),
     ...entries.filter((e) => OUT.includes(e.state)),
@@ -160,7 +170,7 @@ export function mapTournament(raw: RawLeaderboard): Tournament {
       entries.some((e) => e.state === "cut"));
   return compact({
     id: event.id,
-    league: LEAGUE,
+    league,
     name: event.name,
     startDate: day(event.date),
     endDate: day(event.endDate),
@@ -202,7 +212,7 @@ export function holeResult(strokes: number, par: number): HoleResult {
   return "worse";
 }
 
-export function mapScorecard(raw: RawPlayerSummary, tournamentId: string): Scorecard {
+export function mapScorecard(raw: RawPlayerSummary, tournamentId: string, league: LeagueId): Scorecard {
   const rounds = (raw.rounds ?? [])
     .map((r) => {
       const holes: HoleScore[] = (r.linescores ?? [])
@@ -222,7 +232,7 @@ export function mapScorecard(raw: RawPlayerSummary, tournamentId: string): Score
   const p = raw.profile;
   return compact({
     tournamentId,
-    player: { id: p.id, league: LEAGUE, name: p.displayName, headshotUrl: p.headshot },
+    player: { id: p.id, league, name: p.displayName, headshotUrl: p.headshot },
     rounds,
   });
 }
@@ -262,7 +272,7 @@ export function mapStandings(raw: RawStats, now: Date, limit: number): Standings
     rows.push(
       compact({
         rank: 0,
-        player: athlete(a.athlete),
+        player: athlete(a.athlete, PGA_TOUR.league),
         points: a.value,
         events: a.stat("tournamentsPlayed"),
         wins: a.stat("wins"),
@@ -274,7 +284,7 @@ export function mapStandings(raw: RawStats, now: Date, limit: number): Standings
   rows.sort((x, y) => y.points - x.points);
   const shown = rankInOrder(rows.slice(0, limit), (r) => r.points);
   return compact({
-    league: LEAGUE,
+    league: PGA_TOUR.league,
     groups: [],
     points: { title: "FedEx Cup", season: raw.requestedSeason?.displayName, rows: shown, bands: POINTS_BANDS },
     updatedAt: now.toISOString(),
@@ -300,7 +310,7 @@ export function mapLeaderBoard(
   for (const a of statValues(raw, category)) {
     if (a.value === undefined) continue;
     const value = percent ? a.value / 100 : a.value;
-    entries.push({ rank: 0, player: athlete(a.athlete), value: Math.round(value * scale) / scale });
+    entries.push({ rank: 0, player: athlete(a.athlete, PGA_TOUR.league), value: Math.round(value * scale) / scale });
   }
   entries.sort((x, y) => (ascending ? x.value - y.value : y.value - x.value));
   const shown = rankInOrder(entries.slice(0, limit), (e) => e.value);
@@ -311,7 +321,7 @@ export function mapLeaderBoard(
 
 // ---------- Player page ----------
 
-/** One split of the overview's season line ("PGA Tour", "Majors") as tiles, under the app's own labels. */
+/** One split of the overview's season line ("PGA Tour", "LPGA", "Majors") as tiles, under the app's own labels. */
 function splitTiles(labels: string[], stats: string[]): StatItem[] {
   return labels.flatMap((label, i) => {
     const value = stats[i];
@@ -347,27 +357,33 @@ function recentLine(event: RawRecentEvent): PlayerTournamentLine {
 const tidy = (text: string | undefined) => text?.replace(/\s+/g, " ").replace(/\s+,/g, ",").trim() || undefined;
 
 /**
- * A golfer's page: the bio, the season (the PGA Tour line as tiles, majors below), where they rank, and their last
- * events on this tour. The overview is an extra: without it the page has the bio and the bio's three ranked stats.
+ * A golfer's page: the bio, the season (the tour's line as tiles, majors and other tours below), where they rank, and
+ * their last events on this tour. The overview is an extra: without it the page has the bio and the bio's three ranked
+ * stats.
  */
-export function mapPlayer(bio: RawAthleteBio, overview: RawAthleteOverview | undefined): PlayerDetail {
+export function mapPlayer(bio: RawAthleteBio, overview: RawAthleteOverview | undefined, tour: GolfTour): PlayerDetail {
   const a = bio.athlete;
   const stats = overview?.statistics;
-  const splits = stats?.splits ?? [];
-  const tour = splits.find((s) => s.displayName === "PGA Tour");
-  const others = splits.filter((s) => s !== tour);
+  // A split with no line, or one the player played no event of (the DP World Tour's players' "PGA Tour", all zeros),
+  // says nothing.
+  const splits = (stats?.splits ?? []).flatMap((s) =>
+    s.stats && s.stats[stats!.labels.indexOf("EVENTS")] !== "0" ? [{ displayName: s.displayName, stats: s.stats }] : [],
+  );
+  const own = tour.seasonSplit === undefined ? undefined : splits.find((s) => s.displayName === tour.seasonSplit);
+  const others = splits.filter((s) => s !== own);
   // The overview's rankings, with the bio's summary filling in the ones it lacks (the FedEx Cup, scoring average).
   const ranked = new Map<string, { displayValue: string; rankDisplayValue?: string }>();
   for (const s of a.statsSummary?.statistics ?? []) ranked.set(s.name, s);
   for (const s of overview?.seasonRankings?.categories ?? []) ranked.set(s.name, s);
   const ranks: StatRank[] = PLAYER_RANKS.flatMap((r) => {
     const s = ranked.get(r.name);
-    if (!s?.rankDisplayValue) return [];
-    return [{ label: r.label, value: r.percent ? `${s.displayValue}%` : s.displayValue, rank: s.rankDisplayValue }];
+    const label = r.points ? tour.pointsName : r.label;
+    if (!s?.rankDisplayValue || !label) return [];
+    return [{ label, value: r.percent ? `${s.displayValue}%` : s.displayValue, rank: s.rankDisplayValue }];
   });
-  const recent = (overview?.recentTournaments ?? []).find((t) => t.slug === LEAGUE)?.eventsStats ?? [];
+  const recent = (overview?.recentTournaments ?? []).find((t) => t.slug === tour.slug)?.eventsStats ?? [];
   return compact({
-    player: athlete(a),
+    player: athlete(a, tour.league),
     active: a.status ? a.status.type === "active" : true,
     goalie: false,
     bio: compact({
@@ -381,7 +397,7 @@ export function mapPlayer(bio: RawAthleteBio, overview: RawAthleteOverview | und
       college: a.college?.name,
     }),
     seasonLabel: bio.season ? String(bio.season.year) : undefined,
-    season: stats && tour ? splitTiles(stats.labels, tour.stats) : [],
+    season: stats && own ? splitTiles(stats.labels, own.stats) : [],
     seasonSplits:
       stats && others.length > 0
         ? others.map((s) => ({ label: s.displayName, items: splitTiles(stats.labels, s.stats) }))
