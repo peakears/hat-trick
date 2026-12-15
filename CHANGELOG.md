@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/peakears/hat-trick/compare/v1.14.0...v1.14.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **golf:** show a tournament between rounds as complete, not live ([#201](https://github.com/peakears/hat-trick/issues/201)) ([abda0b7](https://github.com/peakears/hat-trick/commit/abda0b7340b3ae411d97bdd226d09bb1da9ecb43))
+
 ## [1.14.0](https://github.com/peakears/hat-trick/compare/v1.13.0...v1.14.0) (2026-12-06)
 
 
