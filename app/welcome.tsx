@@ -269,7 +269,9 @@ function TeamsStep() {
   const [picked, setPicked] = useState(followed[0]);
   const league = followed.includes(picked) ? picked : followed[0];
   const players = sports.supports(league, "tournaments");
-  const standings = usePolled(`${league}:standings`, (o) => sports.getStandings(league, o));
+  // A tour with no points list (the LPGA's, the DP World Tour's on ESPN) has no list to pick players from here.
+  const hasList = sports.supports(league, "standings");
+  const standings = usePolled(`${league}:standings`, (o) => sports.getStandings(league, o), hasList);
   const groups = teamsByDivision(standings.data);
   const pointsRows = standings.data?.points?.rows ?? [];
   // Only the followed leagues' favourites: those kept from an unfollowed league are not on this step.
@@ -298,7 +300,13 @@ function TeamsStep() {
           onChange={setPicked}
         />
       )}
-      {standings.loading ? (
+      {!hasList ? (
+        <View style={[styles.padded, styles.errorBox]}>
+          <Text style={[styles.subtitle, { color: colors.text }]}>
+            {`There's no ${sports.leagueName(league)} player list to pick from. Star players later on their pages, from a tournament's leaderboard.`}
+          </Text>
+        </View>
+      ) : standings.loading ? (
         players ? (
           <ListSkeleton rows={8} />
         ) : (

@@ -1,19 +1,62 @@
-// ESPN's unofficial, keyless golf API: the season calendar from the site/v2 scoreboard, a tournament's leaderboard
-// and a player's scorecard from site.web's golf leaderboard, and season stats (FedEx Cup points and the leader boards)
-// from the "common" v3 API. Shapes: raw-types.ts; notes: CLAUDE.md.
-import type { StandingsBand, StatColumn } from "../../domain";
+// ESPN's unofficial, keyless golf API, the same for every tour under its slug: the season calendar from the site/v2
+// scoreboard, a tournament's leaderboard and a player's scorecard from site.web's golf leaderboard, and season stats
+// (FedEx Cup points and the leader boards, the PGA Tour's only) from the "common" v3 API. Shapes: raw-types.ts; notes:
+// CLAUDE.md.
+import type { LeagueId, StandingsBand, StatColumn } from "../../domain";
 
-export const LEAGUE = "pga" as const;
+/** One golf tour on ESPN: the same endpoints, under the tour's slug. */
+export interface GolfTour {
+  /** The app's league id. */
+  league: LeagueId;
+  /** ESPN's name for the tour in its URLs ("eur" for the DP World Tour). */
+  slug: string;
+  name: string;
+  /** In error messages ("LPGA API returned 503"). */
+  short: string;
+  /** The player overview's season split that is this tour's, shown as the season tiles; absent: none is. */
+  seasonSplit?: string;
+  /** The tour's points race, as the player page's rank list names it; absent: the race is not listed. */
+  pointsName?: string;
+}
 
-/** The scoreboard; only its `leagues[0].calendar` is read (see calendarUrl in adapter.ts). */
-export const SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard";
-/** `?league=pga&event=<id>`: the leaderboard, without hole-by-hole scores. */
-export const LEADERBOARD_URL = "https://site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard";
+export const PGA_TOUR = {
+  league: "pga",
+  slug: "pga",
+  name: "PGA Tour",
+  short: "PGA",
+  seasonSplit: "PGA Tour",
+  pointsName: "FedEx Cup points",
+} as const satisfies GolfTour;
+
+export const LPGA_TOUR = {
+  league: "lpga",
+  slug: "lpga",
+  name: "LPGA Tour",
+  short: "LPGA",
+  seasonSplit: "LPGA",
+} as const satisfies GolfTour;
+
+/** ESPN files the DP World Tour's players' season under "PGA Tour" only, so it has no season split of its own. */
+export const DP_WORLD_TOUR = {
+  league: "dpwt",
+  slug: "eur",
+  name: "DP World Tour",
+  short: "DP World Tour",
+} as const satisfies GolfTour;
+
+const SITE = "https://site.api.espn.com/apis/site/v2/sports/golf";
+const WEB = "https://site.web.api.espn.com/apis";
+
+/** The scoreboard; only its `leagues[0].calendar` is read (see calendar in adapter.ts). */
+export const scoreboardUrl = (tour: GolfTour) => `${SITE}/${tour.slug}/scoreboard`;
+/** `?league=<slug>&event=<id>`: the leaderboard, without hole-by-hole scores. */
+export const LEADERBOARD_URL = `${WEB}/site/v2/sports/golf/leaderboard`;
 /** `/<event>/playersummary?player=<id>`: one player's holes, round by round. */
-export const PLAYER_SUMMARY_URL = "https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard";
+export const playerSummaryUrl = (tour: GolfTour) => `${WEB}/site/v2/sports/golf/${tour.slug}/leaderboard`;
 /** `/<id>?region=us&lang=en` (bio) and `/<id>/overview` (season, ranks, recent events): the player page. */
-export const ATHLETES_URL = "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/athletes";
-export const STATS_URL = "https://site.web.api.espn.com/apis/common/v3/sports/golf/pga/statistics/byathlete";
+export const athletesUrl = (tour: GolfTour) => `${WEB}/common/v3/sports/golf/${tour.slug}/athletes`;
+/** Season stats: the PGA Tour's only (the LPGA's and the DP World Tour's come back empty). */
+export const STATS_URL = `${WEB}/common/v3/sports/golf/pga/statistics/byathlete`;
 
 /**
  * Every board, by the stat's name in the "general" group. `ascending`: lower is better (scoring average), so the
@@ -61,8 +104,8 @@ export const PLAYER_SEASON_LABELS: Readonly<Record<string, string>> = {
 };
 
 /** The ranks the player page lists, by stat name, in this order (the overview's and the bio's ranked stats). */
-export const PLAYER_RANKS: readonly { name: string; label: string; percent?: boolean }[] = [
-  { name: "cupPoints", label: "FedEx Cup points" },
+export const PLAYER_RANKS: readonly { name: string; label?: string; percent?: boolean; points?: true }[] = [
+  { name: "cupPoints", points: true }, // named after the tour's race (pointsName), left out without one
   { name: "scoringAverage", label: "Scoring average" },
   { name: "amount", label: "Earnings" },
   { name: "birdiesPerRound", label: "Birdies per round" },

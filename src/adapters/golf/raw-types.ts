@@ -253,7 +253,11 @@ export const RawAthleteOverviewSchema = z.object({
   statistics: minor(
     z.object({
       labels: z.array(z.string()),
-      splits: lenientArray(z.object({ displayName: z.string(), stats: z.array(z.string()) }), "statistics.splits"),
+      // A split the player has no line in comes without `stats` (the LPGA's Majors for Nelly Korda, 2026-12-07).
+      splits: lenientArray(
+        z.object({ displayName: z.string(), stats: z.array(z.string()).optional() }),
+        "statistics.splits",
+      ),
     }),
     "overview.statistics",
   ),
