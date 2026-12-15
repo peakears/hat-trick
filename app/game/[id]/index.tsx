@@ -20,6 +20,7 @@ import { TeamStatsCard } from "../../../src/ui/components/TeamStatsCard";
 import { TopPerformers } from "../../../src/ui/components/TopPerformers";
 import { GameVideos } from "../../../src/ui/components/GameVideos";
 import { ThreeStars } from "../../../src/ui/components/ThreeStars";
+import { ProbablesCard } from "../../../src/ui/components/ProbablesCard";
 import { localDate, teamRecord } from "../../../src/ui/common/format";
 import { eventWeekStart, withSpecialEvents } from "../../../src/ui/scores/special-events";
 import { useSpoilers } from "../../../src/ui/spoilers/spoiler-context";
@@ -159,6 +160,9 @@ export default function GameScreen() {
         </View>
 
         <GameEvent game={game} />
+
+        {/* Who is expected in net, before puck drop only (a league with probable starters). */}
+        {game.status === "scheduled" && sports.supports(league, "probables") && <ProbablesCard game={game} />}
 
         {/* Each period's score, the top performers and the team stats all give the score away: shielded. */}
         {!hidden && <PeriodTable game={game} />}

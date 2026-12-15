@@ -43,7 +43,7 @@ Every league (NHL, NBA, NFL and PGA Tour, where the sport has it):
 
 By league:
 
-- **NHL:** three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
 - **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
 - **PGA Tour:** the week's tournament on Scores, full leaderboards with the cut, hole-by-hole scorecards, the FedEx Cup and stat leaders
@@ -73,7 +73,7 @@ flowchart TB
     end
 
     phone -- "scores and stats" --> nhl["<b>NHL public API</b><br/>NHL data, logos, photos"]
-    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA, NFL and PGA Tour data,<br/>logos, photos"]
+    phone -- "scores and stats" --> espn["<b>ESPN public API</b><br/>NBA, NFL and PGA Tour data,<br/>NHL probable goalies, logos, photos"]
     phone -- "headlines, photos" --> news["<b>News outlets' public feeds</b><br/>only while News or a<br/>team page is open"]
     phone -. "update check,<br/>once a day at most" .-> gh["<b>GitHub Releases</b><br/>new versions of the app"]
 
@@ -89,7 +89,7 @@ No account, no ads, no analytics and no tracking. Your settings, favourite teams
 The app connects to only these places:
 
 - **The NHL's public API** and image server, for NHL data, logos and photos.
-- **ESPN's public API** and image server, for NBA, NFL and PGA Tour data, logos and photos, and only when you use those leagues (open them, or follow one of their teams or players).
+- **ESPN's public API** and image server, for NBA, NFL and PGA Tour data, logos and photos, and only when you use those leagues (open them, or follow one of their teams or players). For the NHL, only its scoreboard, for the probable goalies, while Scores shows a day with games still to start or an upcoming game's page is open.
 - **The news outlets' public feeds** listed in the app (Daily Faceoff, ESPN, Sportsnet, Yahoo Sports and others), and the photos they link to, only while News or a team page is open. The app reads headlines, links and times only; tapping a story opens it on the outlet's own site in a browser tab.
 - **GitHub**, at most once a day, to see whether a newer release exists (you can turn this off in Settings). An update is downloaded only when you tap Update, only from this project's GitHub releases, and Android's installer accepts it only if it is signed with the same release key.
 
@@ -118,6 +118,9 @@ Live scores keep checking while the app is closed, and Android requires an app d
 **Are scores delayed?**
 A little. The app asks for new data rather than having it pushed (there is no server): open screens refresh live games about every 20 seconds and the live score notification about every 30, on top of any delay in the league's own data.
 
+**The NBA, NFL or PGA Tour won't load, or NHL probable goalies are missing. Why?**
+Those come from ESPN's public API, which refuses requests from some VPN servers (Settings › About › Diagnostics then shows "NBA API returned 403", or "ESPN NHL API" for the goalies). Turn the VPN off for the app, or switch to another server, then pull down to refresh. The rest of the NHL comes from the NHL's own API and is not affected.
+
 **Something isn't working. How do I report it?**
 In the app, open Settings (the gear at the top right), then **About › Report a problem** opens a new GitHub issue with your app version filled in (you need a GitHub account). If scores or pages fail to load or look wrong, use **Report a problem** in **Settings › About › Diagnostics** instead: it also adds the problems the app had loading data to the issue. Nothing in that log leaves your phone unless you report or share it. You can also [open an issue](https://github.com/peakears/hat-trick/issues/new) directly.
 
@@ -127,7 +130,6 @@ What each version added is on the [Releases page](https://github.com/peakears/ha
 
 Planned (each links to its issue):
 
-- [Starting goalies](https://github.com/peakears/hat-trick/issues/30) on upcoming games
 - [French translation](https://github.com/peakears/hat-trick/issues/86), with French team, city and arena names from the NHL API
 - [Betting odds](https://github.com/peakears/hat-trick/issues/7), if a usable source exists (off by default)
 - [More customization](https://github.com/peakears/hat-trick/issues/53) in Settings (colours, what each game card shows)

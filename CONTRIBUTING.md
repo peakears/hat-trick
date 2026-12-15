@@ -170,8 +170,9 @@ How strict to be with each field:
 Every adapter must pass [`src/contract/league-adapter.contract.ts`](src/contract/league-adapter.contract.ts). In your test file, call `runLeagueAdapterContract()` with an adapter served from your fixtures, one whose requests always fail, and the dates and ids you recorded.
 
 - **Required:** `getScores`, `getStandings`, `getLeaders`, and a `name` ("National Basketball Association").
-- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`, `getTournaments` (with `getTournament`; pass `tournamentDates` covering a tournament before, during and after) and `getScorecard` (pass `scorecards`). Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
+- **Optional features**, one method each (`LeagueFeature` in `domain.ts`): `getGameDetail` (game page and box score), `getPlays` (play-by-play), `getTeam`, `getPlayer`, `getSpotlight`, `getSpecialEvents`, `getProbables` (probable starters by matchup, in your team ids; pass `probableDates`, one with starters named), `getTournaments` (with `getTournament`; pass `tournamentDates` covering a tournament before, during and after) and `getScorecard` (pass `scorecards`). Leave a method out and the app hides everything that leads to it (game cards stop opening a page, for example). The suite skips it too; pass `[]` for its inputs.
 - Start with the three required screens, ship, then add the pages one at a time.
+- **A feature from a second source**: if the league's own API lacks something another keyless API has (the NHL's probable goalies come from ESPN), keep that source's schemas, mappers and fixtures in a subfolder (`src/adapters/nhl/espn/`), let only `adapter.ts` call both, and join them through domain values (dates, your team ids), never raw shapes. Make it its own optional feature, so a failure there hides only that feature.
 
 ### 5. Describe the league's differences as data
 

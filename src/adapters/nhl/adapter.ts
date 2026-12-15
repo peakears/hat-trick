@@ -19,7 +19,9 @@ import type {
   Standings,
   TeamDetail,
   PeriodScore,
+  Probables,
 } from "../../domain";
+import { EspnSource } from "../espn/source";
 import { NhlClient, type NhlClientOptions } from "./client";
 import { GOALIE_LEADER_CATEGORIES, LEAGUE, SKATER_LEADER_CATEGORIES } from "./constants";
 import {
@@ -55,13 +57,20 @@ import {
   RawStandingsResponseSchema,
 } from "./raw-types";
 import { parseResponse } from "./validate";
+import { ESPN_SCOREBOARD_URL } from "./espn/constants";
+import { mapProbables } from "./espn/mappers";
+import { RawEspnScoreboardSchema } from "./espn/raw-types";
 
 export interface NhlAdapterOptions extends NhlClientOptions {
   /** Called for each minor field the API returned in an unexpected shape. Defaults to console.warn. */
   onWarning?: (warning: AdapterWarning) => void;
 }
 
-/** Orchestrates endpoints; validation lives in raw-types.ts, shape conversion in mappers.ts. */
+/**
+ * Orchestrates endpoints; validation lives in raw-types.ts, shape conversion in mappers.ts. Two sources: the NHL API
+ * for everything but the probable goalies, which come from ESPN's scoreboard (espn/, its own schemas and mappers).
+ * This is the only file that knows both; their data meets as domain values (dates, NHL team codes), never raw.
+ */
 export class NhlAdapter implements LeagueAdapter {
   readonly league = LEAGUE;
   readonly name = "National Hockey League";
@@ -72,10 +81,17 @@ export class NhlAdapter implements LeagueAdapter {
   ];
 
   private readonly client: NhlClient;
+  /** ESPN, for the probable goalies only. Its errors and warnings name it "ESPN NHL", apart from the NHL API's. */
+  private readonly espn: EspnSource;
   private readonly onWarning: (warning: AdapterWarning) => void;
 
   constructor(options: NhlAdapterOptions = {}) {
     this.client = new NhlClient(options);
+    this.espn = new EspnSource("ESPN NHL", {
+      fetch: options.fetch,
+      timeoutMs: options.timeoutMs,
+      onWarning: options.onWarning,
+    });
     this.onWarning = options.onWarning ?? ((w) => console.warn(`[nhl] ${w.message} (${w.url})`));
   }
 
@@ -116,6 +132,12 @@ export class NhlAdapter implements LeagueAdapter {
 
   async getSpecialEvents(date: string, options?: RequestOptions): Promise<SpecialEvents> {
     return mapSpecialEvents(await this.fetch(`/schedule/${date}`, RawScheduleSchema, options));
+  }
+
+  /** From ESPN: the NHL API names no goalie before a game. ESPN's dates are the league's, as `/score/{date}`. */
+  async getProbables(date: string, options?: RequestOptions): Promise<Probables> {
+    const url = `${ESPN_SCOREBOARD_URL}?dates=${date.replaceAll("-", "")}`;
+    return mapProbables(await this.espn.get(url, RawEspnScoreboardSchema, options));
   }
 
   async getSpotlight(options?: RequestOptions): Promise<SpotlightEntry[]> {
