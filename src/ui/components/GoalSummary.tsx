@@ -12,11 +12,12 @@ import {
   seasonGoalLabel,
 } from "../game/goals";
 import { tabular, useColors, DIVIDER } from "../theme/theme";
+import { PlayerHeadshot } from "./PlayerHeadshot";
 import { goalVideoLabel, isOpenableVideoUrl } from "../game/videos";
 import { openVideo } from "../game/videos-native";
 
 /**
- * Goal-by-goal summary: time, team, scorer with their goal of the game ("(2)") and tags ("PP", "Hat trick"), which
+ * Goal-by-goal summary: time, team, the scorer's photo (initials without one), scorer with their goal of the game ("(2)") and tags ("PP", "Hat trick"), which
  * goal of the season it was ("9th goal"), assists, the score after the goal, and a play button when the league has
  * the goal's video (opened in a browser tab).
  */
@@ -41,6 +42,9 @@ export function GoalSummary({ goals }: { goals: Goal[] }) {
               <View key={`${goal.time}-${goal.scorer.id}-${i}`} style={styles.row}>
                 <Text style={[styles.time, tabular, { color: colors.muted }]}>{goal.time}</Text>
                 <Text style={[styles.team, { color: colors.text }]}>{goal.teamId}</Text>
+                <View style={styles.photo}>
+                  <PlayerHeadshot player={goal.scorer} size={32} />
+                </View>
                 <View style={styles.main}>
                   {/* Two lines: a long name with tags ("PP · Hat trick") can run long on narrow screens. */}
                   <Text style={[styles.scorer, { color: colors.text }]} numberOfLines={2}>
@@ -93,6 +97,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", paddingVertical: 5 },
   time: { width: 46, fontSize: 13 },
   team: { width: 42, fontSize: 13, fontWeight: "700" },
+  photo: { marginRight: 10 },
   main: { flex: 1 },
   scorer: { fontSize: 14 },
   season: { fontSize: 12, fontWeight: "600", marginTop: 1 },

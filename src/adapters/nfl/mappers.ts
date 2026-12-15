@@ -377,19 +377,55 @@ function scoringTag(name: string | undefined): string | undefined {
   return name.charAt(0) + name.slice(1).toLowerCase();
 }
 
+/**
+ * The scorer of a scoring play, from its text: ESPN names no player on it, but the text starts with the scorer's full
+ * name ("Christian Watson 6 Yd pass from Jordan Love (Trey Smack Kick)": the receiver; "Brandon McManus 43 Yd Field
+ * Goal"). Matched against the scoring team's players in the box score, the longest name first, so "Josh Allen" never
+ * stands for "Josh Allen Jr.". Undefined when no player of that team starts the text (a safety, a name ESPN spells
+ * differently).
+ */
+export function scorerFromText(text: string, players: readonly Player[]): Player | undefined {
+  const t = text.trim();
+  return [...players]
+    .sort((a, b) => b.name.length - a.name.length)
+    .find((p) => t === p.name || t.startsWith(`${p.name} `));
+}
+
+/** Everyone in a team's box score, once each, with their photo. */
+function boxscorePlayers(raw: RawBoxscoreTeam | undefined): Player[] {
+  if (!raw) return [];
+  const byId = new Map<string, Player>();
+  for (const group of raw.statistics ?? []) {
+    for (const a of group.athletes ?? []) {
+      if (!byId.has(a.athlete.id)) byId.set(a.athlete.id, player(a.athlete, raw.team.abbreviation));
+    }
+  }
+  return [...byId.values()];
+}
+
 function scoringPlays(raw: RawSummary): Play[] {
-  return (raw.scoringPlays ?? []).map((p) => ({
-    id: p.id,
-    period: p.period.number,
-    periodLabel: periodLabel(p.period.number),
-    time: p.clock.displayValue,
-    kind: "score",
-    teamId: p.team.abbreviation,
-    text: p.text.trim(),
-    tag: scoringTag(p.scoringType?.displayName),
-    awayScore: p.awayScore,
-    homeScore: p.homeScore,
-  }));
+  const roster = new Map<string, Player[]>();
+  const playersOf = (teamId: string) => {
+    if (!roster.has(teamId)) {
+      roster.set(teamId, boxscorePlayers(raw.boxscore?.players?.find((p) => p.team.abbreviation === teamId)));
+    }
+    return roster.get(teamId)!;
+  };
+  return (raw.scoringPlays ?? []).map((p) =>
+    compact({
+      id: p.id,
+      period: p.period.number,
+      periodLabel: periodLabel(p.period.number),
+      time: p.clock.displayValue,
+      kind: "score",
+      teamId: p.team.abbreviation,
+      text: p.text.trim(),
+      tag: scoringTag(p.scoringType?.displayName),
+      player: scorerFromText(p.text, playersOf(p.team.abbreviation)),
+      awayScore: p.awayScore,
+      homeScore: p.homeScore,
+    }),
+  );
 }
 
 /** Each quarter's points, from the header's linescores (one per quarter started), while live or final. */

@@ -296,6 +296,11 @@ export interface Play {
   teamId?: string;
   /** "C. Cowan (8) snap shot, assists: A. Matthews (18), M. Rielly (12)", in the league's terms. */
   text: string;
+  /**
+   * The player the play is about, with their photo, when the adapter can name one: a football score's scorer (the
+   * runner, the receiver, the kicker). Absent otherwise.
+   */
+  player?: Player;
   /** "Power play", "Empty net": how a score was scored, when it was not the usual way. */
   tag?: string;
   /** The score right after a scoring play. */
