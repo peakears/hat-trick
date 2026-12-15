@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.15.0](https://github.com/peakears/hat-trick/compare/v1.14.1...v1.15.0) (2026-12-15)
+
+
+### Features
+
+* **golf:** add the LPGA and DP World tours, and pick the league from a sheet ([#204](https://github.com/peakears/hat-trick/issues/204)) ([5f0b8b7](https://github.com/peakears/hat-trick/commit/5f0b8b7959f01a0987d17c958fffae6a4625c779)), refs [#182](https://github.com/peakears/hat-trick/issues/182)
+* **nhl:** probable goalies on upcoming games, from ESPN ([#206](https://github.com/peakears/hat-trick/issues/206)) ([199c5f6](https://github.com/peakears/hat-trick/commit/199c5f6aaeed114552ee2ad6f4b1f5769c1af9e4))
+
 ## [1.14.1](https://github.com/peakears/hat-trick/compare/v1.14.0...v1.14.1) (2026-12-07)
 
 
