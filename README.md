@@ -44,9 +44,9 @@ Every league (NHL, NBA, NFL and the golf tours, where the sport has it):
 
 By league:
 
-- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal (with the scorer's photo) and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
-- **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
+- **NFL:** down and distance with the red zone marked, every score with the scorer's photo and the score after it, and passing, rushing, receiving, defence and kicking tables
 - **Golf (PGA Tour, LPGA Tour, DP World Tour):** the week's tournaments on Scores, full leaderboards with the cut, hole-by-hole scorecards and player pages; the FedEx Cup and stat leaders for the PGA Tour
 
 ## Install

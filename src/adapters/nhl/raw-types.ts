@@ -73,6 +73,8 @@ export const RawGoalSchema = z.object({
   playerId: z.number(),
   name: LocalizedSchema, // abbreviated scorer, "M. Zuccarello"
   teamAbbrev: z.string(),
+  // The scorer's photo. Verified on 2026-11-17, on every goal in /score: "https://assets.nhle.com/mugs/nhl/20262027/LAK/8475692.png".
+  mugshot: str("goals.mugshot"),
   goalsToDate: num("goals.goalsToDate"), // the scorer's season total including this goal
   goalModifier: str("goals.goalModifier"),
   strength: str("goals.strength"),
