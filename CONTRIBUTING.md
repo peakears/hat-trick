@@ -30,7 +30,7 @@ npx expo run:android --variant release
 
 This builds the native project into `android/` (not committed) and installs the app. The release build is signed with a debug key, which is fine for your own devices. Android will not install it over an APK from the releases page (different key), so uninstall that first.
 
-The NHL, the NBA, the NFL, the golf tours and the news feeds need no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
+The NHL, the PWHL, the NBA, the NFL, the golf tours and the news feeds need no API key or signup. Leagues added later may need a key; you will enter it in the app's settings, where it stays on your device. Never commit API keys to the repo.
 
 ## How it works
 
@@ -51,9 +51,11 @@ flowchart BT
         espn["<b>src/adapters/espn/</b><br/>shared fetch and validation"]
         nba["<b>src/adapters/nba/</b><br/>map"]
         nfl["<b>src/adapters/nfl/</b><br/>map"]
+        pwhl["<b>src/adapters/pwhl/</b><br/>map"]
         golf["<b>src/adapters/golf/</b><br/>map (golf tours)"]
         espn --> nba
         espn --> nfl
+        espn --> pwhl
         espn --> golf
     end
 
@@ -72,6 +74,7 @@ flowchart BT
     nhl --> domain
     nba --> domain
     nfl --> domain
+    pwhl --> domain
     golf --> domain
     feeds --> newsrc --> data
     domain --> data
@@ -87,7 +90,7 @@ flowchart BT
 - `src/domain.ts`: league-agnostic types and the `LeagueAdapter` contract
 - `src/registry.ts`: looks up an adapter by league id
 - `src/adapters/nhl/`: the NHL adapter
-- `src/adapters/nba/`, `src/adapters/nfl/` and `src/adapters/golf/`: the NBA, NFL and golf (PGA Tour, LPGA Tour, DP World Tour) adapters, which share ESPN's client in `src/adapters/espn/`
+- `src/adapters/nba/`, `src/adapters/nfl/`, `src/adapters/pwhl/` and `src/adapters/golf/`: the NBA, NFL, PWHL and golf (PGA Tour, LPGA Tour, DP World Tour) adapters, which share ESPN's client in `src/adapters/espn/`
 - `src/news/`: News, read from the outlets' RSS and Atom feeds listed in `sources.ts` and merged into one row per story (beside the adapters, as it is not a league's API)
 - `src/data/`: on-device cache; refreshes live games every 20 seconds, keeps finished games for days, and serves the last known data when offline
 - `src/ui/`: React Native pieces shared by screens, one folder per feature (data and polling, settings, scores, game, standings, tournament, news, notifications, updates and more) plus shared components

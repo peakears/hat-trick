@@ -407,7 +407,9 @@ export function runLeagueAdapterContract(options: ContractOptions): void {
       it.each(inputs.teamIds)("returns season stats and nearby games for %s", async (teamId) => {
         const detail: TeamDetail = await makeAdapter().getTeam!(teamId);
         expect(detail.teamId).toBe(teamId);
-        expect(detail.stats.length).toBeGreaterThan(0);
+        // Season stats, unless the league has no player pages and so no player stats (the PWHL's page is its games).
+        if (has("player")) expect(detail.stats.length).toBeGreaterThan(0);
+        else expect((detail.recent ?? []).length + (detail.upcoming ?? []).length).toBeGreaterThan(0);
         for (const table of detail.stats) {
           expectStatTable(table, league);
           expect(table.rows.length, `${table.title} has no empty tables`).toBeGreaterThan(0);
