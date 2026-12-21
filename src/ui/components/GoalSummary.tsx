@@ -53,7 +53,7 @@ export function GoalSummary({ goals, teams }: { goals: Goal[]; teams: Team[] }) 
                   <PlayerHeadshot
                     player={goal.scorer}
                     size={36}
-                    ring={team && teamAccent(team.league, team.id, colors.card)}
+                    tint={team && teamAccent(team.league, team.id, colors.card)}
                   />
                   {badge && (
                     <View style={[styles.badge, { backgroundColor: colors.card }]}>
