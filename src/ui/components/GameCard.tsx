@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Game, GameSide, Probables } from "../../domain";
@@ -17,6 +18,7 @@ import { showLiveDetail, situationText, standoutText } from "../scores/game-card
 import { probablesFor, probablesLine } from "../probables/probables";
 import { ChannelLine } from "./ChannelLine";
 import { FlashScore } from "./FlashScore";
+import { LiveBadge } from "./LiveBadge";
 import { PeriodTable } from "./PeriodTable";
 import { RevealButton } from "./ShieldUi";
 import { SituationLine } from "./SituationLine";
@@ -104,6 +106,13 @@ export function GameCard({
             {hidden ? "•" : (side.score ?? "-")}
           </FlashScore>
         )}
+        {showScores && (
+          // A marker beside the winner of a finished game. `won` is undefined while the shield hides the game, so it
+          // never gives the result away; the slot is kept for both rows so the scores stay lined up.
+          <View style={styles.winnerMark} accessible={false}>
+            {game.status === "final" && won === which && <Ionicons name="caret-back" size={14} color={colors.text} />}
+          </View>
+        )}
       </View>
     );
   };
@@ -131,7 +140,7 @@ export function GameCard({
           {row(game.home, "home")}
         </View>
         <View style={[styles.status, { borderLeftColor: colors.border }]}>
-          {live && <Text style={[styles.liveDot, { color: colors.live }]}>● LIVE</Text>}
+          {live && <LiveBadge />}
           <Text style={[styles.statusText, tabular, { color: live ? colors.text : colors.muted }]}>{statusLabel}</Text>
           {hidden && <RevealButton label="Show score" onPress={() => spoilers.reveal(game.id)} />}
         </View>
@@ -186,7 +195,8 @@ const styles = StyleSheet.create({
   bold: { fontWeight: "700" },
   record: { fontSize: 13, fontWeight: "600", marginRight: 12 },
   // Room for two digits keeps the scores lined up; the number sits at the right and the flash glow hugs it.
-  scoreBox: { marginRight: 12, minWidth: 28, alignItems: "flex-end" },
+  scoreBox: { marginRight: 2, minWidth: 28, alignItems: "flex-end" },
+  winnerMark: { width: 14, marginRight: 10, alignItems: "center" },
   score: { fontSize: 22, textAlign: "right" },
   status: {
     width: 96,
@@ -195,7 +205,6 @@ const styles = StyleSheet.create({
     borderLeftWidth: StyleSheet.hairlineWidth,
     gap: 2,
   },
-  liveDot: { fontSize: 11, fontWeight: "700" },
   league: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5, marginBottom: -4 },
   detail: { gap: 8, paddingHorizontal: 14, paddingBottom: 12 },
   standout: { fontSize: 13 },
