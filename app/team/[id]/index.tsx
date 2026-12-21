@@ -21,13 +21,16 @@ import { gameRoute } from "../../../src/ui/common/routes";
 import {
   findStandingRow,
   gamesBehindLabel,
+  differenceTone,
   goalDifferentialLabel,
   rankLine,
   splitLines,
+  streakTone,
   teamGameLine,
   teamGameSpoken,
   visibleGames,
   winPercentLabel,
+  type Tone,
 } from "../../../src/ui/team/team";
 import { tabular, useColors, DIVIDER } from "../../../src/ui/theme/theme";
 import { usePolled } from "../../../src/ui/data/use-polled";
@@ -50,19 +53,20 @@ function recordParts(row: StandingRow): { label: string; value: number }[] {
 }
 
 /** The smaller numbers under the record, skipping any the league does not have. */
-function statTiles(row: StandingRow, terms: Standings["scoreTerms"]): { label: string; value: string }[] {
+function statTiles(row: StandingRow, terms: Standings["scoreTerms"]): { label: string; value: string; tone?: Tone }[] {
   const tiles = [
     { label: "Games", value: row.gamesPlayed.toString() },
     { label: "Points", value: row.points?.toString() },
     { label: "Win %", value: row.winPercent === undefined ? undefined : winPercentLabel(row.winPercent) },
     { label: "Games back", value: row.gamesBehind === undefined ? undefined : gamesBehindLabel(row.gamesBehind) },
-    { label: "Streak", value: row.streak },
+    { label: "Streak", value: row.streak, tone: streakTone(row.streak) },
     {
       label: terms?.difference ?? "Goal diff",
       value: row.goalDifferential === undefined ? undefined : goalDifferentialLabel(row.goalDifferential),
+      tone: row.goalDifferential === undefined ? undefined : differenceTone(row.goalDifferential),
     },
   ];
-  return tiles.filter((t): t is { label: string; value: string } => t.value !== undefined);
+  return tiles.filter((t): t is { label: string; value: string; tone?: Tone } => t.value !== undefined);
 }
 
 /** One game as a single line from this team's side: date, opponent, and the result, live score or start time. */
@@ -285,7 +289,16 @@ export default function TeamScreen() {
           <View style={[styles.tiles, { borderTopColor: colors.border }]}>
             {statTiles(row, standings.data.scoreTerms).map((t) => (
               <View key={t.label} style={styles.tile}>
-                <Text style={[styles.tileValue, tabular, { color: colors.text }]}>{t.value}</Text>
+                {/* Colour only adds to the text ("W3", "+8"), which says the same. */}
+                <Text
+                  style={[
+                    styles.tileValue,
+                    tabular,
+                    { color: t.tone === "good" ? colors.win : t.tone === "bad" ? colors.live : colors.text },
+                  ]}
+                >
+                  {t.value}
+                </Text>
                 <Text style={[styles.tileLabel, { color: colors.muted }]}>{t.label}</Text>
               </View>
             ))}
