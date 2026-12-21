@@ -280,14 +280,36 @@ describe("NHL adapter", () => {
       ]);
     });
 
-    it("gives the game each period's goals from the scores, and no team stats or performers (it has three stars)", async () => {
+    it("gives the game each period's goals from the scores, and no performers (it has three stars)", async () => {
       const detail = await fixtureAdapter().adapter.getGameDetail("2026020333");
       expect(detail.game.periods).toEqual([
         { label: "1st", away: 1, home: 0 },
         { label: "2nd", away: 1, home: 0 },
         { label: "3rd", away: 1, home: 0 },
       ]);
-      expect([detail.teamStats, detail.performers, detail.attendance]).toEqual([undefined, undefined, undefined]);
+      expect([detail.performers, detail.attendance]).toEqual([undefined, undefined]);
+    });
+
+    it("sums the team stats from the box score's skaters, away then home", async () => {
+      const { teamStats } = await fixtureAdapter().adapter.getGameDetail("2026020333");
+      // The faceoffs are not here: the box score has only each player's percentage.
+      expect(teamStats?.map((l) => [l.label, l.away, l.home])).toEqual([
+        ["Shots on goal", "22", "29"],
+        ["Hits", "18", "28"],
+        ["Blocked shots", "16", "15"],
+        ["Takeaways", expect.any(String), expect.any(String)],
+        ["Giveaways", "11", "19"],
+        ["Penalty minutes", "4", "4"],
+      ]);
+      expect(teamStats?.[0]).toMatchObject({ awayValue: 22, homeValue: 29 });
+    });
+
+    it("counts each team's faceoff wins from the play-by-play, as a percentage", async () => {
+      const plays = await fixtureAdapter().adapter.getPlays("2026020333");
+      // 59 faceoffs: 24 won by the away team and 35 by the home team.
+      expect(plays.teamStats).toEqual([
+        { label: "Faceoff %", away: "40.7%", home: "59.3%", awayValue: 24, homeValue: 35 },
+      ]);
     });
 
     it("includes the channels in the box score's game", async () => {
