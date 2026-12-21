@@ -17,7 +17,7 @@ import { PenaltySummary } from "../../../src/ui/components/PenaltySummary";
 import { GameInfoLines } from "../../../src/ui/components/GameInfoLines";
 import { PeriodTable } from "../../../src/ui/components/PeriodTable";
 import { PeriodTallies } from "../../../src/ui/components/PeriodTallies";
-import { TeamStatsCard } from "../../../src/ui/components/TeamStatsCard";
+import { GameTeamStats } from "../../../src/ui/components/TeamStatsCard";
 import { TopPerformers } from "../../../src/ui/components/TopPerformers";
 import { GameVideos } from "../../../src/ui/components/GameVideos";
 import { ThreeStars } from "../../../src/ui/components/ThreeStars";
@@ -184,7 +184,7 @@ export default function GameScreen() {
         {/* Each period's score, the top performers and the team stats all give the score away: shielded. */}
         {!hidden && <PeriodTable game={game} />}
         {!hidden && performers && <TopPerformers performers={performers} />}
-        {!hidden && teamStats && <TeamStatsCard game={game} stats={teamStats} />}
+        {!hidden && teamStats && <GameTeamStats game={game} stats={teamStats} />}
 
         {/* Not shielded: the rows name no score or player, and opening a video is the user's choice. */}
         <GameVideos videos={videos} />

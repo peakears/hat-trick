@@ -1,16 +1,32 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Game, TeamStatLine } from "../../domain";
-import { awayShare, teamStatSpoken } from "../game/game-page";
+import { awayShare, teamStatSpoken, withPlayStats } from "../game/game-page";
+import { useSportsData } from "../data/sports-data-context";
+import { usePolled } from "../data/use-polled";
+import { matchupAccents } from "../theme/team-colors";
 import { scoreFontSemiBold } from "../theme/fonts";
 import { DIVIDER, useColors } from "../theme/theme";
 
 /**
+ * The game's team stats, plus the lines the play-by-play adds (hockey's faceoff %) once it has loaded: it is the same
+ * cache entry as the play-by-play card, so it costs no request, and the card is just shorter while it loads or if it
+ * fails. Only a game that has started has plays to read.
+ */
+export function GameTeamStats({ game, stats }: { game: Game; stats: TeamStatLine[] }) {
+  const sports = useSportsData();
+  const reads = game.status !== "scheduled" && sports.supports(game.league, "plays");
+  const plays = usePolled(`${game.league}:plays:${game.id}`, (o) => sports.getPlays(game.league, game.id, o), reads);
+  return <TeamStatsCard game={game} stats={withPlayStats(stats, plays.data?.teamStats)} />;
+}
+
+/**
  * The teams side by side: one line per stat, away on the left and home on the right, with a bar split by each
- * team's share when the stat compares as numbers. The adapter picks and words the stats. The caller hides it
+ * team's share when the stat compares as numbers, in each team's colour. The adapter picks and words the stats. The caller hides it
  * behind the spoiler shield.
  */
 export function TeamStatsCard({ game, stats }: { game: Game; stats: TeamStatLine[] }) {
   const colors = useColors();
+  const accents = matchupAccents([game.away.team, game.home.team], colors.card);
   if (stats.length === 0) return null;
   return (
     <View style={[styles.card, { backgroundColor: colors.card }]}>
@@ -40,8 +56,18 @@ export function TeamStatsCard({ game, stats }: { game: Game; stats: TeamStatLine
             </View>
             {share !== undefined && (
               <View style={styles.bar}>
-                <View style={[styles.segment, { flex: share, backgroundColor: colors.accent }]} />
-                <View style={[styles.segment, { flex: 1 - share, backgroundColor: colors.cardBorder }]} />
+                <View
+                  style={[
+                    styles.segment,
+                    { flex: share, backgroundColor: accents[game.away.team.id] ?? colors.accent },
+                  ]}
+                />
+                <View
+                  style={[
+                    styles.segment,
+                    { flex: 1 - share, backgroundColor: accents[game.home.team.id] ?? colors.cardBorder },
+                  ]}
+                />
               </View>
             )}
           </View>
@@ -61,6 +87,6 @@ const styles = StyleSheet.create({
   value: { width: 56, fontSize: 16 },
   right: { textAlign: "right" },
   label: { flex: 1, textAlign: "center", fontSize: 13 },
-  bar: { flexDirection: "row", height: 4, gap: 3 },
-  segment: { borderRadius: 2 },
+  bar: { flexDirection: "row", height: 6, gap: 3 },
+  segment: { borderRadius: 3 },
 });

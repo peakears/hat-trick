@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Game } from "../../domain";
-import { attendanceLabel, awayShare, periodSpoken, periodsScroll, tallySpoken, teamStatSpoken } from "./game-page";
+import {
+  attendanceLabel,
+  awayShare,
+  withPlayStats,
+  periodSpoken,
+  periodsScroll,
+  tallySpoken,
+  teamStatSpoken,
+} from "./game-page";
 
 const team = (name: string) => ({ id: name, league: "nba", name, abbrev: name });
 const game = { away: { team: team("Nuggets"), score: 151 }, home: { team: team("Bulls"), score: 145 } } as Game;
@@ -46,5 +54,19 @@ describe("game page helpers", () => {
     expect(attendanceLabel(19360)).toBe("19,360");
     expect(attendanceLabel(950)).toBe("950");
     expect(attendanceLabel(1234567)).toBe("1,234,567");
+  });
+
+  it("puts the plays' stat lines after the first, and leaves the stats alone without them", () => {
+    const line = (label: string) => ({ label, away: "1", home: "2" });
+    const stats = [line("Shots on goal"), line("Hits")];
+    expect(withPlayStats(stats, [line("Faceoff %")]).map((l) => l.label)).toEqual([
+      "Shots on goal",
+      "Faceoff %",
+      "Hits",
+    ]);
+    expect(withPlayStats(stats, undefined)).toBe(stats);
+    expect(withPlayStats(stats, [])).toBe(stats);
+    // Not twice if the game's stats already have it.
+    expect(withPlayStats([line("Faceoff %")], [line("Faceoff %")])).toHaveLength(1);
   });
 });
