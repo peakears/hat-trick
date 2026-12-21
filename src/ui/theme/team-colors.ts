@@ -20,20 +20,63 @@ function mix(color: string, towardWhite: boolean, share: number): string {
 }
 
 /**
- * The team's colour that reads on `background`: its main colour, else its alternate (the Bruins' black on a dark card
- * is gold), else the main colour lightened (on a dark background; darkened on a light one) just enough to read, so a
- * navy team still gets a blue mark. Undefined for a team with no colours (the PWHL and golf's players, or a team
- * added since the table was made).
+ * The colours of a team that read on `background`, best first: its main colour, then its alternate (the Bruins' black
+ * on a dark card is gold); then each lightened (on a dark background; darkened on a light one) just enough to read, so a
+ * navy team still gets a blue mark. Empty for a team with no colours (golf's players, or
+ * a team added since the table was made).
  */
-export function teamAccent(league: string, teamId: string, background: string): string | undefined {
+function accentOptions(league: string, teamId: string, background: string): string[] {
   const colors = TEAM_COLORS[`${league}:${teamId}`];
-  if (!colors) return undefined;
-  const direct = colors.find((color) => contrastRatio(color, background) >= MARK_CONTRAST);
-  if (direct) return direct;
+  if (!colors) return [];
   const towardWhite = luminance(background) < 0.5;
-  for (let share = 0.1; share <= 1; share += 0.1) {
-    const shade = mix(colors[0], towardWhite, share);
-    if (contrastRatio(shade, background) >= MARK_CONTRAST) return shade;
+  const readable = (color: string) => {
+    if (contrastRatio(color, background) >= MARK_CONTRAST) return color;
+    for (let share = 0.1; share <= 1; share += 0.1) {
+      const shade = mix(color, towardWhite, share);
+      if (contrastRatio(shade, background) >= MARK_CONTRAST) return shade;
+    }
+    return undefined;
+  };
+  // Colours that read as they are come first; a lightened one is the fallback, for the team's own mark and to tell
+  // two teams apart.
+  const direct = colors.filter((color) => contrastRatio(color, background) >= MARK_CONTRAST);
+  const shaded = colors.map(readable).filter((color): color is string => color !== undefined);
+  return [...new Set([...direct, ...shaded])];
+}
+
+/** The team's colour that reads on `background`. Undefined for a team with no colours. */
+export function teamAccent(league: string, teamId: string, background: string): string | undefined {
+  return accentOptions(league, teamId, background)[0];
+}
+
+/** How far apart two colours must be (distance in RGB, of 441 at most) to tell the teams apart at a glance. */
+const DISTINCT = 110;
+
+export function distance(a: string, b: string): number {
+  const channel = (color: string, i: number) => parseInt(color.slice(1 + i * 2, 3 + i * 2), 16);
+  return Math.hypot(channel(a, 0) - channel(b, 0), channel(a, 1) - channel(b, 1), channel(a, 2) - channel(b, 2));
+}
+
+/**
+ * The colours for the two teams of one game, by team id. Teams that share a colour (two blue teams, a Maple Leafs and
+ * Oilers game) would be impossible to tell apart, so the home team falls back to its alternate colour, then the away
+ * team to its own, until the two differ; when no pair does, each keeps its first choice.
+ */
+export function matchupAccents(
+  teams: { league: string; id: string }[],
+  background: string,
+): Record<string, string | undefined> {
+  const options = teams.map((team) => accentOptions(team.league, team.id, background));
+  let chosen = options.map((list) => list[0]);
+  if (teams.length === 2 && options[0].length > 0 && options[1].length > 0) {
+    outer: for (const away of options[0]) {
+      for (const home of options[1]) {
+        if (distance(away, home) >= DISTINCT) {
+          chosen = [away, home];
+          break outer;
+        }
+      }
+    }
   }
-  return undefined;
+  return Object.fromEntries(teams.map((team, i) => [team.id, chosen[i]]));
 }

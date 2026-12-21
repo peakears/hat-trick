@@ -12,6 +12,7 @@ import {
   visiblePenalties,
 } from "../game/penalties";
 import { tabular, useColors, DIVIDER } from "../theme/theme";
+import { matchupAccents } from "../theme/team-colors";
 import { TeamMark } from "./TeamMark";
 
 /**
@@ -33,6 +34,7 @@ export function PenaltySummary({
   teams: Team[];
 }) {
   const colors = useColors();
+  const accents = matchupAccents(teams, colors.card);
   const [expanded, setExpanded] = useState(false);
   // Matched on the whole list, so a goal is never given to the wrong penalty while some are hidden.
   const ppGoals = powerPlayGoals(penalties, goals);
@@ -67,7 +69,7 @@ export function PenaltySummary({
                 <Text style={[styles.time, tabular, { color: colors.muted }]}>{penalty.time}</Text>
                 <View style={styles.team}>
                   {team ? (
-                    <TeamMark team={team} size={28} />
+                    <TeamMark team={team} size={28} accent={accents[team.id]} />
                   ) : (
                     <Text style={[styles.teamCode, { color: colors.text }]}>{penalty.teamId}</Text>
                   )}
