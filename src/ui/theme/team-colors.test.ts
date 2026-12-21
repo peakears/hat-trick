@@ -66,6 +66,13 @@ describe("team colours", () => {
     expect(r).toBeGreaterThan(b);
   });
 
+  it("keep a navy team blue on a dark card, not white", () => {
+    // The Maple Leafs' navy lightened until it reads; their white alternate is only for a clash.
+    const mark = teamAccent("nhl", "TOR", colorsFor("dark", "blue").card)!;
+    const [r, , b] = [1, 3, 5].map((i) => parseInt(mark.slice(i, i + 2), 16));
+    expect(b).toBeGreaterThan(r + 40);
+  });
+
   it("have nothing for a team or league with no colours", () => {
     expect(teamAccent("pwhl", "TOR", "#ffffff")).toBeUndefined();
     expect(teamAccent("nhl", "XXX", "#ffffff")).toBeUndefined();
