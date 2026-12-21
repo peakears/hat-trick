@@ -32,6 +32,7 @@ import {
   winPercentLabel,
   type Tone,
 } from "../../../src/ui/team/team";
+import { teamAccent } from "../../../src/ui/theme/team-colors";
 import { tabular, useColors, DIVIDER } from "../../../src/ui/theme/theme";
 import { usePolled } from "../../../src/ui/data/use-polled";
 import { useScoresToday } from "../../../src/ui/scores/use-today";
@@ -235,6 +236,8 @@ export default function TeamScreen() {
   if (!row) return <Empty message="This team isn't in the standings." />;
 
   const { team } = row;
+  // A band of the team's colour along the top of the header card, when it has one that reads on the card.
+  const accent = teamAccent(team.league, team.id, colors.card);
   const splits = splitLines(row);
   // From the team's schedule; no card in the offseason or when the schedule failed to load.
   const next = pickNextGame(detail.data);
@@ -255,6 +258,7 @@ export default function TeamScreen() {
         }
       >
         <View style={[styles.header, { backgroundColor: colors.card }]}>
+          {accent && <View style={[styles.headerBand, { backgroundColor: accent }]} />}
           <TeamLogo team={team} size={96} />
           <View style={styles.headerText}>
             <Text style={[styles.name, { color: colors.text }]} numberOfLines={2}>
@@ -344,7 +348,9 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     padding: 16,
     borderRadius: 12,
+    overflow: "hidden",
   },
+  headerBand: { position: "absolute", top: 0, left: 0, right: 0, height: 5 },
   headerText: { flex: 1, gap: 2, paddingRight: 28 },
   star: { position: "absolute", top: 12, right: 12 },
   name: { fontSize: 22, fontWeight: "800" },
