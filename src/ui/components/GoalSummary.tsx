@@ -14,7 +14,7 @@ import {
 import { useSettings } from "../settings/settings-context";
 import { tabular, useColors, DIVIDER } from "../theme/theme";
 import { PlayerHeadshot } from "./PlayerHeadshot";
-import { teamAccent } from "../theme/team-colors";
+import { matchupAccents } from "../theme/team-colors";
 import { TeamLogo } from "./TeamLogo";
 import { goalVideoLabel, isOpenableVideoUrl } from "../game/videos";
 import { openVideo } from "../game/videos-native";
@@ -28,6 +28,7 @@ import { openVideo } from "../game/videos-native";
 export function GoalSummary({ goals, teams }: { goals: Goal[]; teams: Team[] }) {
   const colors = useColors();
   const { settings } = useSettings();
+  const accents = matchupAccents(teams, colors.card);
   if (goals.length === 0) return null;
   const numbers = scorerGameGoalNumbers(goals);
   const gameGoal = new Map(goals.map((g, i) => [g, numbers[i]]));
@@ -50,11 +51,7 @@ export function GoalSummary({ goals, teams }: { goals: Goal[]; teams: Team[] }) 
                 <Text style={[styles.time, tabular, { color: colors.muted }]}>{goal.time}</Text>
                 {!badge && <Text style={[styles.team, { color: colors.text }]}>{goal.teamId}</Text>}
                 <View style={styles.photo}>
-                  <PlayerHeadshot
-                    player={goal.scorer}
-                    size={36}
-                    tint={team && teamAccent(team.league, team.id, colors.card)}
-                  />
+                  <PlayerHeadshot player={goal.scorer} size={36} tint={team && accents[team.id]} />
                   {badge && (
                     <View style={[styles.badge, { backgroundColor: colors.card }]}>
                       <TeamLogo team={badge} size={16} />

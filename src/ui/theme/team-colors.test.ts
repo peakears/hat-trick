@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { colorsFor, contrastRatio, type Scheme } from "./palette";
-import { teamAccent } from "./team-colors";
+import { distance, matchupAccents, teamAccent } from "./team-colors";
 import { TEAM_COLORS } from "./team-colors-data";
 
 const SCHEMES: Scheme[] = ["light", "dark", "black"];
@@ -69,5 +69,65 @@ describe("team colours", () => {
   it("have nothing for a team or league with no colours", () => {
     expect(teamAccent("pwhl", "TOR", "#ffffff")).toBeUndefined();
     expect(teamAccent("nhl", "XXX", "#ffffff")).toBeUndefined();
+  });
+
+  describe("matchupAccents", () => {
+    const dark = colorsFor("dark", "blue").card;
+    it("keeps each team's main colour when they differ", () => {
+      const accents = matchupAccents(
+        [
+          { league: "nhl", id: "TOR" },
+          { league: "nhl", id: "MTL" },
+        ],
+        dark,
+      );
+      expect(accents.TOR).toBe(teamAccent("nhl", "TOR", dark));
+      expect(accents.MTL).toBe(teamAccent("nhl", "MTL", dark));
+    });
+
+    it("moves a team to its alternate when both would be the same colour", () => {
+      // Toronto and Edmonton are both navy blue.
+      const pair = [
+        { league: "nhl", id: "TOR" },
+        { league: "nhl", id: "EDM" },
+      ];
+      const accents = matchupAccents(pair, dark);
+      expect(accents.TOR).toBeDefined();
+      expect(accents.EDM).toBeDefined();
+      expect(distance(accents.TOR!, accents.EDM!)).toBeGreaterThanOrEqual(110);
+    });
+
+    it("tells every NHL pair apart where it can", () => {
+      const ids = Object.keys(TEAM_COLORS)
+        .filter((key) => key.startsWith("nhl:"))
+        .map((key) => key.slice(4));
+      let same = 0;
+      for (const bg of [dark, colorsFor("light", "blue").card])
+        for (const a of ids)
+          for (const b of ids) {
+            if (a >= b) continue;
+            const accents = matchupAccents(
+              [
+                { league: "nhl", id: a },
+                { league: "nhl", id: b },
+              ],
+              bg,
+            );
+            if (distance(accents[a]!, accents[b]!) < 110) same++;
+          }
+      // A couple of grey-and-gold pairs have nothing left to move to; the logos still tell them apart.
+      expect(same).toBeLessThan(5);
+    });
+
+    it("leaves a team with no colours without one", () => {
+      const accents = matchupAccents(
+        [
+          { league: "pwhl", id: "TOR" },
+          { league: "pwhl", id: "MTL" },
+        ],
+        dark,
+      );
+      expect(accents.TOR).toBeUndefined();
+    });
   });
 });
