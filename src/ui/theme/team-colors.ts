@@ -58,9 +58,10 @@ export function distance(a: string, b: string): number {
 }
 
 /**
- * The colours for the two teams of one game, by team id. Teams that share a colour (two blue teams, a Maple Leafs and
- * Oilers game) would be impossible to tell apart, so the home team falls back to its alternate colour, then the away
- * team to its own, until the two differ; when no pair does, each keeps its first choice.
+ * The colours for the two teams of one game, by team id (`teams` is away, then home). Teams that share a colour (two
+ * orange teams) would be impossible to tell apart, so the home team keeps its first choice and the away team moves to
+ * its next colour that differs; only when none does, the home team moves too. When no pair differs, each keeps its
+ * first choice.
  */
 export function matchupAccents(
   teams: { league: string; id: string }[],
@@ -69,8 +70,8 @@ export function matchupAccents(
   const options = teams.map((team) => accentOptions(team.league, team.id, background));
   let chosen = options.map((list) => list[0]);
   if (teams.length === 2 && options[0].length > 0 && options[1].length > 0) {
-    outer: for (const away of options[0]) {
-      for (const home of options[1]) {
+    outer: for (const home of options[1]) {
+      for (const away of options[0]) {
         if (distance(away, home) >= DISTINCT) {
           chosen = [away, home];
           break outer;
