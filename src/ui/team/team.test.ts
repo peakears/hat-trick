@@ -3,6 +3,7 @@ import type { Game, GameStatus, StandingRow, Standings } from "../../domain";
 import {
   findStandingRow,
   gamesBehindLabel,
+  differenceTone,
   goalDifferentialLabel,
   ordinal,
   rankLine,
@@ -11,6 +12,7 @@ import {
   teamGameSpoken,
   visibleGames,
   winPercentLabel,
+  streakTone,
 } from "./team";
 
 function row(id: string, extra: Partial<StandingRow> = {}): StandingRow {
@@ -177,5 +179,28 @@ describe("gamesBehindLabel", () => {
     expect(gamesBehindLabel(0)).toBe("-");
     expect(gamesBehindLabel(1.5)).toBe("1.5");
     expect(gamesBehindLabel(7)).toBe("7");
+  });
+});
+
+describe("streakTone", () => {
+  it("is good for a win streak and bad for a losing one", () => {
+    expect(streakTone("W3")).toBe("good");
+    expect(streakTone("W10")).toBe("good");
+    expect(streakTone("L1")).toBe("bad");
+  });
+
+  it("has no tone for an overtime loss, nothing, or anything else", () => {
+    expect(streakTone("OT2")).toBeUndefined();
+    expect(streakTone(undefined)).toBeUndefined();
+    expect(streakTone("")).toBeUndefined();
+    expect(streakTone("Won 3")).toBeUndefined();
+  });
+});
+
+describe("differenceTone", () => {
+  it("follows the sign, and is level at zero", () => {
+    expect(differenceTone(8)).toBe("good");
+    expect(differenceTone(-2)).toBe("bad");
+    expect(differenceTone(0)).toBeUndefined();
   });
 });

@@ -195,14 +195,25 @@ function StandingsTab() {
                       {item.team.shortName ?? item.team.name}
                     </Text>
                   </Animated.View>
-                  {columns.map((c) => (
-                    <Text
-                      key={c.label}
-                      style={[styles.num, tabular, { width: c.width, color: colors.text }, c.bold && styles.bold]}
-                    >
-                      {c.value(item) ?? "-"}
-                    </Text>
-                  ))}
+                  {columns.map((c) => {
+                    const tone = c.tone?.(item);
+                    return (
+                      <Text
+                        key={c.label}
+                        style={[
+                          styles.num,
+                          tabular,
+                          {
+                            width: c.width,
+                            color: tone === "good" ? colors.win : tone === "bad" ? colors.live : colors.text,
+                          },
+                          c.bold && styles.bold,
+                        ]}
+                      >
+                        {c.value(item) ?? "-"}
+                      </Text>
+                    );
+                  })}
                 </Pressable>
               </View>
             );

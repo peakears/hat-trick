@@ -10,6 +10,7 @@ import { useSettings } from "../settings/settings-context";
 import { useSpoilers } from "../spoilers/spoiler-context";
 import { DIVIDER, tabular, useColors, useScheme } from "../theme/theme";
 import { leagueTint } from "../theme/palette";
+import { teamAccent } from "../theme/team-colors";
 import { scoreFont } from "../theme/fonts";
 import { useTvRegion } from "../game/use-tv-region";
 import { showLiveDetail, situationText, standoutText } from "../scores/game-card";
@@ -67,8 +68,11 @@ export function GameCard({
   const row = (side: GameSide, which: "home" | "away") => {
     const dim = won !== undefined && won !== which;
     const favorite = isFavorite(favorites, side.team.id);
+    // The team's colour as a bar beside its logo: a mark only, the logo and name still say which team it is.
+    const accent = teamAccent(game.league, side.team.id, colors.card);
     return (
       <View style={styles.teamRow}>
+        <View style={[styles.accent, accent !== undefined && { backgroundColor: accent }]} />
         <TeamLogo team={side.team} size={28} />
         <Text
           numberOfLines={1}
@@ -174,6 +178,8 @@ const styles = StyleSheet.create({
   main: { flexDirection: "row", paddingVertical: 12, paddingLeft: 14 },
   teams: { flex: 1, gap: 8 },
   teamRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  // Always there, so the logos line up when one team has no colour.
+  accent: { width: 4, height: 28, borderRadius: 2, marginRight: -2 },
   teamName: { flex: 1, fontSize: 16 },
   bold: { fontWeight: "700" },
   record: { fontSize: 13, fontWeight: "600", marginRight: 12 },
