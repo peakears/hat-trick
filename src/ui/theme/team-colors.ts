@@ -19,29 +19,40 @@ function mix(color: string, towardWhite: boolean, share: number): string {
   return `#${channel(0)}${channel(1)}${channel(2)}`;
 }
 
+/** How colourful a colour is: the spread of its channels. Near-black and grey are low; navy and burgundy are high. */
+function chroma(color: string): number {
+  const channels = [0, 1, 2].map((i) => parseInt(color.slice(1 + i * 2, 3 + i * 2), 16));
+  return Math.max(...channels) - Math.min(...channels);
+}
+
+/** A colour with at least this much chroma keeps its hue when lightened, so it can stand in for itself on a dark card. */
+const KEEPS_HUE = 40;
+
 /**
- * The colours of a team that read on `background`, best first: its main colour, then its alternate (the Bruins' black
- * on a dark card is gold); then each lightened (on a dark background; darkened on a light one) just enough to read, so a
- * navy team still gets a blue mark. Empty for a team with no colours (golf's players, or
- * a team added since the table was made).
+ * The colours of a team that read on `background`, best first. The main colour comes first: as it is when it reads, or
+ * lightened (on a dark background; darkened on a light one) just enough to read when it has a hue to keep, so the
+ * Maple Leafs' navy is a lighter blue and not white. A near-black main colour is no use lightened (it turns grey), so
+ * the alternate comes first (the Bruins' black on a dark card is gold). Then the rest, each lightened as needed. Empty
+ * for a team with no colours (golf's players, or a team added since the table was made).
  */
 function accentOptions(league: string, teamId: string, background: string): string[] {
   const colors = TEAM_COLORS[`${league}:${teamId}`];
   if (!colors) return [];
   const towardWhite = luminance(background) < 0.5;
+  const reads = (color: string) => contrastRatio(color, background) >= MARK_CONTRAST;
   const readable = (color: string) => {
-    if (contrastRatio(color, background) >= MARK_CONTRAST) return color;
+    if (reads(color)) return color;
     for (let share = 0.1; share <= 1; share += 0.1) {
       const shade = mix(color, towardWhite, share);
-      if (contrastRatio(shade, background) >= MARK_CONTRAST) return shade;
+      if (reads(shade)) return shade;
     }
     return undefined;
   };
-  // Colours that read as they are come first; a lightened one is the fallback, for the team's own mark and to tell
-  // two teams apart.
-  const direct = colors.filter((color) => contrastRatio(color, background) >= MARK_CONTRAST);
+  const [main] = colors;
+  const first = reads(main) || chroma(main) >= KEEPS_HUE ? readable(main) : undefined;
+  const direct = colors.filter(reads);
   const shaded = colors.map(readable).filter((color): color is string => color !== undefined);
-  return [...new Set([...direct, ...shaded])];
+  return [...new Set([...(first ? [first] : []), ...direct, ...shaded])];
 }
 
 /** The team's colour that reads on `background`. Undefined for a team with no colours. */
