@@ -14,6 +14,7 @@ import {
 import { useSettings } from "../settings/settings-context";
 import { tabular, useColors, DIVIDER } from "../theme/theme";
 import { PlayerHeadshot } from "./PlayerHeadshot";
+import { teamAccent } from "../theme/team-colors";
 import { TeamLogo } from "./TeamLogo";
 import { goalVideoLabel, isOpenableVideoUrl } from "../game/videos";
 import { openVideo } from "../game/videos-native";
@@ -49,7 +50,11 @@ export function GoalSummary({ goals, teams }: { goals: Goal[]; teams: Team[] }) 
                 <Text style={[styles.time, tabular, { color: colors.muted }]}>{goal.time}</Text>
                 {!badge && <Text style={[styles.team, { color: colors.text }]}>{goal.teamId}</Text>}
                 <View style={styles.photo}>
-                  <PlayerHeadshot player={goal.scorer} size={36} />
+                  <PlayerHeadshot
+                    player={goal.scorer}
+                    size={36}
+                    ring={team && teamAccent(team.league, team.id, colors.card)}
+                  />
                   {badge && (
                     <View style={[styles.badge, { backgroundColor: colors.card }]}>
                       <TeamLogo team={badge} size={16} />
