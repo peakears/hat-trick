@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { Goal, Penalty } from "../../domain";
+import type { Goal, Penalty, Team } from "../../domain";
 import {
   groupPenaltiesByPeriod,
   penaltyDetailLabel,
@@ -12,9 +12,11 @@ import {
   visiblePenalties,
 } from "../game/penalties";
 import { tabular, useColors, DIVIDER } from "../theme/theme";
+import { matchupAccents } from "../theme/team-colors";
+import { TeamMark } from "./TeamMark";
 
 /**
- * Penalty-by-penalty summary: time, team, player, infraction and who drew it, length, and the power-play goal it led
+ * Penalty-by-penalty summary: time, team (its logo in a ring of its colour), player, infraction and who drew it, length, and the power-play goal it led
  * to. The header totals each team's penalty minutes, away first like the rest of the game page. A long list shows its
  * first few penalties, with the rest behind "Show more"; the totals and power-play goals always count every penalty.
  */
@@ -22,13 +24,17 @@ export function PenaltySummary({
   penalties,
   goals,
   teamIds,
+  teams,
 }: {
   penalties: Penalty[];
   goals?: Goal[];
   /** Away, then home. */
   teamIds: [string, string];
+  /** The two teams, to show each penalty's team as its logo in a ring of its colour. */
+  teams: Team[];
 }) {
   const colors = useColors();
+  const accents = matchupAccents(teams, colors.card);
   const [expanded, setExpanded] = useState(false);
   // Matched on the whole list, so a goal is never given to the wrong penalty while some are hidden.
   const ppGoals = powerPlayGoals(penalties, goals);
@@ -57,10 +63,17 @@ export function PenaltySummary({
           <Text style={[styles.period, { color: colors.muted, borderTopColor: colors.border }]}>{period.label}</Text>
           {period.penalties.map((penalty, i) => {
             const goal = ppGoal.get(penalty);
+            const team = teams.find((t) => t.id === penalty.teamId);
             return (
               <View key={`${penalty.time}-${penalty.teamId}-${i}`} style={styles.row}>
                 <Text style={[styles.time, tabular, { color: colors.muted }]}>{penalty.time}</Text>
-                <Text style={[styles.team, { color: colors.text }]}>{penalty.teamId}</Text>
+                <View style={styles.team}>
+                  {team ? (
+                    <TeamMark team={team} size={28} accent={accents[team.id]} />
+                  ) : (
+                    <Text style={[styles.teamCode, { color: colors.text }]}>{penalty.teamId}</Text>
+                  )}
+                </View>
                 <View style={styles.main}>
                   <Text style={[styles.player, { color: colors.text }]} numberOfLines={1}>
                     {penaltyPlayerLabel(penalty)}
@@ -121,7 +134,8 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: "row", alignItems: "center", paddingVertical: 5 },
   time: { width: 46, fontSize: 13 },
-  team: { width: 42, fontSize: 13, fontWeight: "700" },
+  team: { width: 42, alignItems: "flex-start" },
+  teamCode: { fontSize: 13, fontWeight: "700" },
   main: { flex: 1 },
   player: { fontSize: 14 },
   detail: { fontSize: 12, marginTop: 1 },

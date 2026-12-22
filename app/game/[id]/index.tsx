@@ -205,7 +205,12 @@ export default function GameScreen() {
         {!hidden && scoringPlays && <ScoringPlays plays={scoringPlays} game={game} />}
 
         {!hidden && penalties && (
-          <PenaltySummary penalties={penalties} goals={goals} teamIds={[game.away.team.id, game.home.team.id]} />
+          <PenaltySummary
+            penalties={penalties}
+            goals={goals}
+            teamIds={[game.away.team.id, game.home.team.id]}
+            teams={[game.away.team, game.home.team]}
+          />
         )}
 
         {game.status === "scheduled" ? (

@@ -11,7 +11,7 @@ import { useSettings } from "../settings/settings-context";
 import { useSpoilers } from "../spoilers/spoiler-context";
 import { DIVIDER, tabular, useColors, useScheme } from "../theme/theme";
 import { leagueTint } from "../theme/palette";
-import { teamAccent } from "../theme/team-colors";
+import { matchupAccents } from "../theme/team-colors";
 import { scoreFont } from "../theme/fonts";
 import { useTvRegion } from "../game/use-tv-region";
 import { showLiveDetail, situationText, standoutText } from "../scores/game-card";
@@ -67,11 +67,13 @@ export function GameCard({
   const starters = probablesFor(game, probables);
   const startersLine = starters && probables ? probablesLine(game, starters, probables.title) : undefined;
 
+  // The two teams' colours, moved apart when they share one (two blue teams).
+  const accents = matchupAccents([game.away.team, game.home.team], colors.card);
   const row = (side: GameSide, which: "home" | "away") => {
     const dim = won !== undefined && won !== which;
     const favorite = isFavorite(favorites, side.team.id);
     // The team's colour as a bar beside its logo: a mark only, the logo and name still say which team it is.
-    const accent = teamAccent(game.league, side.team.id, colors.card);
+    const accent = accents[side.team.id];
     return (
       <View style={styles.teamRow}>
         <View style={[styles.accent, accent !== undefined && { backgroundColor: accent }]} />
