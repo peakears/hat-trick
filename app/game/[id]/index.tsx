@@ -179,7 +179,7 @@ export default function GameScreen() {
           <PlayByPlayCard game={game} />
         )}
 
-        {!hidden && goals && <GoalSummary goals={goals} />}
+        {!hidden && goals && <GoalSummary goals={goals} teams={[game.away.team, game.home.team]} />}
         {!hidden && shootout && <ShootoutCard shootout={shootout} game={game} />}
         {/* Shots by period, worked out from the play-by-play (same cache entry as the card above). */}
         {!hidden && (live || game.status === "final") && sports.supports(league, "plays") && (
