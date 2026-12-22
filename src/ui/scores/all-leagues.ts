@@ -52,9 +52,9 @@ export function daySummary(games: readonly Game[]): string {
 
 /**
  * The "All" list: "Your teams" (favourites' games from every league, live first) when there are any, then one
- * section per league in the app's order with the rest of its games, its summary counting those. A league whose games
- * are all in "Your teams" gets no section; any other league is listed, so a failed or empty day says so under its
- * heading. `favorites` are the stored `league:team` keys.
+ * section per league in the app's order with the rest of its games, its summary counting those. A league with nothing
+ * to list (no games or tournaments that day, or every game in "Your teams") gets no section; one that failed or is
+ * still loading is listed, a failed one with a note under its heading. `favorites` are the stored `league:team` keys.
  */
 export function allLeaguesSections(days: readonly LeagueDay[], favorites: readonly string[]): AllLeaguesSection[] {
   const isFavoriteGame = (g: Game) => involvesFavorite(g, favoritesFor(g.league, favorites));
@@ -65,17 +65,16 @@ export function allLeaguesSections(days: readonly LeagueDay[], favorites: readon
   for (const day of days) {
     if (day.hasTournaments) {
       const tournaments = day.tournaments ?? [];
+      // Loaded and nothing on this week: no heading to say so.
+      if (day.tournaments && tournaments.length === 0) continue;
       sections.push({
         key: `league:${day.league}`,
         title: day.league.toUpperCase(),
         league: day.league,
         summary: tournamentsSummary(tournaments) || undefined,
-        note: !day.tournaments
-          ? day.failed
+        note:
+          !day.tournaments && day.failed
             ? `Couldn't load ${day.league.toUpperCase()} scores. Pull down to try again.`
-            : undefined
-          : tournaments.length === 0
-            ? "No tournament this week."
             : undefined,
         data: [],
         tournaments,
@@ -84,14 +83,11 @@ export function allLeaguesSections(days: readonly LeagueDay[], favorites: readon
     }
     const games = day.games ?? [];
     const rest = sortGamesForScores(games.filter((g) => !isFavoriteGame(g)));
-    // Every game of the day is up in "Your teams": a heading here would have nothing under it.
-    if (games.length > 0 && rest.length === 0) continue;
-    const note = !day.games
-      ? day.failed
+    // Loaded with no games, or every game of the day up in "Your teams": a heading here would have nothing under it.
+    if (day.games && rest.length === 0) continue;
+    const note =
+      !day.games && day.failed
         ? `Couldn't load ${day.league.toUpperCase()} scores. Pull down to try again.`
-        : undefined
-      : games.length === 0
-        ? "No games on this date."
         : undefined;
     sections.push({
       key: `league:${day.league}`,

@@ -2,7 +2,7 @@
 // left and the numbers scroll sideways when they do not fit, so a league can show every column it has.
 import type { StandingRow, Standings } from "../../domain";
 import { statValue } from "../common/format";
-import { goalDifferentialLabel } from "../team/team";
+import { differenceTone, goalDifferentialLabel, streakTone, type Tone } from "../team/team";
 
 export interface StandingsColumn {
   label: string;
@@ -10,6 +10,8 @@ export interface StandingsColumn {
   value: (row: StandingRow) => string | number | undefined;
   /** Drawn bold: the column the league ranks by. */
   bold?: boolean;
+  /** Good or bad news, drawn in the win or live colour: a win streak, a positive difference. The text says the same. */
+  tone?: (row: StandingRow) => Tone | undefined;
 }
 
 const NUM_WIDTH = 28;
@@ -54,10 +56,12 @@ export function standingsColumns(standings: Standings | undefined): StandingsCol
             width: 44,
             value: (r: StandingRow) =>
               r.goalDifferential === undefined ? undefined : goalDifferentialLabel(r.goalDifferential),
+            tone: (r: StandingRow) =>
+              r.goalDifferential === undefined ? undefined : differenceTone(r.goalDifferential),
           },
         ]
       : []),
-    { label: "STRK", width: 36, value: (r) => r.streak },
+    { label: "STRK", width: 36, value: (r) => r.streak, tone: (r) => streakTone(r.streak) },
   ];
   const rows = standings?.groups.flatMap((g) => g.rows) ?? [];
   return columns.filter((c) => rows.some((r) => c.value(r) !== undefined));

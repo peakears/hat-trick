@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { LeaderboardEntry, Tournament } from "../../domain";
 import { tournamentRoute } from "../common/routes";
+import { LiveBadge } from "./LiveBadge";
 import { favoritePlayerIds } from "../player/favorite-players";
 import { useSettings } from "../settings/settings-context";
 import { useSpoilers } from "../spoilers/spoiler-context";
@@ -85,7 +86,7 @@ export function TournamentCard({ tournament, showLeague = false }: { tournament:
           <Text numberOfLines={2} style={[styles.title, { color: colors.text }]}>
             {tournament.name}
           </Text>
-          {live && <Text style={[styles.liveDot, { color: colors.live }]}>● LIVE</Text>}
+          {live && <LiveBadge />}
         </View>
         <Text numberOfLines={1} style={[styles.sub, { color: colors.muted }]}>
           {sub}
@@ -132,7 +133,6 @@ const styles = StyleSheet.create({
   league: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   title: { flex: 1, fontSize: 16, fontWeight: "700" },
-  liveDot: { fontSize: 11, fontWeight: "700" },
   sub: { fontSize: 13 },
   rows: { borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, paddingVertical: 8, gap: 6 },
   caption: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5 },

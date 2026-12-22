@@ -325,7 +325,13 @@ export function mapGoals(raw: RawGoal[] | undefined): Goal[] | undefined {
       period: g.period,
       periodLabel: goalPeriodLabel(g),
       time: g.timeInPeriod,
-      scorer: { id: String(g.playerId), league: LEAGUE, name: g.name.default, teamId: g.teamAbbrev },
+      scorer: {
+        id: String(g.playerId),
+        league: LEAGUE,
+        name: g.name.default,
+        teamId: g.teamAbbrev,
+        headshotUrl: g.mugshot,
+      },
       scorerSeasonGoals: shootout ? undefined : g.goalsToDate,
       assists: (g.assists ?? []).map((a) => ({
         id: String(a.playerId),
