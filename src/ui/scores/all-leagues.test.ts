@@ -65,7 +65,7 @@ describe("All view", () => {
     expect(sections[1].summary).toBe("1 live · 1 upcoming");
   });
 
-  it("keeps a league that failed or has no games, with a note, and shows the others", () => {
+  it("leaves out a league with no games that day, and keeps one that failed or is loading", () => {
     const sections = allLeaguesSections(
       [
         { league: "nhl", games: [], failed: false },
@@ -74,7 +74,6 @@ describe("All view", () => {
       [],
     );
     expect(sections.map((s) => [s.title, s.note, s.data.length])).toEqual([
-      ["NHL", "No games on this date.", 0],
       ["NBA", "Couldn't load NBA scores. Pull down to try again.", 0],
     ]);
     // Still loading: no note yet.
@@ -114,12 +113,10 @@ describe("a league of tournaments", () => {
     expect(section.note).toBeUndefined();
   });
 
-  it("says when there is no tournament, or it failed", () => {
-    const [none] = allLeaguesSections(
-      [{ league: "pga", games: [], failed: false, hasTournaments: true, tournaments: [] }],
-      [],
-    );
-    expect(none.note).toBe("No tournament this week.");
+  it("leaves out a league with no tournament this week, and says when one failed", () => {
+    expect(
+      allLeaguesSections([{ league: "pga", games: [], failed: false, hasTournaments: true, tournaments: [] }], []),
+    ).toEqual([]);
     const [failed] = allLeaguesSections([{ league: "pga", games: [], failed: true, hasTournaments: true }], []);
     expect(failed.note).toMatch(/Couldn't load PGA scores/);
   });
