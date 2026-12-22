@@ -83,7 +83,8 @@ export default function GameScreen() {
         >
           <TeamLogo team={s.team} size={56} />
           <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
-            {s.team.name}
+            {/* "Commanders", not "Washington Commanders", which is cut off; the team page keeps the full name. */}
+            {s.team.shortName ?? s.team.name}
           </Text>
         </Pressable>
         {record && (
