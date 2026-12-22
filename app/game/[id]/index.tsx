@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useLocalSearchParams, useRouter, type ErrorBoundaryProps } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { PullToRefresh } from "../../../src/ui/components/PullToRefresh";
@@ -32,6 +33,8 @@ import { situationText } from "../../../src/ui/scores/game-card";
 import { SituationLine } from "../../../src/ui/components/SituationLine";
 import { scoreFont } from "../../../src/ui/theme/fonts";
 import { usePolled } from "../../../src/ui/data/use-polled";
+import { useSettings } from "../../../src/ui/settings/settings-context";
+import { favoritesFor, isFavorite } from "../../../src/ui/team/favorites";
 
 /** A game page that fails to render keeps the header, so Back still returns to the scores. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
@@ -42,6 +45,7 @@ export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const sports = useSportsData();
   const colors = useColors();
+  const { settings } = useSettings();
   const spoilers = useSpoilers();
   const router = useRouter();
   const league = usePageLeague();
@@ -72,20 +76,32 @@ export default function GameScreen() {
 
   const team = (s: GameSide) => {
     const record = hidden && game.status === "final" ? undefined : teamRecord(standings.data, s.team);
+    // A favourite team: its name in the accent colour with a star, as on the Scores card.
+    const favorite = isFavorite(favoritesFor(game.league, settings.favoriteTeams), s.team.id);
     return (
       <View style={styles.team}>
         <Pressable
           onPress={opensTeam ? () => router.push(teamRoute(s.team)) : undefined}
           disabled={!opensTeam}
           accessibilityRole={opensTeam ? "button" : undefined}
-          accessibilityLabel={opensTeam ? `${s.team.name}, open team page` : s.team.name}
+          accessibilityLabel={`${s.team.name}${favorite ? ", favourite" : ""}${opensTeam ? ", open team page" : ""}`}
           style={styles.teamLink}
         >
           <TeamLogo team={s.team} size={56} />
-          <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
-            {/* "Commanders", not "Washington Commanders", which is cut off; the team page keeps the full name. */}
-            {s.team.shortName ?? s.team.name}
-          </Text>
+          <View style={styles.nameRow}>
+            {favorite && <Ionicons name="star" size={12} color={colors.accent} />}
+            <Text
+              style={[
+                styles.teamName,
+                { color: favorite ? colors.accent : colors.text },
+                favorite && styles.favoriteName,
+              ]}
+              numberOfLines={1}
+            >
+              {/* "Commanders", not "Washington Commanders", which is cut off; the team page keeps the full name. */}
+              {s.team.shortName ?? s.team.name}
+            </Text>
+          </View>
         </Pressable>
         {record && (
           <Text
@@ -247,7 +263,9 @@ const styles = StyleSheet.create({
   summary: { flexDirection: "row", alignItems: "center" },
   team: { flex: 1, alignItems: "center", gap: 6 },
   teamLink: { alignItems: "center", gap: 6, maxWidth: "100%" },
+  nameRow: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%" },
   teamName: { flexShrink: 1, fontSize: 14, fontWeight: "600" },
+  favoriteName: { fontWeight: "700" },
   record: { fontSize: 12, fontWeight: "600" },
   sogPill: {
     flexDirection: "row",
