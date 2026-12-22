@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.15.0](https://github.com/peakears/hat-trick/compare/v1.14.1...v1.15.0) (2026-12-22)
+
+
+### Features
+
+* **game:** colour goal scorers' photos and penalty teams with the team colour ([#218](https://github.com/peakears/hat-trick/issues/218)) ([dcaaa57](https://github.com/peakears/hat-trick/commit/dcaaa57361edde43a0ac3832e94ed140c248e383))
+* **game:** compare the teams' shots, faceoffs, hits and more in bars on NHL game pages ([#221](https://github.com/peakears/hat-trick/issues/221)) ([532d3ab](https://github.com/peakears/hat-trick/commit/532d3ab86819c9c74408f91226fad1af91102178))
+* **game:** mark a favourite team in the game page header ([#223](https://github.com/peakears/hat-trick/issues/223)) ([f49e81b](https://github.com/peakears/hat-trick/commit/f49e81bb96c944a645fda6456ee6af834aecc693))
+* **game:** show the scorer's photo beside each NHL goal and NFL score ([#210](https://github.com/peakears/hat-trick/issues/210)) ([93e4348](https://github.com/peakears/hat-trick/commit/93e43484438e19e920a7cdd814eecdd20bb4f845))
+* **golf:** add the LPGA and DP World tours, and pick the league from a sheet ([#204](https://github.com/peakears/hat-trick/issues/204)) ([5f0b8b7](https://github.com/peakears/hat-trick/commit/5f0b8b7959f01a0987d17c958fffae6a4625c779)), refs [#182](https://github.com/peakears/hat-trick/issues/182)
+* **nhl:** probable goalies on upcoming games, from ESPN ([#206](https://github.com/peakears/hat-trick/issues/206)) ([199c5f6](https://github.com/peakears/hat-trick/commit/199c5f6aaeed114552ee2ad6f4b1f5769c1af9e4))
+* **pwhl:** add the PWHL, with scores, standings and team pages from ESPN ([#215](https://github.com/peakears/hat-trick/issues/215)) ([64e6363](https://github.com/peakears/hat-trick/commit/64e6363ecebc0f593b8218cacf5ca2d8eadf86d5))
+* **scores:** leave leagues with nothing on out of the All view ([#222](https://github.com/peakears/hat-trick/issues/222)) ([0d76f80](https://github.com/peakears/hat-trick/commit/0d76f80c3c6bbe26e52001e27e3ac0fb371923db))
+* **scores:** pulse the live dot and mark the winner of a finished game ([#220](https://github.com/peakears/hat-trick/issues/220)) ([4828f9f](https://github.com/peakears/hat-trick/commit/4828f9fbb82236aa77a26150d13ac605c5b20429))
+* **theme:** colour streaks and mark NHL, NBA and NFL teams with their colours ([#217](https://github.com/peakears/hat-trick/issues/217)) ([775e713](https://github.com/peakears/hat-trick/commit/775e7132aca403d2b711d25e96a1cb518e134f4a))
+
+
+### Bug Fixes
+
+* **game:** show the team's name without the city in the game page header ([#219](https://github.com/peakears/hat-trick/issues/219)) ([ef1061a](https://github.com/peakears/hat-trick/commit/ef1061a231e7549f6a5e8f54364e01cf5aeb223c))
+
 ## [1.14.1](https://github.com/peakears/hat-trick/compare/v1.14.0...v1.14.1) (2026-12-07)
 
 
