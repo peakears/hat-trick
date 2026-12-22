@@ -201,11 +201,16 @@ function TeamExtras({
     <>
       <GamesSection title="Recent games" games={withoutNextGame(data.recent, next, "recent")} teamId={teamId} />
       <GamesSection title="Upcoming games" games={withoutNextGame(data.upcoming, next, "upcoming")} teamId={teamId} />
-      <Text style={[styles.sectionTitle, { color: colors.muted }]}>Season stats</Text>
-      {data.stats.length === 0 ? (
-        <Text style={[styles.none, { color: colors.muted }]}>No player stats yet this season.</Text>
-      ) : (
-        data.stats.map((table) => <StatTableView key={table.title} table={table} linkPlayers={linkPlayers} />)
+      {/* A league with no player pages has no player stats either (the PWHL's team page is its games), so no empty section. */}
+      {(linkPlayers || data.stats.length > 0) && (
+        <>
+          <Text style={[styles.sectionTitle, { color: colors.muted }]}>Season stats</Text>
+          {data.stats.length === 0 ? (
+            <Text style={[styles.none, { color: colors.muted }]}>No player stats yet this season.</Text>
+          ) : (
+            data.stats.map((table) => <StatTableView key={table.title} table={table} linkPlayers={linkPlayers} />)
+          )}
+        </>
       )}
     </>
   );

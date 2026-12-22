@@ -179,6 +179,7 @@ const LEAGUE_TINTS: Record<string, { light: string; dark: string }> = {
   nhl: { light: "#0369a1", dark: "#7dd3fc" },
   nba: { light: "#b93d0b", dark: "#fb923c" },
   nfl: { light: "#166534", dark: "#4ade80" },
+  pwhl: { light: "#4338ca", dark: "#a5b4fc" },
   pga: { light: "#7e22ce", dark: "#c084fc" },
   lpga: { light: "#0f766e", dark: "#2dd4bf" },
   dpwt: { light: "#be123c", dark: "#fb7185" },
