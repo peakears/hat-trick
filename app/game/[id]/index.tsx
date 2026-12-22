@@ -83,7 +83,8 @@ export default function GameScreen() {
         >
           <TeamLogo team={s.team} size={56} />
           <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
-            {s.team.name}
+            {/* "Commanders", not "Washington Commanders", which is cut off; the team page keeps the full name. */}
+            {s.team.shortName ?? s.team.name}
           </Text>
         </Pressable>
         {record && (
@@ -179,7 +180,7 @@ export default function GameScreen() {
           <PlayByPlayCard game={game} />
         )}
 
-        {!hidden && goals && <GoalSummary goals={goals} />}
+        {!hidden && goals && <GoalSummary goals={goals} teams={[game.away.team, game.home.team]} />}
         {!hidden && shootout && <ShootoutCard shootout={shootout} game={game} />}
         {/* Shots by period, worked out from the play-by-play (same cache entry as the card above). */}
         {!hidden && (live || game.status === "final") && sports.supports(league, "plays") && (

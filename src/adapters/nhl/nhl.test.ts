@@ -411,7 +411,12 @@ describe("NHL adapter", () => {
         ["LAK", "2nd", "16:35"],
         ["LAK", "3rd", "16:53"],
       ]);
-      expect(goals![0].scorer).toMatchObject({ id: "8475692", name: "M. Zuccarello", teamId: "LAK" });
+      expect(goals![0].scorer).toMatchObject({
+        id: "8475692",
+        name: "M. Zuccarello",
+        teamId: "LAK",
+        headshotUrl: "https://assets.nhle.com/mugs/nhl/20262027/LAK/8475692.png",
+      });
       expect(goals![0].assists.map((a) => a.name)).toEqual(["E. Gustafsson", "B. Clarke"]);
       expect([goals![0].awayScore, goals![0].homeScore]).toEqual([1, 0]);
     });

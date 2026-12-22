@@ -23,6 +23,22 @@ export function goalDifferentialLabel(n: number): string {
   return n > 0 ? `+${n}` : `${n}`;
 }
 
+/** Which way a number leans, for the team page's tiles: a win streak or a positive difference is good news. */
+export type Tone = "good" | "bad";
+
+/** A streak ("W3", "L2") by its letter. An overtime loss ("OT1") and anything else has no tone. */
+export function streakTone(streak: string | undefined): Tone | undefined {
+  if (streak === undefined) return undefined;
+  if (/^W\d/.test(streak)) return "good";
+  if (/^L\d/.test(streak)) return "bad";
+  return undefined;
+}
+
+/** A goal or point difference by its sign; level has no tone. */
+export function differenceTone(n: number): Tone | undefined {
+  return n > 0 ? "good" : n < 0 ? "bad" : undefined;
+}
+
 /** A share of games won, 0-1, as basketball standings show it: ".625", "1.000". */
 export function winPercentLabel(share: number): string {
   return share >= 1 ? "1.000" : share.toFixed(3).replace(/^0/, "");

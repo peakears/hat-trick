@@ -44,9 +44,9 @@ Every league (NHL, PWHL, NBA, NFL and the golf tours, where the data has it):
 
 By league:
 
-- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal (with the scorer's photo) and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
-- **NFL:** down and distance with the red zone marked, every score with the score after it, and passing, rushing, receiving, defence and kicking tables
+- **NFL:** down and distance with the red zone marked, every score with the scorer's photo and the score after it, and passing, rushing, receiving, defence and kicking tables
 - **PWHL:** scores with each period and shootouts, standings by conference, and team pages with their recent and upcoming games (no game pages, players or leaders: ESPN has none for it)
 - **Golf (PGA Tour, LPGA Tour, DP World Tour):** the week's tournaments on Scores, full leaderboards with the cut, hole-by-hole scorecards and player pages; the FedEx Cup and stat leaders for the PGA Tour
 
@@ -61,6 +61,10 @@ Each [release](https://github.com/peakears/hat-trick/releases) has an APK attach
 3. To update, install the newer APK the same way. It replaces the old version and keeps your data. The app shows a notice when a newer release is available, and can install it for you (Android asks once to allow installs from Hat Trick).
 
 Android may warn that the app is from an unknown developer, because it is not from the Play Store. That is expected for a sideloaded app.
+
+**Play Protect.** Google Play Protect may stop the install with "Blocked by Play Protect" or "App not scanned". That is also expected for an app that is not from the Play Store. Tap **More details**, then **Install anyway** (or **Scan app** first, if it offers that, then **Install anyway**). The wording differs a little between phones.
+
+**Updates with Obtainium.** If you use [Obtainium](https://obtainium.imranr.dev/), it can install the releases and tell you when a new one is out. In Obtainium choose **Add App**, paste `https://github.com/peakears/hat-trick` as the source, and tap **Add**, then **Install**. Obtainium installs the same signed APK as the steps above, so it updates the app in place and keeps your data.
 
 ## Privacy
 

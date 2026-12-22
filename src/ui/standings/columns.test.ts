@@ -68,3 +68,27 @@ describe("standings layout", () => {
     expect(standingsLayout(standingsColumns(football), 800).scrolls).toBe(false);
   });
 });
+
+describe("standings column tones", () => {
+  const toneOf = (label: string, over: Partial<StandingRow>) => {
+    const s = standings([row({ goalsFor: 1, goalsAgainst: 1, goalDifferential: 0, streak: "W1", ...over })], {
+      scoreTerms: TERMS,
+    });
+    return standingsColumns(s)
+      .find((c) => c.label === label)!
+      .tone?.(s.groups[0].rows[0]);
+  };
+
+  it("colours the streak by its letter and the difference by its sign", () => {
+    expect(toneOf("STRK", { streak: "W6" })).toBe("good");
+    expect(toneOf("STRK", { streak: "L2" })).toBe("bad");
+    expect(toneOf("STRK", { streak: "OT1" })).toBeUndefined();
+    expect(toneOf("DIFF", { goalDifferential: 105 })).toBe("good");
+    expect(toneOf("DIFF", { goalDifferential: -3 })).toBe("bad");
+    expect(toneOf("DIFF", { goalDifferential: 0 })).toBeUndefined();
+  });
+
+  it("leaves the counts plain", () => {
+    for (const label of ["GP", "W", "L", "PF", "PA"]) expect(toneOf(label, {})).toBeUndefined();
+  });
+});

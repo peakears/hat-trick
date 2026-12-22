@@ -4,7 +4,7 @@ import { runLeagueAdapterContract } from "../../contract/league-adapter.contract
 import type { AdapterWarning, Game } from "../../domain";
 import { NflAdapter, EspnApiError, EspnResponseError } from ".";
 import { LEADER_CATEGORIES, LEADER_GROUPS } from "./constants";
-import { periodLabel, positionName, split } from "./mappers";
+import { periodLabel, positionName, scorerFromText, split } from "./mappers";
 
 // Recorded from ESPN on 2026-11-26 (about 8:50 am ET; Thanksgiving's scoreboard at 1:18 pm ET), trimmed of fields the
 // adapter does not read; see CLAUDE.md.
@@ -619,6 +619,14 @@ describe("NFL adapter", () => {
         teamId: "LAR",
         text: "Brandon McManus 43 Yd Field Goal",
         tag: "Field goal",
+        // ESPN names no player on a score: the text's first name is matched to the team's box score.
+        player: {
+          id: "16339",
+          league: "nfl",
+          name: "Brandon McManus",
+          teamId: "LAR",
+          headshotUrl: "https://a.espncdn.com/i/headshots/nfl/players/full/16339.png",
+        },
         awayScore: 0,
         homeScore: 3,
       });
@@ -626,13 +634,31 @@ describe("NFL adapter", () => {
         periodLabel: "Q2",
         text: "Kyren Williams 7 Yd Rush (Brandon McManus Kick)",
         tag: "Touchdown",
+        player: { id: "4430737", name: "Kyren Williams" },
       });
+      // A passing touchdown is the receiver's, not the passer's (named after "from").
+      expect(scoringPlays![4]).toMatchObject({
+        text: "Christian Watson 6 Yd pass from Jordan Love (Trey Smack Kick)",
+        player: { id: "4248528", name: "Christian Watson", teamId: "GB" },
+      });
+      expect(scoringPlays!.every((p) => p.player)).toBe(true);
       // ESPN's text can end in a space; it is trimmed.
       expect(scoringPlays![8]).toMatchObject({
         text: "Brandon McManus 30 Yd Field Goal",
         awayScore: 13,
         homeScore: 26,
       });
+    });
+
+    it("names a score's player only from the scoring team, the longest name first, and none it cannot match", () => {
+      const p = (id: string, name: string) => ({ id, league: "nfl", name, teamId: "BUF" });
+      const roster = [p("1", "Josh Allen"), p("2", "Josh Allen Jr."), p("3", "Ty Johnson")];
+      expect(scorerFromText("Josh Allen Jr. 12 Yd Interception Return", roster)?.id).toBe("2");
+      expect(scorerFromText("Josh Allen 3 Yd Rush (Tyler Bass Kick)", roster)?.id).toBe("1");
+      // "Ty Johnson" must not match "Tyler Johnson".
+      expect(scorerFromText("Tyler Johnson 40 Yd pass from Josh Allen", roster)).toBeUndefined();
+      expect(scorerFromText("Team Safety", roster)).toBeUndefined();
+      expect(scorerFromText("Josh Allen 3 Yd Rush", [])).toBeUndefined();
     });
 
     it("counts overtime on a final's game page, and labels its scores OT", async () => {
