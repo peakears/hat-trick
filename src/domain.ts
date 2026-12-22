@@ -327,6 +327,8 @@ export interface GamePlays {
   plays: Play[];
   /** Counts per period worked out from the plays, in display order. Absent when the league has none. */
   periodTallies?: PeriodTally[];
+  /** Team stat lines only the plays can give (hockey's faceoff wins); the game page puts them among `teamStats`. */
+  teamStats?: TeamStatLine[];
 }
 
 // ---------- Team page ----------

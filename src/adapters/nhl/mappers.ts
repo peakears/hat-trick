@@ -32,6 +32,7 @@ import type {
   StatItem,
   Team,
   TeamDetail,
+  TeamStatLine,
   Penalty,
   PenaltyKind,
   Shootout,
@@ -499,6 +500,87 @@ export function mapBoxscoreSide(stats?: RawSideStats): StatTable[] {
     statTable("Forwards", SKATER_COLUMNS, stats?.forwards),
     statTable("Defence", SKATER_COLUMNS, stats?.defense),
     statTable("Goalies", GOALIE_COLUMNS, stats?.goalies),
+  ];
+}
+
+// ---------- Team stats ----------
+
+/**
+ * The teams side by side, summed from the box score's skaters (the box score has no team totals but shots on goal).
+ * Away then home; empty before the game starts. Faceoffs are not here: the box score gives only each player's
+ * percentage, so they come from the play-by-play (`faceoffStats`).
+ */
+export function teamGameStats(raw: RawBoxscore): TeamStatLine[] {
+  const sides = [raw.awayTeam, raw.homeTeam];
+  const stats = [raw.playerByGameStats?.awayTeam, raw.playerByGameStats?.homeTeam];
+  if (sides.some((s) => s.sog === undefined)) return [];
+  const skaters = (i: number) => [...(stats[i]?.forwards ?? []), ...(stats[i]?.defense ?? [])];
+  const sum = (i: number, pick: (s: RawSkater) => number | undefined) =>
+    skaters(i).reduce((total, s) => total + (pick(s) ?? 0), 0);
+  const line = (label: string, away: number, home: number): TeamStatLine => ({
+    label,
+    away: String(away),
+    home: String(home),
+    awayValue: away,
+    homeValue: home,
+  });
+  return [
+    line("Shots on goal", sides[0].sog ?? 0, sides[1].sog ?? 0),
+    line(
+      "Hits",
+      sum(0, (s) => s.hits),
+      sum(1, (s) => s.hits),
+    ),
+    line(
+      "Blocked shots",
+      sum(0, (s) => s.blockedShots),
+      sum(1, (s) => s.blockedShots),
+    ),
+    line(
+      "Takeaways",
+      sum(0, (s) => s.takeaways),
+      sum(1, (s) => s.takeaways),
+    ),
+    line(
+      "Giveaways",
+      sum(0, (s) => s.giveaways),
+      sum(1, (s) => s.giveaways),
+    ),
+    line(
+      "Penalty minutes",
+      sum(0, (s) => s.pim),
+      sum(1, (s) => s.pim),
+    ),
+  ];
+}
+
+/**
+ * Each team's share of the faceoffs, counted from the play-by-play: a faceoff play's `eventOwnerTeamId` is the team
+ * that won it. Empty when none have been taken. The bar compares the wins, which is the percentage.
+ */
+export function faceoffStats(raw: RawPlayByPlay): TeamStatLine[] {
+  const away = raw.awayTeam.id;
+  const home = raw.homeTeam.id;
+  let awayWins = 0;
+  let homeWins = 0;
+  for (const p of raw.plays ?? []) {
+    if (p.typeDescKey !== "faceoff") continue;
+    const winner = p.details?.eventOwnerTeamId;
+    if (winner === undefined) continue;
+    if (winner === away) awayWins++;
+    else if (winner === home) homeWins++;
+  }
+  const total = awayWins + homeWins;
+  if (total === 0) return [];
+  const percent = (wins: number) => `${((wins / total) * 100).toFixed(1)}%`;
+  return [
+    {
+      label: "Faceoff %",
+      away: percent(awayWins),
+      home: percent(homeWins),
+      awayValue: awayWins,
+      homeValue: homeWins,
+    },
   ];
 }
 
@@ -1056,7 +1138,8 @@ export function mapPlayByPlay(raw: RawPlayByPlay): GamePlays {
     }
     plays.push(play);
   }
-  return { game, plays, periodTallies: [shotsByPeriod(raw)] };
+  const faceoffs = faceoffStats(raw);
+  return { game, plays, periodTallies: [shotsByPeriod(raw)], ...(faceoffs.length > 0 ? { teamStats: faceoffs } : {}) };
 }
 
 /**

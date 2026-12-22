@@ -44,7 +44,7 @@ Every league (NHL, PWHL, NBA, NFL and the golf tours, where the data has it):
 
 By league:
 
-- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal (with the scorer's photo) and penalty summaries, shots on goal by period, shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
+- **NHL:** probable goalies on upcoming games, three stars, goal-by-goal (with the scorer's photo) and penalty summaries, shots on goal by period, team stats as bars in each team's colour (shots, faceoffs, hits and more), shootouts round by round, play-by-play, recap and condensed game videos, TV channels (Canada or US), special games like the Winter Classic, the wild card race and a player spotlight
 - **NBA:** play-in bands in the standings, and starters and bench in the box score
 - **NFL:** down and distance with the red zone marked, every score with the scorer's photo and the score after it, and passing, rushing, receiving, defence and kicking tables
 - **PWHL:** scores with each period and shootouts, standings by conference, and team pages with their recent and upcoming games (no game pages, players or leaders: ESPN has none for it)

@@ -26,6 +26,7 @@ import { NhlClient, type NhlClientOptions } from "./client";
 import { GOALIE_LEADER_CATEGORIES, LEAGUE, SKATER_LEADER_CATEGORIES } from "./constants";
 import {
   mapBoxscoreSide,
+  teamGameStats,
   mapClubStats,
   mapGame,
   mapGameVideos,
@@ -147,6 +148,7 @@ export class NhlAdapter implements LeagueAdapter {
   async getGameDetail(gameId: string, options?: RequestOptions): Promise<GameDetail> {
     const raw = await this.fetch(`/gamecenter/${gameId}/boxscore`, RawBoxscoreSchema, options);
     const game = mapGame(raw);
+    const teamStats = game.status === "scheduled" ? [] : teamGameStats(raw);
     const [fromScores, landing] = await Promise.all([
       game.status === "scheduled" ? undefined : this.getScoreExtras(raw.id, raw.gameDate, options),
       game.status === "final" ? this.getLanding(raw, options) : undefined,
@@ -169,6 +171,7 @@ export class NhlAdapter implements LeagueAdapter {
         home: mapBoxscoreSide(raw.playerByGameStats?.homeTeam),
         away: mapBoxscoreSide(raw.playerByGameStats?.awayTeam),
       },
+      ...(teamStats.length > 0 ? { teamStats } : {}),
     };
   }
 

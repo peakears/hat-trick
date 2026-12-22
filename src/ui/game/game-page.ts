@@ -11,6 +11,17 @@ export function awayShare(line: TeamStatLine): number | undefined {
   return a + h === 0 ? 0.5 : a / (a + h);
 }
 
+/**
+ * The team stats with the plays' lines (hockey's faceoff %) put in after the first, the shots, where a hockey fan
+ * looks for them. Unchanged when there are none.
+ */
+export function withPlayStats(stats: TeamStatLine[], extra: TeamStatLine[] | undefined): TeamStatLine[] {
+  if (!extra || extra.length === 0) return stats;
+  const labels = new Set(stats.map((s) => s.label));
+  const added = extra.filter((e) => !labels.has(e.label));
+  return [...stats.slice(0, 1), ...added, ...stats.slice(1)];
+}
+
 /** "Field goal %: Nuggets 53%, Bulls 52%". */
 export function teamStatSpoken(line: TeamStatLine, game: Game): string {
   return `${line.label}: ${game.away.team.name} ${line.away}, ${game.home.team.name} ${line.home}`;
