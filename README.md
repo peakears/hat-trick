@@ -62,6 +62,10 @@ Each [release](https://github.com/peakears/hat-trick/releases) has an APK attach
 
 Android may warn that the app is from an unknown developer, because it is not from the Play Store. That is expected for a sideloaded app.
 
+**Play Protect.** Google Play Protect may stop the install with "Blocked by Play Protect" or "App not scanned". That is also expected for an app that is not from the Play Store. Tap **More details**, then **Install anyway** (or **Scan app** first, if it offers that, then **Install anyway**). The wording differs a little between phones.
+
+**Updates with Obtainium.** If you use [Obtainium](https://obtainium.imranr.dev/), it can install the releases and tell you when a new one is out. In Obtainium choose **Add App**, paste `https://github.com/peakears/hat-trick` as the source, and tap **Add**, then **Install**. Obtainium installs the same signed APK as the steps above, so it updates the app in place and keeps your data.
+
 ## Privacy
 
 ```mermaid
